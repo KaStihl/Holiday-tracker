@@ -36,7 +36,7 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 from adapters import cedok
-from common import eur_rate, get, norm_board, norm_country, strip_accents
+from common import PHOTOS_MAX, eur_rate, get, norm_board, norm_country, strip_accents
 from config import approx_label, party_label, party_size, period_label
 
 NAME = "Itaka"
@@ -142,7 +142,7 @@ def to_offer(r, links, cfg, fx):
     note = f"{fx_note}: " + f"{czk:,}".replace(",", " ") + " Kč"
     return {
         "hotel": c.get("title"), "url": HOME + href if href.startswith("/") else href,
-        "image": photos[0] if photos else None,
+        "image": photos[0] if photos else None, "photos": photos[:PHOTOS_MAX],
         "stars": stars / 10 if stars else None, "rating": round(rating * 10 / 6, 1) if rating else None,
         "country": geo.get("country"), "country_code": norm_country(geo.get("country")),
         "region": geo.get("province"), "place": None,

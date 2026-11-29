@@ -30,7 +30,7 @@ from urllib.parse import parse_qs, parse_qsl, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
-from common import get, norm_board, norm_country
+from common import PHOTOS_MAX, get, norm_board, norm_country
 from config import approx_label, party_label, party_size, period_label
 
 NAME = "Čedok"
@@ -158,7 +158,7 @@ def to_offer(r, links, cfg, adults=ADULTS):
     nights = (r.get("duration") or {}).get("days")
     return {
         "hotel": c.get("title"), "url": HOME + href if href.startswith("/") else href,
-        "image": photos[0] if photos else None,
+        "image": photos[0] if photos else None, "photos": photos[:PHOTOS_MAX],
         "stars": stars / 10 if stars else None, "rating": round(rating * 10 / 6, 1) if rating else None,
         "country": geo.get("country"), "country_code": norm_country(geo.get("country")),
         "region": geo.get("province"), "place": None,

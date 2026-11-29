@@ -56,6 +56,33 @@
     <div id="load-error" class="note note-err" role="alert" hidden></div>
     <div id="update-note" class="note" role="status" hidden></div>
 
+    <section aria-labelledby="h-pins" class="block pins" id="pins-block">
+      <div class="block-head">
+        <h2 id="h-pins"><span aria-hidden="true">📌</span> Pripnuté</h2>
+        <span class="muted" id="pins-sub"></span>
+        <button type="button" class="btn-ghost btn-sm" id="pins-io-btn" aria-expanded="false" aria-controls="pins-io">⇄ Preniesť (export / import)</button>
+      </div>
+      <p class="muted pins-note" id="pins-note">Pripnuté ponuky sa ukladajú len v tomto prehliadači na tomto zariadení. Do iného zariadenia ich prenesiete cez „Preniesť“.</p>
+      <div class="pins-io" id="pins-io" hidden>
+        <div class="pins-io-col">
+          <h3>Export</h3>
+          <p class="muted">Skopírujte text a vložte ho na druhom zariadení do poľa Import.</p>
+          <label class="sr-only" for="pins-export">Pripnuté ponuky ako text (JSON)</label>
+          <textarea id="pins-export" rows="4" readonly spellcheck="false"></textarea>
+          <button type="button" class="btn-ghost btn-sm" id="pins-copy">📋 Kopírovať</button>
+        </div>
+        <div class="pins-io-col">
+          <h3>Import</h3>
+          <p class="muted">Vložte text skopírovaný z iného zariadenia – pripnuté sa doplnia k existujúcim.</p>
+          <label class="sr-only" for="pins-import">Text na import pripnutých ponúk</label>
+          <textarea id="pins-import" rows="4" spellcheck="false" placeholder='{"v":1,"pins":[…]}'></textarea>
+          <button type="button" class="btn-ghost btn-sm" id="pins-import-btn">⬇ Importovať</button>
+        </div>
+        <p class="pins-io-msg" id="pins-io-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="offers pin-list" id="pins-list"></div>
+    </section>
+
     <section aria-labelledby="h-watch" class="block watch" id="watch-block" hidden>
       <div class="block-head">
         <h2 id="h-watch"><span aria-hidden="true">⭐</span> Sledované hotely</h2>
@@ -71,15 +98,29 @@
     <section aria-labelledby="h-party" class="block party" id="party-block">
       <div class="party-main">
         <h2 id="h-party">Počet osôb</h2>
-        <div class="party-people" id="party-people" aria-hidden="true"></div>
+        <div class="party-editor" id="party-editor"></div>
         <p class="party-text"><strong>Ceny sú pre:</strong> <span id="party-text"></span></p>
+        <p class="party-est" id="party-est" hidden></p>
         <p class="muted party-small" id="party-exact"></p>
+        <div class="party-fetch" id="party-fetch" hidden>
+          <button type="button" class="btn" id="party-fetch-btn" aria-expanded="false" aria-controls="party-fetch-how">⬇ Stiahnuť presné ceny pre túto skupinu</button>
+          <div class="party-fetch-how" id="party-fetch-how" hidden>
+            <p>Presné ceny pre túto skupinu stiahne GitHub (trvá ~15 minút, platí 7 dní, potom skupina zmizne):</p>
+            <ol>
+              <li>Otvorte <a id="party-fetch-link" href="https://github.com/KaStihl/Holiday-tracker/actions/workflows/refresh.yml" target="_blank" rel="noopener noreferrer">GitHub Actions → Refresh ↗</a> (treba byť prihlásený).</li>
+              <li>Vpravo kliknite <strong>Run workflow</strong>.</li>
+              <li>Vyplňte <strong>dospeli</strong> = <code id="pf-adults"></code> a <strong>deti_vek</strong> = <code id="pf-ages"></code>, potom zelené <strong>Run workflow</strong>.</li>
+              <li>Po dobehnutí stiahnite nový <code>dovolenka.html</code> – skupina bude medzi tlačidlami 👥 Osoby ako „<span id="pf-name"></span>“.</li>
+            </ol>
+            <p class="muted">Naraz najviac 2 takéto skupiny; cestovky sa pýtajú úsporne (rovnaký limit požiadaviek ako pri ďalších skupinách v nastaveniach).</p>
+          </div>
+        </div>
       </div>
       <div class="party-side">
         <div class="party-how">
           <h3>Ako zmeniť počet osôb?</h3>
-          <p id="party-how-switch">Medzi skupinami prepínate tlačidlami <strong>👥 Osoby</strong> hore (aj vo filtroch) – každá skupina má vlastné ceny.</p>
-          <p>Skupiny (najviac 4) sa nastavujú v súbore <code>nastavenia.yml</code> v GitHub repozitári (časť <code>skupiny</code>: názov, <code>adults</code> = počet dospelých, <code>children_ages</code> = veky detí; prvá je hlavná). Po uložení (<em>Commit changes</em>) sa ceny stiahnu nanovo a stránka sa obnoví zhruba do 15 minút.</p>
+          <p id="party-how-switch">Vľavo nastavte počet dospelých a deti s vekom, alebo zvoľte uloženú skupinu (aj tlačidlami <strong>👥 Osoby</strong> hore). Skupiny z nastavení majú vlastné stiahnuté ceny; pri inom zložení sa ceny <strong>odhadnú</strong> prepočtom z najbližšej stiahnutej skupiny (označené „≈ odhad“).</p>
+          <p>Natrvalo sa skupiny (najviac 4) nastavujú v súbore <code>nastavenia.yml</code> v GitHub repozitári (časť <code>skupiny</code>: názov, <code>adults</code> = počet dospelých, <code>children_ages</code> = veky detí; prvá je hlavná). Po uložení (<em>Commit changes</em>) sa ceny stiahnu nanovo a stránka sa obnoví zhruba do 15 minút.</p>
           <a class="btn" id="party-edit" href="https://github.com/KaStihl/Holiday-tracker/edit/main/nastavenia.yml" target="_blank" rel="noopener noreferrer">✏️ Upraviť nastavenia.yml ↗</a>
         </div>
         <div class="view-toggle" role="group" aria-label="Zobrazenie cien">
@@ -274,10 +315,9 @@
 
   <template id="tpl-offer">
     <article class="offer">
-      <div class="offer-media"><img alt="" loading="lazy" decoding="async" width="320" height="200"><span class="media-fallback" aria-hidden="true">🏝️</span></div>
+      <div class="offer-media"><span class="media-fallback" aria-hidden="true">🏝️</span><span class="media-badges"><span class="watch-mark" hidden>⭐ sledovaný</span></span></div>
       <div class="offer-body">
         <div class="offer-head">
-          <span class="watch-mark" hidden>⭐</span>
           <h3 class="offer-hotel"></h3>
           <span class="offer-stars"></span>
         </div>
@@ -287,13 +327,18 @@
       </div>
       <div class="offer-price">
         <div class="price-row"><s class="price-orig mono"></s><span class="disc-badge"></span></div>
-        <div class="price-total mono"></div>
-        <div class="price-sub"></div>
+        <div class="price-line">
+          <div class="price-main"><div class="price-total mono"></div><div class="price-sub"></div></div>
+          <div class="price-trend"></div>
+        </div>
         <div class="price-note"></div>
         <div class="price-verify"></div>
-        <div class="price-trend"></div>
+        <div class="price-pin"></div>
         <div class="price-warn"></div>
-        <a class="btn" target="_blank" rel="noopener noreferrer">Zobraziť ponuku</a>
+        <div class="offer-actions">
+          <a class="btn" target="_blank" rel="noopener noreferrer">Zobraziť ponuku ↗</a>
+          <button type="button" class="pin-btn" aria-pressed="false"><span aria-hidden="true">📌</span> <span class="pin-txt">Pripnúť</span></button>
+        </div>
         <span class="offer-source"></span>
       </div>
     </article>

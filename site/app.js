@@ -14,6 +14,10 @@
   var STORE_KEY = "dovolenka.filters.v2";
   var OLD_STORE_KEY = "dovolenka.filters.v1";
   var SETTINGS_URL = "https://github.com/KaStihl/Holiday-tracker/edit/main/nastavenia.yml";
+  var ACTIONS_URL = "https://github.com/KaStihl/Holiday-tracker/actions/workflows/refresh.yml";
+  var PIN_KEY = "dovolenka.pins.v1";
+  var PINS_MAX = 60;
+  var ADULTS_MAX = 6, KIDS_MAX = 6, PERSONS_MAX = 8; // same limits as scraper/config.py (_party, dispatch_party)
   var PAGE = 40;
   var AI_BOARDS = { AI: 1, UAI: 1 };
   var BOARDS = ["UAI", "AI", "FB", "HB", "BB", "RO"];
@@ -43,7 +47,8 @@
   var everyOffer = []; // offers of every party
   var VERIFY_SRC = []; // sources with an availability check (offers.json "verify")
   var allOffers = [];  // offers of the selected party (state.osoby)
-  var PARTIES = [];    // [{id, nazov, adults, kids, persons}]
+  var PARTIES = [];    // scraped parties [{id, nazov, adults, kids, persons, onDemand, expires}]
+  var PHOTOS = {};     // offers.json "photos": {photoKey: [first url, relative urls…]}
   var PARTY_BY_ID = {};
   var DEFAULT_PARTY = "";
   var CFG = null;      // derived from data.criteria + data
@@ -184,6 +189,26 @@
     return s;
   }
   function partyShortOf(p) { return p.kids.length ? p.adults + "+" + p.kids.length : p.adults + " dosp."; }
+  function partyIdOf(a, kids) {
+    return "a" + a + (kids.length ? "-c" + kids.slice().sort(function (x, y) { return x - y; }).join("-") : "");
+  }
+  // any composition the page can show: "a2", "a2-c8-10-12" (ages sorted, scraper/config.py party_id); null if invalid
+  function parsePartyId(id) {
+    var m = /^a(\d)(?:-c(\d{1,2}(?:-\d{1,2}){0,5}))?$/.exec(str(id));
+    if (!m) return null;
+    var a = +m[1], kids = m[2] ? m[2].split("-").map(Number) : [];
+    if (a < 1 || a > ADULTS_MAX || kids.length > KIDS_MAX || a + kids.length > PERSONS_MAX) return null;
+    if (kids.some(function (k) { return k < 0 || k > 17; })) return null;
+    if (partyIdOf(a, kids) !== id) return null;
+    return { id: id, adults: a, kids: kids, persons: a + kids.length, nazov: partyText(a, kids), custom: true };
+  }
+  var CUSTOM = {};
+  // scraped party, or a custom composition (prices estimated, see estimateFor)
+  function partyFor(id) {
+    if (PARTY_BY_ID[id]) return PARTY_BY_ID[id];
+    if (!CUSTOM[id]) CUSTOM[id] = parsePartyId(id);
+    return CUSTOM[id];
+  }
   function readParties() {
     var c = data && data.criteria && typeof data.criteria === "object" ? data.criteria : {};
     var out = [];
@@ -194,6 +219,8 @@
       var kids = Array.isArray(p.children_ages) ? p.children_ages.map(num).filter(function (x) { return x !== null && x >= 0 && x < 30; }).map(Math.round) : [];
       var q = { id: p.id, adults: Math.round(a), kids: kids, persons: Math.round(a) + kids.length };
       q.nazov = typeof p.nazov === "string" && p.nazov.trim() ? p.nazov.trim().slice(0, 40) : partyText(q.adults, kids);
+      q.onDemand = p.on_demand === true;
+      q.expires = isDay(p.expires) ? p.expires : "";
       PARTY_BY_ID[q.id] = q;
       out.push(q);
     });
@@ -225,49 +252,238 @@
       return e;
     });
   }
-  function currentParty() { return PARTY_BY_ID[state && state.osoby] || PARTY_BY_ID[DEFAULT_PARTY]; }
+  function currentParty() { return (state && partyFor(state.osoby)) || PARTY_BY_ID[DEFAULT_PARTY]; }
   // select the party's offers and its size (per-person divisor, labels)
   function applyParty() {
     var p = currentParty();
     CFG.adults = p.adults; CFG.kids = p.kids; CFG.persons = p.persons; CFG.party = p;
-    allOffers = everyOffer.filter(function (o) { return o.party === p.id; });
+    allOffers = offersFor(p.id);
   }
-  function renderPartySwitch() {
-    var many = PARTIES.length > 1;
-    $("party-switch").hidden = !many;
-    $("f-party-wrap").hidden = !many;
-    if (!many) return;
+
+  // ---------- offers of any party: scraped, or estimated from the closest scraped party ----------
+  var BY_PARTY = {};
+  function baseId(id) { return id.split("@")[0]; }
+  function offersFor(pid) {
+    if (BY_PARTY[pid]) return BY_PARTY[pid];
+    var out;
+    if (PARTY_BY_ID[pid]) out = everyOffer.filter(function (o) { return o.party === pid; });
+    else out = partyFor(pid) ? estimateFor(partyFor(pid)) : [];
+    return (BY_PARTY[pid] = out);
+  }
+  // closeness of a scraped party to the wanted one: adults and children counts first, then the children's ages
+  function partyDistance(t, p) {
+    var d = Math.abs(t.adults - p.adults) + Math.abs(t.kids.length - p.kids.length);
+    if (t.kids.length === p.kids.length) {
+      var a = t.kids.slice().sort(function (x, y) { return x - y; }), b = p.kids.slice().sort(function (x, y) { return x - y; });
+      a.forEach(function (k, i) { d += Math.abs(k - b[i]) * 0.02; });
+    }
+    return d;
+  }
+  function sameKids(a, b) { return sameArr(a.slice().sort(function (x, y) { return x - y; }), b.slice().sort(function (x, y) { return x - y; })); }
+  // Estimated total of one hotel/term for party t. Default: the closest scraped party's price per person × t's size.
+  // When two scraped parties with exactly t's children (e.g. 1+2 and 2+2 with 10 and 12) both have an exact price of
+  // this term, the price per extra adult is taken from their difference (keeps single-adult surcharges and child
+  // discounts) – it is still an estimate.
+  function estimateTotal(t, rows, ranked) {
+    var basis = null;
+    for (var i = 0; i < ranked.length && !basis; i++) if (rows[ranked[i].id]) basis = ranked[i];
+    if (!basis) return null;
+    var b = rows[basis.id];
+    var res = { basis: basis, offer: b, total: b.price_total / basis.persons * t.persons, model: "pp" };
+    if (basis.adults !== t.adults || !sameKids(basis.kids, t.kids)) {
+      var same = ranked.filter(function (p) { return rows[p.id] && rows[p.id].price_exact && sameKids(p.kids, t.kids); });
+      for (var j = 0; j < same.length; j++) {
+        for (var k = j + 1; k < same.length; k++) {
+          var p1 = same[j], p2 = same[k];
+          if (p1.adults === p2.adults) continue;
+          var x1 = rows[p1.id].price_total, x2 = rows[p2.id].price_total;
+          var perAdult = (x2 - x1) / (p2.adults - p1.adults);
+          var lin = x1 + (t.adults - p1.adults) * perAdult;
+          if (perAdult > 0 && lin > 0 && lin / t.persons > 0.4 * x1 / p1.persons) {
+            return { basis: p1, basis2: p2, offer: rows[p1.id], total: lin, model: "lin" };
+          }
+        }
+      }
+    }
+    return res;
+  }
+  var TIMES_RE = /× \d+/g;
+  function estimateFor(t) {
+    var ranked = PARTIES.slice().sort(function (a, b) {
+      return partyDistance(t, a) - partyDistance(t, b) || (a.id === DEFAULT_PARTY ? -1 : b.id === DEFAULT_PARTY ? 1 : 0);
+    });
+    var groups = {}, order = [];
+    everyOffer.forEach(function (o) {
+      var k = baseId(o.id);
+      if (!groups[k]) { groups[k] = {}; order.push(k); }
+      if (!groups[k][o.party]) groups[k][o.party] = o;
+    });
+    var out = [];
+    order.forEach(function (k) {
+      var e = estimateTotal(t, groups[k], ranked);
+      if (!e || !(e.total > 0)) return;
+      var b = e.offer, f = e.total / b.price_total;
+      var n = {};
+      Object.keys(b).forEach(function (key) { n[key] = b[key]; });
+      var sc = function (v) { return v === null || v === undefined ? v : Math.round(v * f); };
+      n.id = k + "@" + t.id;
+      n.party = t.id;
+      n.price_total = Math.round(e.total);
+      n.price_original = b.price_original && sc(b.price_original) > n.price_total ? sc(b.price_original) : null;
+      n.price_verified = b.price_verified ? sc(b.price_verified) : null;
+      n.price_change = b.price_change !== null ? sc(b.price_change) : null;
+      n.price_history = b.price_history.map(function (p) { return [p[0], Math.round(p[1] * f)]; });
+      n.price_exact = false;
+      if (n.discount_label) n.discount_label = n.discount_label.replace(TIMES_RE, "× " + t.persons);
+      var from = e.model === "lin" ? e.basis.nazov + " a " + e.basis2.nazov : e.basis.nazov;
+      n.estimated = { from: from, fromShort: partyShortOf(e.basis), model: e.model, exactBasis: b.price_exact };
+      n.price_note = "≈ odhad pre " + t.persons + " " + plural(t.persons, "osobu", "osoby", "osôb") + " (prepočet z „" + from + "“" +
+        (e.model === "lin" ? ": cena za ďalšieho dospelého z rozdielu ich presných cien" : ": cena za osobu × " + t.persons) + ")";
+      out.push(n);
+    });
+    return out;
+  }
+  function partyCounts() {
     var counts = {};
     everyOffer.forEach(function (o) { counts[o.party] = (counts[o.party] || 0) + 1; });
-    var cur = currentParty().id;
+    return counts;
+  }
+  // "2+3 (8,10,12)" – same style as the on-demand parties of scraper/config.py on_demand_name()
+  function compactParty(p) { return p.adults + "+" + p.kids.length + (p.kids.length ? " (" + p.kids.join(",") + ")" : ""); }
+  function renderPartySwitch() {
+    $("party-switch").hidden = false;
+    $("f-party-wrap").hidden = false;
+    var counts = partyCounts();
+    var curP = currentParty(), cur = curP.id;
     var box = $("party-opts");
     var focused = box.contains(document.activeElement) ? document.activeElement.getAttribute("data-party") : null;
     clear(box);
-    PARTIES.forEach(function (p) {
+    var list = PARTIES.slice();
+    if (curP.custom) list.push(curP);
+    list.forEach(function (p) {
       var b = el("button");
       b.type = "button";
       b.setAttribute("role", "radio");
       b.setAttribute("data-party", p.id);
       b.setAttribute("aria-checked", p.id === cur ? "true" : "false");
       b.tabIndex = p.id === cur ? 0 : -1;
-      b.appendChild(el("span", "", p.nazov));
-      b.appendChild(el("small", "", (p.adults !== null ? partyShortOf(p) + " · " : "") + nf.format(counts[p.id] || 0) + " " + offersWord(counts[p.id] || 0)));
-      b.title = p.adults !== null ? "Ceny pre " + partyText(p.adults, p.kids) : p.nazov;
+      b.appendChild(el("span", "", p.custom ? "≈ " + compactParty(p) : p.nazov));
+      b.appendChild(el("small", "", p.custom ? "odhad · " + nf.format(allOffers.length) + " " + offersWord(allOffers.length)
+        : (p.adults !== null ? partyShortOf(p) + " · " : "") + nf.format(counts[p.id] || 0) + " " + offersWord(counts[p.id] || 0)));
+      b.title = p.custom ? "Odhadované ceny pre " + partyText(p.adults, p.kids) : p.adults !== null ? "Ceny pre " + partyText(p.adults, p.kids) : p.nazov;
       box.appendChild(b);
     });
     if (focused) { var f = box.querySelector('[data-party="' + focused + '"]'); if (f) f.focus(); }
     var fb = $("f-party");
     withFocus(fb, function () {
-      PARTIES.forEach(function (p) {
-        fb.appendChild(chipBtn(p.nazov + (p.adults !== null ? " (" + partyShortOf(p) + ")" : ""), p.id === cur,
-          function () { setParty(p.id); }, counts[p.id] || 0, "party:" + p.id));
+      list.forEach(function (p) {
+        fb.appendChild(chipBtn(p.custom ? "≈ " + compactParty(p) + " – odhad" : p.nazov + (p.adults !== null ? " (" + partyShortOf(p) + ")" : ""), p.id === cur,
+          function () { setParty(p.id); }, p.custom ? allOffers.length : counts[p.id] || 0, "party:" + p.id));
       });
+      var ed = el("a", "chip chip-link", "✎ Iný počet osôb");
+      ed.href = "#party-block";
+      ed.setAttribute("data-key", "party:edit");
+      ed.addEventListener("click", focusEditor);
+      fb.appendChild(ed);
     });
+    var edit = $("ps-edit");
+    if (!edit) {
+      edit = el("a", "ps-edit", "✎ Iný počet osôb");
+      edit.id = "ps-edit";
+      edit.href = "#party-block";
+      edit.setAttribute("aria-label", "Nastaviť iný počet dospelých a detí");
+      edit.addEventListener("click", focusEditor);
+      $("party-switch").appendChild(edit);
+    }
+  }
+  function focusEditor(e) {
+    if (e) e.preventDefault();
+    var t = $("party-block");
+    if (t.scrollIntoView) t.scrollIntoView({ block: "start" });
+    var f = $("party-editor").querySelector("button");
+    if (f) f.focus({ preventScroll: true });
   }
   function setParty(id) {
-    if (!PARTY_BY_ID[id] || id === state.osoby) return;
+    if (!partyFor(id) || id === state.osoby) return;
     state.osoby = id;
     update();
+  }
+  // ---------- party editor (adults stepper + children with ages) ----------
+  function renderPartyEditor() {
+    var box = $("party-editor");
+    var p = currentParty();
+    var a = p.adults !== null ? p.adults : 1, kids = p.kids.slice();
+    function go(na, nk) { setParty(partyIdOf(na, nk)); }
+    withFocus(box, function () {
+      var row = el("div", "pe-row");
+      row.appendChild(el("span", "pe-label", "👤 Dospelí"));
+      var st = el("div", "stepper");
+      st.setAttribute("role", "group");
+      st.setAttribute("aria-label", "Počet dospelých");
+      var minus = el("button", "step-btn", "−");
+      minus.type = "button"; minus.setAttribute("aria-label", "Menej dospelých"); minus.setAttribute("data-key", "a-");
+      minus.disabled = a <= 1;
+      minus.addEventListener("click", function () { go(a - 1, kids); });
+      var val = el("output", "step-val mono", a);
+      val.setAttribute("aria-live", "polite");
+      val.setAttribute("aria-label", a + " " + plural(a, "dospelý", "dospelí", "dospelých"));
+      var plus = el("button", "step-btn", "+");
+      plus.type = "button"; plus.setAttribute("aria-label", "Viac dospelých"); plus.setAttribute("data-key", "a+");
+      plus.disabled = a >= ADULTS_MAX || a + kids.length >= PERSONS_MAX;
+      plus.addEventListener("click", function () { go(a + 1, kids); });
+      st.appendChild(minus); st.appendChild(val); st.appendChild(plus);
+      row.appendChild(st);
+      box.appendChild(row);
+
+      var row2 = el("div", "pe-row pe-kids-row");
+      row2.appendChild(el("span", "pe-label", "🧒 Deti"));
+      var ul = el("ul", "pe-kids");
+      ul.setAttribute("aria-label", "Deti a ich vek");
+      kids.forEach(function (age, i) {
+        var li = el("li", "kid-chip");
+        var sel = document.createElement("select");
+        sel.setAttribute("aria-label", "Vek " + (i + 1) + ". dieťaťa");
+        sel.setAttribute("data-key", "k" + i);
+        for (var y = 0; y <= 17; y++) sel.appendChild(new Option(y + " r.", y));
+        sel.value = age;
+        sel.addEventListener("change", function () { var nk = kids.slice(); nk[i] = +this.value; go(a, nk); });
+        var lab = el("span", "kid-n", (i + 1) + ".");
+        lab.setAttribute("aria-hidden", "true");
+        li.appendChild(lab);
+        li.appendChild(sel);
+        var rm = el("button", "kid-rm", "✕");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "Odobrať " + (i + 1) + ". dieťa (" + age + " r.)");
+        rm.setAttribute("data-key", "r" + i);
+        rm.addEventListener("click", function () { var nk = kids.slice(); nk.splice(i, 1); go(a, nk); });
+        li.appendChild(rm);
+        ul.appendChild(li);
+      });
+      if (!kids.length) ul.appendChild(el("li", "muted pe-none", "bez detí"));
+      row2.appendChild(ul);
+      var add = el("button", "btn-ghost btn-sm", "+ Pridať dieťa");
+      add.type = "button";
+      add.setAttribute("data-key", "add");
+      add.disabled = kids.length >= KIDS_MAX || a + kids.length >= PERSONS_MAX;
+      add.addEventListener("click", function () {
+        var nk = kids.concat([kids.length ? kids[kids.length - 1] : 10]);
+        go(a, nk);
+        var s2 = $("party-editor").querySelector('[data-key="k' + kids.length + '"]');
+        if (s2) s2.focus();
+      });
+      row2.appendChild(add);
+      box.appendChild(row2);
+
+      var pre = el("div", "pe-presets");
+      pre.setAttribute("role", "group");
+      pre.setAttribute("aria-label", "Uložené skupiny");
+      pre.appendChild(el("span", "pe-label", "Uložené:"));
+      PARTIES.forEach(function (q) {
+        pre.appendChild(chipBtn(q.nazov + (q.id === DEFAULT_PARTY ? " ★" : ""), q.id === p.id, function () { setParty(q.id); }, null, "pre:" + q.id));
+      });
+      box.appendChild(pre);
+      box.appendChild(el("p", "muted pe-limit", "Najviac " + ADULTS_MAX + " dospelých a spolu " + PERSONS_MAX + " osôb; vek detí počas dovolenky."));
+    });
   }
 
   function partyLong() {
@@ -284,6 +500,8 @@
   }
   function perPerson() { return !!(state && state.pp && CFG.persons); }
   function pv(v) { return perPerson() ? v / CFG.persons : v; }
+  function partyOfOffer(o) { return partyFor(o.party) || CFG.party; }
+  function pvOf(v, party) { return perPerson() && party && party.persons ? v / party.persons : v; }
   function priceText(v) { return eur(pv(v)) + (perPerson() ? " /os." : ""); }
 
   // ---------- state ----------
@@ -326,7 +544,7 @@
     ["ex", "z", "dog", "dr", "w", "va", "pp"].forEach(function (k) { if (typeof s[k] === "boolean") o[k] = s[k]; });
     if (typeof s.q === "string") o.q = s.q.slice(0, 80);
     if (SORTS[s.s]) o.s = s.s;
-    if (typeof s.osoby === "string" && PARTY_BY_ID[s.osoby]) o.osoby = s.osoby;
+    if (typeof s.osoby === "string" && partyFor(s.osoby)) o.osoby = s.osoby;
     return o;
   }
   var ARR_KEYS = ["ct", "c", "b", "d", "src"];
@@ -414,7 +632,35 @@
       party: typeof o.party === "string" && PARTY_BY_ID[o.party] ? o.party : DEFAULT_PARTY
     };
     n._text = fold([n.hotel, n.place, n.region, n.country].join(" "));
+    n._pk = photoKey(n.hotel, cc);
     return n;
+  }
+  // ---------- hotel photos (offers.json "photos", see scraper/common.py pack_photos) ----------
+  // must match scraper/common.py photo_key()
+  function photoKey(hotel, cc) {
+    return str(hotel).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "") + "|" + str(cc).toUpperCase();
+  }
+  var PHOTO_CACHE = {};
+  function hotelPhotos(key) {
+    if (PHOTO_CACHE[key]) return PHOTO_CACHE[key];
+    var raw = Object.prototype.hasOwnProperty.call(PHOTOS, key) && Array.isArray(PHOTOS[key]) ? PHOTOS[key] : [];
+    var first = safeUrl(raw[0]), out = [];
+    if (first) {
+      out.push(first);
+      raw.slice(1, 8).forEach(function (r) {
+        if (typeof r !== "string" || r.length > 500) return;
+        var u = null;
+        try { u = safeUrl(new URL(r, first).href); } catch (e) { u = null; }
+        if (u && out.indexOf(u) < 0) out.push(u);
+      });
+    }
+    return (PHOTO_CACHE[key] = out);
+  }
+  // cover first: the offer's own image (when it differs from the hotel's first photo), then the hotel's photos
+  function photosOf(o) {
+    var list = hotelPhotos(o._pk).slice();
+    if (o.image && list.indexOf(o.image) < 0) list.unshift(o.image);
+    return list.slice(0, 6);
   }
   // verification by the agency's own availability check (run.py run_verify; Ruefa), or "on request" from the listing
   var VER_STATUS = { available: 1, on_request: 1, unavailable: 1, unknown: 1 };
@@ -462,6 +708,10 @@
       b = el("span", "ver-badge ver-unk", "? neoverené");
       b.title = verifiable(o) ? "Dostupnosť sa ešte neoverovala (kontrola má denný limit požiadaviek)" : "Táto cestovka neponúka kontrolu dostupnosti – cena je z jej zoznamu ponúk";
     } else return null;
+    if (o.estimated && v) {
+      b.appendChild(document.createTextNode(" · pre " + o.estimated.fromShort));
+      b.title += " (overené pre skupinu „" + o.estimated.from + "“, cena prepočítaná)";
+    }
     return [b, room];
   }
   function isDiscount(o) {
@@ -551,7 +801,8 @@
     var ul = $("criteria");
     clear(ul);
     function chip(text, title) { var li = el("li", "chip-c", text); if (title) li.title = title; ul.appendChild(li); }
-    if (CFG.adults !== null) chip("👨‍👧‍👦 " + partyLong(), "Ceny sú stiahnuté pre túto skupinu");
+    if (CFG.adults !== null) chip("👨‍👧‍👦 " + partyLong() + (CFG.party && CFG.party.custom ? " · ≈ odhad" : ""),
+      CFG.party && CFG.party.custom ? "Ceny pre túto skupinu sú odhadnuté prepočtom" : "Ceny sú stiahnuté pre túto skupinu");
     if (CFG.critNights) chip("🌙 " + CFG.critNights[0] + "–" + CFG.critNights[1] + " " + nightsWord(CFG.critNights[1]));
     if (CFG.critDates) chip("📅 " + shortDay(CFG.critDates[0]) + " – " + shortDay(CFG.critDates[1], true), "Termín odchodu");
     chip("💶 budget " + eur(CFG.budget), "Ponuky do " + eur(CFG.cap) + " sa sťahujú, nad budget sú označené");
@@ -573,24 +824,39 @@
 
   // ---------- render: party panel ----------
   function renderParty() {
-    var box = $("party-people");
-    clear(box);
-    if (CFG.adults === null) {
-      box.appendChild(el("span", "muted", "Dáta neobsahujú zloženie skupiny."));
-    } else {
-      for (var i = 0; i < Math.min(CFG.adults, 8); i++) box.appendChild(el("span", "person", "👤 dospelý"));
-      CFG.kids.forEach(function (a) { box.appendChild(el("span", "person kid", "🧒 " + a + " r.")); });
-      if (CFG.adults > 8) box.appendChild(el("span", "person", "… spolu " + CFG.adults + " dospelých"));
-    }
-    $("party-text").textContent = (PARTIES.length > 1 && CFG.party ? CFG.party.nazov + " – " : "") + partyLong() + (CFG.persons ? " · spolu " + CFG.persons + " " + plural(CFG.persons, "osoba", "osoby", "osôb") : "");
+    renderPartyEditor();
+    var p = CFG.party;
+    $("party-text").textContent = (p && !p.custom && PARTIES.length > 1 ? p.nazov + " – " : "") + partyLong() + (CFG.persons ? " · spolu " + CFG.persons + " " + plural(CFG.persons, "osoba", "osoby", "osôb") : "");
+    var est = $("party-est");
+    est.hidden = !(p && p.custom);
     var ex = allOffers.filter(function (o) { return o.price_exact; }).length;
-    $("party-exact").textContent = allOffers.length
-      ? ex + " z " + allOffers.length + " " + offersWord(allOffers.length) + " má presnú cenu, ktorú cestovka vypočítala priamo pre túto skupinu. Ostatné ceny sú orientačné (prepočet z ceny za osobu) – pri takej ponuke je poznámka „≈ orientačne“." +
-        (PARTIES.length > 1 && CFG.party && CFG.party.id !== DEFAULT_PARTY ? " Pre túto skupinu sa presné ceny pýtajú len v najlepších destináciách, preto je ponúk menej ako pre hlavnú skupinu." : "")
-      : "Ponuky zatiaľ nie sú stiahnuté.";
+    if (p && p.custom) {
+      var lin = allOffers.filter(function (o) { return o.estimated && o.estimated.model === "lin"; }).length;
+      var froms = {};
+      allOffers.forEach(function (o) { if (o.estimated) froms[o.estimated.from] = (froms[o.estimated.from] || 0) + 1; });
+      var top = Object.keys(froms).sort(function (x, y) { return froms[y] - froms[x]; });
+      est.textContent = "≈ Pre túto skupinu sa ceny nesťahovali – všetky ceny sú ODHAD prepočtom z najbližšej stiahnutej skupiny (" +
+        top.slice(0, 3).map(function (k) { return "„" + k + "“ " + froms[k] + "×"; }).join(", ") + ")." +
+        (lin ? " Pri " + lin + " " + offersWord(lin) + " sa cena za ďalšieho dospelého vzala z rozdielu presných cien dvoch skupín." : "") +
+        " Skutočná cena sa môže líšiť (zľavy pre deti, príplatky za izbu).";
+      $("party-exact").textContent = "";
+    } else {
+      $("party-exact").textContent = allOffers.length
+        ? ex + " z " + allOffers.length + " " + offersWord(allOffers.length) + " má presnú cenu, ktorú cestovka vypočítala priamo pre túto skupinu. Ostatné ceny sú orientačné (prepočet z ceny za osobu) – pri takej ponuke je poznámka „≈ orientačne“." +
+          (PARTIES.length > 1 && p && p.id !== DEFAULT_PARTY ? " Pre túto skupinu sa presné ceny pýtajú len v najlepších destináciách, preto je ponúk menej ako pre hlavnú skupinu." : "") +
+          (p && p.onDemand ? " Skupina na požiadanie – sťahuje sa do " + shortDay(p.expires, true) + "." : "")
+        : "Ponuky zatiaľ nie sú stiahnuté.";
+    }
+    var fetchBox = $("party-fetch");
+    fetchBox.hidden = !(p && p.custom);
+    if (p && p.custom) {
+      $("pf-adults").textContent = String(p.adults);
+      $("pf-ages").textContent = p.kids.length ? p.kids.join(",") : "(prázdne)";
+      $("pf-name").textContent = compactParty(p) + " – na požiadanie";
+      $("party-fetch-link").href = ACTIONS_URL;
+    }
     var a = $("party-edit");
     a.href = SETTINGS_URL;
-    $("party-how-switch").hidden = PARTIES.length < 2;
     var dis = !CFG.persons;
     [].forEach.call(document.querySelectorAll("[data-view]"), function (b) {
       b.disabled = dis && b.getAttribute("data-view") === "pp";
@@ -791,6 +1057,11 @@
       clearTimeout(qt);
       qt = setTimeout(function () { state.q = v.slice(0, 80); update(); }, 160);
     });
+    $("party-fetch-btn").addEventListener("click", function () {
+      var how = $("party-fetch-how");
+      how.hidden = !how.hidden;
+      this.setAttribute("aria-expanded", how.hidden ? "false" : "true");
+    });
     $("f-reset").addEventListener("click", clearAll);
     $("f-defaults").addEventListener("click", restoreDefaults);
     window.addEventListener("hashchange", function () {
@@ -985,57 +1256,15 @@
   }
   // watched hotels: the cheapest offer that can be booked (verified or not yet verified) first, unavailable last
   function watchKey(o) { return eff(o) + (o.verified && o.verified.status === "unavailable" ? 1e7 : 0); }
-  function watchRow(o, more) {
-    var li = el("li", "watch-row");
-    var name = el("div", "watch-hotel", flag(o.country_code) + " " + o.hotel);
-    li.appendChild(name);
-    var place = [o.place, o.region].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ");
-    li.appendChild(el("div", "watch-meta", (place ? place + ", " : "") + o.country + " · " + o.source_name));
-    var when = shortDay(o.date_from) + (o.date_to ? " – " + shortDay(o.date_to, true) : "") +
-      (o.nights ? " · " + o.nights + " " + nightsWord(o.nights) : "") +
-      " · " + (o.board ? BOARD_SHORT[o.board] || o.board : "strava ?") +
-      " · " + (o.transport === "car" ? "🚗 autom" : "✈️ " + (o.departure || "let"));
-    li.appendChild(el("div", "watch-meta mono", when));
-    var tags = el("div", "watch-tags");
-    if (o.price_exact) {
-      var ex = el("span", "exact-badge", "✓ presná" + (partyShort() ? " " + partyShort() : ""));
-      ex.title = "Cestovka vypočítala cenu priamo pre " + partyLong();
-      tags.appendChild(ex);
-    } else {
-      var ap = el("span", "approx-badge", "≈ orientačne");
-      ap.title = o.price_note || "Prepočítané z ceny za osobu – overte pred rezerváciou";
-      tags.appendChild(ap);
-    }
-    if (o.price_total > CFG.cap) {
-      var cb = el("span", "cap-badge", "nad strop");
-      cb.title = "Drahšie ako strop " + eur(CFG.cap) + " z nastavení – zobrazené len preto, že hotel sledujete";
-      tags.appendChild(cb);
-    } else if (o.price_total > CFG.budget) tags.appendChild(el("span", "tag", "nad budget"));
-    if (more) tags.appendChild(el("span", "tag", "+" + more + " " + plural(more, "ďalší termín", "ďalšie termíny", "ďalších termínov")));
-    var vb = verifyBadge(o);
-    if (vb) tags.appendChild(vb[0]);
-    li.appendChild(tags);
-    if (vb && vb[1]) { vb[1].classList.add("watch-ver-room"); li.appendChild(vb[1]); }
-    var pr = el("div", "watch-price");
-    pr.appendChild(el("div", "price-total mono", priceText(eff(o))));
-    if (o.price_verified) pr.appendChild(el("div", "price-listed", "v ponuke " + priceText(o.price_total)));
-    if (o.url) {
-      var a = el("a", "btn", "Ponuka ↗");
-      a.href = o.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.setAttribute("aria-label", "Zobraziť ponuku " + o.hotel + " na " + o.source_name + " (nové okno)");
-      pr.appendChild(a);
-    }
-    li.appendChild(pr);
-    return li;
-  }
   function renderWatch() {
     var box = $("watch-list");
     clear(box);
     $("watch-block").hidden = !CFG.watched.length;
     if (!CFG.watched.length) return;
     $("watch-sub").textContent = "najlacnejšia ponuka každého hotela v každej cestovke · " +
-      (perPerson() ? "cena za osobu" : "cena spolu za " + (partyShort() || "skupinu"));
-    var any = false;
+      (perPerson() ? "cena za osobu" : "cena spolu za " + (partyShort() || "skupinu")) + (CFG.party && CFG.party.custom ? " (odhad)" : "");
+    var any = false, tpl = $("tpl-offer");
+    var emptyGrid = el("div", "watch-empty-grid");
     CFG.watched.forEach(function (term) {
       var groups = {};
       allOffers.forEach(function (o) {
@@ -1058,9 +1287,14 @@
       card.appendChild(h);
       if (rows.length) {
         any = true;
-        var ul = el("ul", "watch-rows");
-        rows.slice(0, 8).forEach(function (g) { ul.appendChild(watchRow(g.best, g.n - 1)); });
-        card.appendChild(ul);
+        var strip = el("div", "watch-cards");
+        strip.setAttribute("role", "list");
+        rows.slice(0, 8).forEach(function (g) {
+          var c = renderOffer(g.best, tpl, { compact: true, more: g.n - 1 });
+          c.setAttribute("role", "listitem");
+          strip.appendChild(c);
+        });
+        card.appendChild(strip);
         if (rows.length > 8) card.appendChild(el("p", "muted watch-how", "…a ďalšie v zozname ponúk (filter ⭐ len sledované)."));
       } else {
         card.appendChild(el("p", "watch-empty", "Žiadna cestovka ho teraz pre vaše termíny nepredáva – hľadajte priamo:"));
@@ -1078,10 +1312,188 @@
           dl.appendChild(li);
         });
         if (links.length) card.appendChild(dl);
+        card.classList.add("watch-term-empty");
+        emptyGrid.appendChild(card);
+        return;
       }
       box.appendChild(card);
     });
+    if (emptyGrid.firstChild) box.appendChild(emptyGrid);
     $("watch-filter").hidden = !any;
+  }
+
+  // ---------- pins (📌 Pripnuté): snapshots in localStorage, so an offer that left the data still shows ----------
+  var PINS = [];
+  function cleanPin(x) {
+    if (!x || typeof x !== "object" || typeof x.id !== "string" || !/^[\w.:@-]{3,120}$/.test(x.id)) return null;
+    var price = num(x.price);
+    if (price === null || price <= 0 || price > 1e6) return null;
+    var party = typeof x.party === "string" && /^[a-z0-9-]{1,40}$/.test(x.party) ? x.party : "";
+    var s2 = function (v, n) { return typeof v === "string" ? v.slice(0, n) : ""; };
+    return {
+      id: x.id, party: party, party_label: s2(x.party_label, 60), hotel: s2(x.hotel, 120) || "Hotel",
+      place: s2(x.place, 160), country_code: /^[A-Za-z]{2}$/.test(str(x.country_code)) ? str(x.country_code).toUpperCase() : "",
+      date_from: isDay(x.date_from) ? x.date_from : "", nights: num(x.nights) !== null ? Math.round(num(x.nights)) : null,
+      board: s2(x.board, 6), price: Math.round(price), url: safeUrl(x.url), source: s2(x.source, 40),
+      source_name: s2(x.source_name, 60), at: isDay(x.at) ? x.at : ""
+    };
+  }
+  function loadPins() {
+    var raw = null;
+    try { raw = JSON.parse(window.localStorage.getItem(PIN_KEY) || "[]"); } catch (e) { raw = []; }
+    PINS = (Array.isArray(raw) ? raw : []).map(cleanPin).filter(Boolean).slice(0, PINS_MAX);
+  }
+  function savePins() {
+    try { window.localStorage.setItem(PIN_KEY, JSON.stringify(PINS)); } catch (e) { /* storage blocked: pins live until reload */ }
+  }
+  function pinKey(id, party) { return id + "#" + party; }
+  function pinIndex(o) {
+    for (var i = 0; i < PINS.length; i++) if (PINS[i].id === o.id && PINS[i].party === o.party) return i;
+    return -1;
+  }
+  function snapshot(o) {
+    var p = partyOfOffer(o);
+    var place = [o.place, o.region].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ");
+    return cleanPin({
+      id: o.id, party: o.party, party_label: p ? (p.custom ? compactParty(p) + " (odhad)" : p.nazov) : "",
+      hotel: o.hotel, place: (place ? place + ", " : "") + o.country, country_code: o.country_code,
+      date_from: o.date_from, nights: o.nights, board: o.board || "", price: eff(o), url: o.url,
+      source: o.source, source_name: o.source_name, at: todayIso()
+    });
+  }
+  function setupPinBtn(b, o) {
+    var on = pinIndex(o) >= 0;
+    b.setAttribute("data-pin", pinKey(o.id, o.party));
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.querySelector(".pin-txt").textContent = on ? "Pripnuté" : "Pripnúť";
+    b.setAttribute("aria-label", (on ? "Odopnúť: " : "Pripnúť: ") + o.hotel + (o.date_from ? ", " + shortDay(o.date_from) : ""));
+    b.title = on ? "Odopnúť (odstrániť z 📌 Pripnuté)" : "Pripnúť hore do 📌 Pripnuté (uloží sa v tomto prehliadači)";
+    b.onclick = function () { togglePin(o, b); };
+  }
+  function togglePin(o, btn) {
+    var i = pinIndex(o);
+    var inPins = btn && $("pins-block").contains(btn);
+    var before = btn && !inPins ? btn.getBoundingClientRect().top : null;
+    if (i >= 0) PINS.splice(i, 1);
+    else {
+      var sn = snapshot(o);
+      if (sn) PINS.unshift(sn);
+      PINS = PINS.slice(0, PINS_MAX);
+    }
+    savePins();
+    refreshPinButtons();
+    renderPins();
+    if (before !== null && btn.isConnected) {
+      var after = btn.getBoundingClientRect().top; // the pins block above grew/shrank: keep the button in place
+      if (Math.abs(after - before) > 1) window.scrollBy(0, after - before);
+      btn.focus({ preventScroll: true });
+    } else if (inPins) $("h-pins").focus();
+  }
+  function refreshPinButtons() {
+    [].forEach.call(document.querySelectorAll(".pin-btn[data-pin]"), function (b) {
+      var k = b.getAttribute("data-pin");
+      var on = PINS.some(function (p) { return pinKey(p.id, p.party) === k; });
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector(".pin-txt").textContent = on ? "Pripnuté" : "Pripnúť";
+      b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^(Odopnúť|Pripnúť): /, on ? "Odopnúť: " : "Pripnúť: "));
+    });
+  }
+  function findPinned(pin) {
+    if (!partyFor(pin.party)) return null;
+    var list = offersFor(pin.party);
+    for (var i = 0; i < list.length; i++) if (list[i].id === pin.id) return list[i];
+    return null;
+  }
+  function goneCard(pin, idx) {
+    var c = el("article", "offer gone");
+    var m = el("div", "offer-media no-photo");
+    m.appendChild(el("span", "media-fallback", "🗂️"));
+    m.firstChild.setAttribute("aria-hidden", "true");
+    c.appendChild(m);
+    var b = el("div", "offer-body");
+    b.appendChild(el("h3", "offer-hotel", pin.hotel));
+    b.appendChild(el("p", "offer-place", (pin.country_code ? flag(pin.country_code) + " " : "") + pin.place));
+    var d = parseDay(pin.date_from);
+    b.appendChild(el("p", "offer-dates mono", (d ? fmtDay(d, true) : "termín ?") + (pin.nights ? " · " + pin.nights + " " + nightsWord(pin.nights) : "") + (pin.board ? " · " + pin.board : "")));
+    c.appendChild(b);
+    var pr = el("div", "offer-price");
+    pr.appendChild(el("p", "gone-msg", "Ponuka už nie je v ponuke – naposledy " + eur(pin.price) + (pin.at ? " (pripnuté " + shortDay(pin.at, true) + ")" : "")));
+    if (pin.party_label) pr.appendChild(el("span", "pin-party", "skupina: " + pin.party_label));
+    var act = el("div", "offer-actions");
+    if (pin.url) {
+      var a = el("a", "btn btn-quiet", "Pôvodný odkaz ↗");
+      a.href = pin.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "Pôvodný odkaz na ponuku " + pin.hotel + " (nové okno, ponuka už nemusí existovať)");
+      act.appendChild(a);
+    }
+    var rm = el("button", "pin-btn", "✕ Odstrániť");
+    rm.type = "button";
+    rm.setAttribute("aria-label", "Odstrániť z pripnutých: " + pin.hotel);
+    rm.addEventListener("click", function () { PINS.splice(idx, 1); savePins(); refreshPinButtons(); renderPins(); $("h-pins").focus(); });
+    act.appendChild(rm);
+    pr.appendChild(act);
+    if (pin.source_name) pr.appendChild(el("span", "offer-source", "zdroj: " + pin.source_name));
+    c.appendChild(pr);
+    return c;
+  }
+  function renderPins() {
+    var box = $("pins-list");
+    clear(box);
+    var tpl = $("tpl-offer");
+    var found = 0;
+    PINS.forEach(function (pin, i) {
+      var o = findPinned(pin);
+      if (o) { found++; box.appendChild(renderOffer(o, tpl, { pin: pin })); }
+      else box.appendChild(goneCard(pin, i));
+    });
+    var n = PINS.length;
+    $("pins-sub").textContent = n ? n + " " + plural(n, "ponuka", "ponuky", "ponúk") + (n - found ? " · " + (n - found) + " už nie je v ponuke" : "") +
+      " · aktuálna cena a overenie" : "";
+    $("pins-note").textContent = n
+      ? "Pripnuté sa ukladajú len v tomto prehliadači na tomto zariadení – do iného ich prenesiete cez „Preniesť“."
+      : "Zatiaľ nič – ponuku pripnete tlačidlom 📌 Pripnúť na karte. Ukladá sa len v tomto prehliadači na tomto zariadení (prenos cez „Preniesť“).";
+    $("pins-block").classList.toggle("empty-pins", !n);
+    $("pins-export").value = JSON.stringify({ v: 1, pins: PINS });
+  }
+  function importPins(text) {
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { return "Text nie je platný export (JSON) – skopírujte ho celý."; }
+    var list = Array.isArray(raw) ? raw : raw && Array.isArray(raw.pins) ? raw.pins : null;
+    if (!list) return "V texte nie sú žiadne pripnuté ponuky.";
+    var add = 0;
+    list.map(cleanPin).filter(Boolean).forEach(function (p) {
+      if (!PINS.some(function (q) { return q.id === p.id && q.party === p.party; }) && PINS.length < PINS_MAX) { PINS.push(p); add++; }
+    });
+    savePins();
+    refreshPinButtons();
+    renderPins();
+    return add ? "Importované: " + add + " " + plural(add, "ponuka", "ponuky", "ponúk") + "." : "Nič nové – všetky už boli pripnuté.";
+  }
+  function initPins() {
+    loadPins();
+    var btn = $("pins-io-btn"), io = $("pins-io");
+    btn.addEventListener("click", function () {
+      io.hidden = !io.hidden;
+      btn.setAttribute("aria-expanded", io.hidden ? "false" : "true");
+      $("pins-io-msg").textContent = "";
+    });
+    $("pins-copy").addEventListener("click", function () {
+      var ta = $("pins-export"), msg = $("pins-io-msg");
+      function fallback() {
+        ta.focus(); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        msg.textContent = ok ? "Skopírované do schránky." : "Text je označený – skopírujte ho (Ctrl+C / podržať → Kopírovať).";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = "Skopírované do schránky."; }, fallback);
+      } else fallback();
+    });
+    $("pins-import-btn").addEventListener("click", function () {
+      $("pins-io-msg").textContent = importPins($("pins-import").value);
+      $("pins-import").value = "";
+    });
+    $("h-pins").tabIndex = -1;
   }
 
   // ---------- render: offers ----------
@@ -1126,23 +1538,104 @@
     if (title) t.title = title;
     return t;
   }
-  function renderOffer(o, tpl) {
+  // ---------- photo gallery (scroll-snap track, arrows, keyboard; images load on demand) ----------
+  function renderGallery(media, photos, hotel, single) {
+    var gal = el("div", "gal");
+    var track = el("div", "gal-track");
+    var shownN = single ? photos.slice(0, 1) : photos;
+    var slides = shownN.map(function (u, i) {
+      var img = document.createElement("img");
+      img.alt = shownN.length > 1 ? "Foto " + (i + 1) + " z " + shownN.length + ": " + hotel : "Foto: " + hotel;
+      img.decoding = "async";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.width = 640; img.height = 360;
+      img.setAttribute("data-src", u);
+      img.className = "gal-img";
+      track.appendChild(img);
+      return img;
+    });
+    gal.appendChild(track);
+    media.insertBefore(gal, media.firstChild);
+    var loaded = false;
+    function load(img) { if (img && img.getAttribute("data-src")) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); } }
+    function loadAll() { if (loaded) return; loaded = true; slides.forEach(load); }
+    load(slides[0]);
+    function alive() { return slides.filter(function (s) { return s.parentNode; }); }
+    function onBroken(img) {
+      if (img.parentNode) img.parentNode.removeChild(img);
+      if (!alive().length) { media.classList.add("no-photo"); gal.parentNode && gal.parentNode.removeChild(gal); return; }
+      sync();
+    }
+    slides.forEach(function (img) { img.addEventListener("error", function () { onBroken(img); }, { once: true }); });
+    if (shownN.length < 2) { media.classList.toggle("no-photo", !shownN.length); return; }
+    media.classList.add("has-gal");
+    track.tabIndex = 0;
+    track.setAttribute("role", "group");
+    track.setAttribute("aria-roledescription", "galéria");
+    var count = el("span", "gal-count mono");
+    count.setAttribute("aria-hidden", "true");
+    var prev = el("button", "gal-btn gal-prev", "‹"), next = el("button", "gal-btn gal-next", "›");
+    prev.type = next.type = "button";
+    prev.setAttribute("aria-label", "Predchádzajúca fotka – " + hotel);
+    next.setAttribute("aria-label", "Ďalšia fotka – " + hotel);
+    gal.appendChild(prev); gal.appendChild(next); gal.appendChild(count);
+    var dots = el("span", "gal-dots");
+    dots.setAttribute("aria-hidden", "true");
+    gal.appendChild(dots);
+    function idx() { return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0; }
+    function sync() {
+      var n = alive().length, i = Math.min(idx(), n - 1);
+      count.textContent = (i + 1) + " / " + n;
+      track.setAttribute("aria-label", "Fotky hotela " + hotel + ": " + (i + 1) + " z " + n + " (šípky vľavo/vpravo)");
+      clear(dots);
+      for (var d = 0; d < n; d++) dots.appendChild(el("i", d === i ? "on" : ""));
+      prev.hidden = next.hidden = n < 2;
+    }
+    function go(i) {
+      loadAll();
+      var n = alive().length;
+      if (n < 2) return;
+      i = (i + n) % n;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function (e) { e.preventDefault(); go(idx() - 1); });
+    next.addEventListener("click", function (e) { e.preventDefault(); go(idx() + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(alive().length - 1); }
+    });
+    var raf = 0;
+    track.addEventListener("scroll", function () {
+      loadAll();
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; sync(); });
+    }, { passive: true });
+    ["pointerenter", "focusin", "touchstart"].forEach(function (ev) { gal.addEventListener(ev, loadAll, { passive: true, once: true }); });
+    sync();
+  }
+
+  function offerHue(o) {
+    var hue = 0;
+    for (var hi = 0; hi < o.country.length; hi++) hue = (hue * 31 + o.country.charCodeAt(hi)) % 360;
+    return hue;
+  }
+  // opt: {compact: true (watched strip: cover only, fewer tags), more: n other terms, pin: pin snapshot (pins block)}
+  function renderOffer(o, tpl, opt) {
+    opt = opt || {};
     var node = tpl.content.firstElementChild.cloneNode(true);
     var over = o.price_total > CFG.budget;
     if (over) node.classList.add("over");
+    if (opt.compact) node.classList.add("compact");
+    if (o.estimated) node.classList.add("est");
+    node.setAttribute("data-offer", o.id);
 
-    var hue = 0;
-    for (var hi = 0; hi < o.country.length; hi++) hue = (hue * 31 + o.country.charCodeAt(hi)) % 360;
-    node.querySelector(".offer-media").style.setProperty("--hue", hue);
-    var img = node.querySelector("img");
-    if (o.image) {
-      img.addEventListener("error", function () { img.classList.add("broken"); img.removeAttribute("src"); }, { once: true });
-      img.referrerPolicy = "no-referrer";
-      img.src = o.image;
-      img.alt = "Foto: " + o.hotel;
-    } else {
-      img.classList.add("broken");
-    }
+    var media = node.querySelector(".offer-media");
+    media.style.setProperty("--hue", offerHue(o));
+    renderGallery(media, photosOf(o), o.hotel, opt.compact);
 
     node.querySelector(".offer-hotel").textContent = o.hotel;
     if (o.watched) {
@@ -1150,8 +1643,6 @@
       var wm = node.querySelector(".watch-mark");
       wm.hidden = false;
       wm.title = "Sledovaný hotel (" + o.watched + ")";
-      wm.setAttribute("role", "img");
-      wm.setAttribute("aria-label", "Sledovaný hotel");
     }
     var stars = node.querySelector(".offer-stars");
     if (o.stars) {
@@ -1162,7 +1653,7 @@
     }
     var place = [o.place, o.region].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ");
     node.querySelector(".offer-place").textContent = flag(o.country_code) + " " + (place ? place + " · " : "") + o.country +
-      (o.continent !== "Európa" ? " · " + o.continent : "");
+      (o.continent !== "Európa" && !opt.compact ? " · " + o.continent : "");
 
     var df = parseDay(o.date_from), dt = parseDay(o.date_to);
     var dates = df ? fmtDay(df, !dt) + (dt ? " → " + fmtDay(dt, true) : "") : "termín neuvedený";
@@ -1170,7 +1661,7 @@
     node.querySelector(".offer-dates").textContent = dates;
 
     var tags = node.querySelector(".offer-tags");
-    if (o.board) tags.appendChild(tag("tag-board" + (AI_BOARDS[o.board] ? " ai" : ""), o.board, BOARD_LABEL[o.board] || o.board));
+    if (o.board) tags.appendChild(tag("tag-board" + (AI_BOARDS[o.board] ? " ai" : ""), opt.compact ? o.board : BOARD_LABEL[o.board] || o.board, BOARD_LABEL[o.board] || o.board));
     else tags.appendChild(tag("", "strava ?", "Strava neuvedená"));
     if (o.transport === "flight") tags.appendChild(tag("tag-dep", "✈️ " + (o.departure || "let"), "Odlet"));
     else tags.appendChild(tag("", "🚗 vlastná doprava"));
@@ -1180,7 +1671,8 @@
       else tags.appendChild(tag("tag-pets-unk", "🐕 psy: neznáme", "Overte u ubytovania"));
     }
     if (o.rating) tags.appendChild(tag("", "⭐ " + o.rating.toFixed(1).replace(".", ",") + "/10", "Hodnotenie hostí"));
-    if (o.score !== null) tags.appendChild(tag("tag-score", "skóre " + Math.round(o.score), "Skóre zhody s kritériami (0–100)"));
+    if (o.score !== null && !opt.compact) tags.appendChild(tag("tag-score", "skóre " + Math.round(o.score), "Skóre zhody s kritériami (0–100)"));
+    if (opt.more) tags.appendChild(tag("", "+" + opt.more + " " + plural(opt.more, "ďalší termín", "ďalšie termíny", "ďalších termínov")));
 
     var orig = node.querySelector(".price-orig");
     if (o.price_original && o.price_original > o.price_total) {
@@ -1189,55 +1681,83 @@
     } else orig.remove();
     var dp = discPct(o);
     var badge = node.querySelector(".disc-badge");
-    if (dp > 0 || o.discount_label) badge.textContent = (dp > 0 ? "−" + dp + " %" : "") + (o.discount_label ? (dp > 0 ? " · " : "") + o.discount_label : "");
+    if (dp > 0 || (o.discount_label && !opt.compact)) badge.textContent = (dp > 0 ? "−" + dp + " %" : "") + (o.discount_label && !opt.compact ? (dp > 0 ? " · " : "") + o.discount_label : "");
 
-    var party = partyLong();
+    var party = partyOfOffer(o);
+    var pl = party ? partyText(party.adults, party.kids) : partyLong();
+    var ps = party ? partyShortOf(party) : partyShort();
     var total = node.querySelector(".price-total");
-    total.textContent = eur(pv(eff(o)));
+    total.textContent = eur(pvOf(eff(o), party));
     var sub = node.querySelector(".price-sub");
-    sub.textContent = perPerson() ? "za osobu · spolu " + eur(o.price_total) : "spolu za " + (partyShort() || "skupinu");
-    total.setAttribute("title", (o.price_exact ? "Presná cena za " : "Orientačná cena za ") + party + (o.price_note ? " – " + o.price_note : ""));
+    sub.textContent = perPerson() ? "za osobu · spolu " + eur(eff(o)) : "spolu za " + (ps || "skupinu");
+    total.setAttribute("title", (o.price_exact ? "Presná cena za " : o.estimated ? "Odhad ceny za " : "Orientačná cena za ") + pl + (o.price_note ? " – " + o.price_note : ""));
+    var row = node.querySelector(".price-row");
     if (o.price_exact) {
-      var ex = el("span", "exact-badge", "✓ presná cena" + (partyShort() ? " " + partyShort() : ""));
-      ex.title = "Cestovka vypočítala cenu priamo pre " + party;
-      node.querySelector(".price-row").appendChild(ex);
+      var ex = el("span", "exact-badge", "✓ presná cena" + (ps ? " " + ps : ""));
+      ex.title = "Cestovka vypočítala cenu priamo pre " + pl;
+      row.appendChild(ex);
+    } else if (o.estimated) {
+      var eb = el("span", "est-badge", opt.compact ? "≈ odhad pre " + party.persons + " os." : "≈ odhad");
+      eb.title = o.price_note;
+      row.appendChild(eb);
+      if (!opt.compact) {
+        var en = node.querySelector(".price-note");
+        en.textContent = "≈ odhad pre " + party.persons + " os. (prepočet z „" + o.estimated.from + "“)";
+        en.title = o.price_note;
+      }
     } else {
-      var note = node.querySelector(".price-note");
-      note.textContent = "≈ orientačne" + (o.price_note ? ": " + o.price_note.replace(/^orientačne:?\s*/i, "") : "");
-      note.title = o.price_note || ("Cestovka nedáva cenu presne pre " + party + " – prepočítané, overte pred rezerváciou");
+      var ab = el("span", "approx-badge", "≈ orientačne");
+      ab.title = o.price_note || "Prepočítané z ceny za osobu – overte pred rezerváciou";
+      row.appendChild(ab);
+      if (!opt.compact) {
+        var note = node.querySelector(".price-note");
+        note.textContent = "≈ " + (o.price_note ? o.price_note.replace(/^orientačne:?\s*/i, "") : "orientačne");
+        note.title = o.price_note || ("Cestovka nedáva cenu presne pre " + pl + " – prepočítané, overte pred rezerváciou");
+      }
     }
 
     var vb = verifyBadge(o);
     if (vb) {
       var vbox = node.querySelector(".price-verify");
       vbox.appendChild(vb[0]);
-      if (vb[1]) vbox.appendChild(vb[1]);
-      if (o.price_verified) vbox.appendChild(el("span", "price-listed", "cena v ponuke cestovky: " + eur(pv(o.price_total))));
+      if (vb[1] && !opt.compact) vbox.appendChild(vb[1]);
+      if (o.price_verified && !opt.compact) vbox.appendChild(el("span", "price-listed", "cena v ponuke cestovky: " + eur(pvOf(o.price_total, party))));
     }
     var trend = node.querySelector(".price-trend");
     var pc = o.price_change;
     var tr;
-    if (pc !== null && pc < 0) tr = el("span", "trend-down", "▼ " + signedEur(pv(pc)));
-    else if (pc !== null && pc > 0) tr = el("span", "trend-up", "▲ " + signedEur(pv(pc)));
+    if (pc !== null && pc < 0) tr = el("span", "trend-down", "▼ " + signedEur(pvOf(pc, party)));
+    else if (pc !== null && pc > 0) tr = el("span", "trend-up", "▲ " + signedEur(pvOf(pc, party)));
     else if (pc === 0) tr = el("span", "trend-flat", "▬ bez zmeny");
     else tr = el("span", "trend-flat", o.first_seen && o.first_seen === o.last_seen ? "🆕 nová" : "");
-    if (pc) tr.setAttribute("aria-label", (pc < 0 ? "Zlacnené o " : "Zdražené o ") + eur(Math.abs(pv(pc))) + " od posledného behu");
+    if (pc) tr.setAttribute("aria-label", (pc < 0 ? "Zlacnené o " : "Zdražené o ") + eur(Math.abs(pvOf(pc, party))) + " od posledného behu");
     trend.appendChild(tr);
-    var sp = sparkline(o.price_history);
+    var sp = opt.compact ? null : sparkline(o.price_history);
     if (sp) trend.appendChild(sp);
 
-    if (o.price_total > CFG.cap) node.querySelector(".price-warn").textContent = "⚠ nad strop " + eur(CFG.cap) + " (sledovaný hotel)";
+    if (opt.pin) {
+      var pin = opt.pin, d = eff(o) - pin.price;
+      var pb = node.querySelector(".price-pin");
+      pb.appendChild(el("span", "", "📌 od pripnutia " + (pin.at ? "(" + shortDay(pin.at) + ")" : "") + ": "));
+      pb.appendChild(el("strong", d < 0 ? "good" : d > 0 ? "bad" : "", d ? (d < 0 ? "▼ " : "▲ ") + signedEur(pvOf(d, party)) : "bez zmeny"));
+      if (d) pb.appendChild(el("span", "muted", " (vtedy " + eur(pvOf(pin.price, party)) + ")"));
+      if (party && CFG.party && party.id !== CFG.party.id) pb.appendChild(el("span", "pin-party", "pre skupinu " + (party.custom ? compactParty(party) : party.nazov)));
+    }
+
+    if (o.price_total > CFG.cap) node.querySelector(".price-warn").textContent = "⚠ nad strop " + eur(CFG.cap) + (o.watched ? " (sledovaný hotel)" : "");
     else if (over) node.querySelector(".price-warn").textContent = "⚠ nad budget o " + eur(o.price_total - CFG.budget);
 
     var a = node.querySelector(".btn");
     if (o.url) {
       a.href = o.url;
       a.setAttribute("aria-label", "Zobraziť ponuku " + o.hotel + " na " + o.source_name + " (nové okno)");
+      if (opt.compact) a.textContent = "Ponuka ↗";
     } else {
       a.removeAttribute("target");
       a.setAttribute("aria-disabled", "true");
       a.textContent = "Odkaz chýba";
     }
+    setupPinBtn(node.querySelector(".pin-btn"), o);
     node.querySelector(".offer-source").textContent = "zdroj: " + o.source_name;
     return node;
   }
@@ -1375,6 +1895,7 @@
     var list = sortOffers(allOffers.filter(function (o) { return matches(o); }));
     renderPills(list);
     renderKpis(list);
+    renderPins();
     renderWatch();
     renderCheapStrip();
     renderOffers(list);
@@ -1386,6 +1907,7 @@
     data = json && typeof json === "object" ? json : {};
     readParties();
     VERIFY_SRC = strList(data.verify && data.verify.sources, 20);
+    PHOTOS = data.photos && typeof data.photos === "object" && !Array.isArray(data.photos) ? data.photos : {};
     everyOffer = expandOffers(Array.isArray(data.offers) ? data.offers : []).map(normOffer).filter(Boolean);
     allOffers = everyOffer;
     CFG = buildConfig();
@@ -1397,6 +1919,7 @@
     state = loadState();
     applyParty();
     initControls();
+    initPins();
     renderTimes();
     update();
     setInterval(renderTimes, 60000);

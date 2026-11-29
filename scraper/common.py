@@ -353,3 +353,94 @@ def facilities(text, only=None):
     """Sorted facility codes found in a card's text (see _FAC), e.g. ['aq', 'kc']."""
     t = str(text or "")
     return sorted(k for k, rx in _FAC_RX.items() if (only is None or k in only) and rx.search(t))
+
+
+# --- hotel photos: one compact map per hotel in offers.json instead of one image per offer ---------------------------
+# Adapters may give an offer "photos" (list of https URLs, the listing/API data they already fetch – no extra request);
+# "image" stays the cover. run.py pack_photos() moves them into offers.json "photos": {photo_key: [url, …]} (≤ PHOTOS_MAX
+# per hotel, merged over every offer/source of the hotel) and drops an offer's "image" when it is the hotel's first photo.
+# The 2nd+ URLs of a hotel are stored relative to its first one (same folder: "b.jpg", same host: "/x/b.jpg"); readers
+# resolve them like a browser does (urljoin / new URL(rel, first)). site/app.js photoKey() must match photo_key().
+PHOTOS_MAX = 5
+_PK_DROP = re.compile(r"[̀-ͯ]")
+_PK_KEEP = re.compile(r"[^a-z0-9]")
+
+
+def photo_key(hotel, country_code=None):
+    """'Hotel Süral Saray', 'TR' -> 'hotelsuralsaray|TR' (lower case, NFKD without accents, letters and digits only)."""
+    s = _PK_KEEP.sub("", _PK_DROP.sub("", unicodedata.normalize("NFKD", str(hotel or "").lower())))
+    return f"{s}|{(country_code or '').upper()}"
+
+
+def photo_list(*groups, limit=PHOTOS_MAX):
+    """Unique https photo URLs (in order) from URLs or lists of URLs; the same picture on another host of the same
+    agency group (img.kartago.sk / img.fischer.sk) counts once (compared by path + query)."""
+    out, seen = [], set()
+    for g in groups:
+        for u in (g if isinstance(g, (list, tuple)) else [g]):
+            u = https_or_none(u.strip() if isinstance(u, str) else u)
+            if not u or len(u) > 500 or any(c in u for c in ' "<>\\'):
+                continue
+            p = urlsplit(u)
+            k = (p.path, p.query)
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(u)
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def _rel(u, first):
+    a, b = urlsplit(u), urlsplit(first)
+    if a.netloc != b.netloc or a.fragment:
+        return u
+    q = "?" + a.query if a.query else ""
+    folder = b.path.rsplit("/", 1)[0] + "/"
+    if a.path.startswith(folder) and "/" not in a.path[len(folder):]:
+        name = a.path[len(folder):]
+        if name and ":" not in name and not name.startswith((".", "?", "#")):
+            return name + q
+    return a.path + q if a.path.startswith("/") and not a.path.startswith("//") else u
+
+
+def resolve_photos(lst):
+    """Stored list (first absolute, others maybe relative) -> absolute https URLs."""
+    from urllib.parse import urljoin
+    if not lst or not https_or_none(lst[0]):
+        return []
+    return [u for u in (lst[0], *(urljoin(lst[0], x) for x in lst[1:] if isinstance(x, str))) if https_or_none(u)]
+
+
+def pack_photos(offers, limit=PHOTOS_MAX):
+    """(offers without "photos" and without an "image" equal to the hotel's first photo, {photo_key: [stored urls]}).
+    The input offers are not changed."""
+    by = {}
+    for o in offers:
+        k = photo_key(o.get("hotel"), o.get("country_code"))
+        by[k] = photo_list(by.get(k, []), o.get("image"), o.get("photos") or [], limit=limit)
+    photos = {k: [v[0]] + [_rel(u, v[0]) for u in v[1:]] for k, v in by.items() if v}
+    out = []
+    for o in offers:
+        c = dict(o)
+        c.pop("photos", None)
+        first = by.get(photo_key(o.get("hotel"), o.get("country_code")))
+        if c.get("image") and first and c["image"] == first[0]:
+            c.pop("image")
+        out.append(c)
+    return out, photos
+
+
+def unpack_photos(offers, photos):
+    """Inverse of pack_photos() for offers read back from an older offers.json: "image" (cover) and "photos"."""
+    out = []
+    for o in offers:
+        c = dict(o)
+        lst = resolve_photos((photos or {}).get(photo_key(o.get("hotel"), o.get("country_code"))) or [])
+        if lst:
+            if not c.get("image"):
+                c["image"] = lst[0]
+            c["photos"] = lst
+        out.append(c)
+    return out

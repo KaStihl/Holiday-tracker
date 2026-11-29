@@ -61,6 +61,20 @@
     "children_ages": [],
     "party_size": 2,
     "label": "2 dospelí"
+   },
+   {
+    "id": "a2-c8-10-12",
+    "nazov": "2+3 (8,10,12) – na požiadanie",
+    "adults": 2,
+    "children_ages": [
+     8,
+     10,
+     12
+    ],
+    "party_size": 5,
+    "label": "2 dospelí + 3 deti (8, 10, 12 r.)",
+    "on_demand": true,
+    "expires": "2026-10-31"
    }
   ],
   "default_party": "a1-c10-12",
@@ -189,7 +203,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-1",
    "score": 47,
    "first_seen": "2026-10-15",
@@ -238,7 +251,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-2",
    "score": 70,
    "first_seen": "2026-10-15",
@@ -301,7 +313,6 @@
    "discount_pct": 18,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-3",
    "score": 51,
    "first_seen": "2026-10-21",
@@ -371,7 +382,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": true,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-4",
    "score": 81,
    "first_seen": "2026-10-17",
@@ -433,7 +443,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-5",
    "score": 54,
    "first_seen": "2026-10-14",
@@ -534,7 +543,6 @@
    "discount_pct": 12,
    "discount_label": "Last minute",
    "pets_allowed": null,
-   "image": "javascript:alert(1)",
    "url": "https://example.com/ukazka/ponuka-7",
    "score": 76,
    "first_seen": "2026-10-13",
@@ -607,7 +615,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": false,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-8",
    "score": 90,
    "first_seen": "2026-10-17",
@@ -669,7 +676,6 @@
    "discount_pct": 15,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "javascript:alert(1)",
    "score": 56,
    "first_seen": "2026-10-21",
@@ -715,7 +721,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-10",
    "score": 94,
    "first_seen": "2026-10-18",
@@ -773,7 +778,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-11",
    "score": 51,
    "first_seen": "2026-10-13",
@@ -877,7 +881,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-13",
    "score": 89,
    "first_seen": "2026-10-16",
@@ -943,7 +946,6 @@
    "discount_pct": 12,
    "discount_label": "Last minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-14",
    "score": 79,
    "first_seen": "2026-10-21",
@@ -1014,7 +1016,6 @@
    "discount_pct": 15,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-15",
    "score": 95,
    "first_seen": "2026-10-17",
@@ -1064,7 +1065,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-16",
    "score": 75,
    "first_seen": "2026-10-16",
@@ -1121,7 +1121,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-17",
    "score": 70,
    "first_seen": "2026-10-17",
@@ -1238,7 +1237,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-19",
    "score": 63,
    "first_seen": "2026-10-12",
@@ -1284,7 +1282,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-20",
    "score": 71,
    "first_seen": "2026-10-17",
@@ -1330,7 +1327,6 @@
    "discount_pct": 10,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-21",
    "score": 84,
    "first_seen": "2026-10-21",
@@ -1368,7 +1364,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": true,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-22",
    "score": 93,
    "first_seen": "2026-10-15",
@@ -1438,7 +1433,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-23",
    "score": 60,
    "first_seen": "2026-10-15",
@@ -1554,7 +1548,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": true,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-25",
    "score": 67,
    "first_seen": "2026-10-17",
@@ -1620,7 +1613,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/ponuka-26",
    "score": 95,
    "first_seen": "2026-10-15",
@@ -1687,7 +1679,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-1",
    "score": 67,
    "first_seen": "2026-10-18",
@@ -1725,7 +1716,6 @@
    "discount_pct": 18,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-2",
    "score": 65,
    "first_seen": "2026-10-18",
@@ -1774,7 +1764,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-3",
    "score": 66,
    "first_seen": "2026-10-18",
@@ -1858,7 +1847,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-5",
    "score": 70,
    "first_seen": "2026-10-18",
@@ -1896,7 +1884,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-6",
    "score": 61,
    "first_seen": "2026-10-18",
@@ -1951,7 +1938,6 @@
    "discount_pct": 18,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-7",
    "score": 74,
    "first_seen": "2026-10-18",
@@ -1997,7 +1983,6 @@
    "discount_pct": 25,
    "discount_label": "Last minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-8",
    "score": 68,
    "first_seen": "2026-10-18",
@@ -2046,7 +2031,6 @@
    "discount_pct": 10,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-9",
    "score": 91,
    "first_seen": "2026-10-18",
@@ -2135,7 +2119,6 @@
    "discount_pct": 10,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-11",
    "score": 76,
    "first_seen": "2026-10-18",
@@ -2185,7 +2168,6 @@
    "discount_pct": 10,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-12",
    "score": 90,
    "first_seen": "2026-10-18",
@@ -2244,7 +2226,6 @@
    "discount_pct": 18,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-13",
    "score": 77,
    "first_seen": "2026-10-18",
@@ -2281,7 +2262,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-14",
    "score": 86,
    "first_seen": "2026-10-18",
@@ -2331,7 +2311,6 @@
    "discount_pct": 18,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-15",
    "score": 39,
    "first_seen": "2026-10-18",
@@ -2416,7 +2395,6 @@
    "discount_pct": 10,
    "discount_label": "First minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-17",
    "score": 74,
    "first_seen": "2026-10-18",
@@ -2469,7 +2447,6 @@
    "discount_pct": 25,
    "discount_label": "Last minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-18",
    "score": 36,
    "first_seen": "2026-10-18",
@@ -2520,7 +2497,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-19",
    "score": 68,
    "first_seen": "2026-10-18",
@@ -2570,7 +2546,6 @@
    "discount_pct": 25,
    "discount_label": "Last minute",
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-20",
    "score": 34,
    "first_seen": "2026-10-18",
@@ -2607,7 +2582,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/ukazka/daleka-21",
    "score": 53,
    "first_seen": "2026-10-18",
@@ -2805,7 +2779,6 @@
    "discount_pct": null,
    "discount_label": null,
    "pets_allowed": null,
-   "image": null,
    "url": "https://example.com/sural-4",
    "score": 40,
    "first_seen": "2026-10-15",
@@ -4694,6 +4667,470 @@
    ],
    "price_note": "orientačne: cena za osobu pri 2 dospelých × 2",
    "party": "a2"
+  },
+  {
+   "id": "ukazka:9f7c2b48a898@a2-c8-10-12",
+   "base": "ukazka:9f7c2b48a898",
+   "price_total": 2731,
+   "price_history": [
+    [
+     "2026-10-15",
+     2731
+    ],
+    [
+     "2026-10-16",
+     2731
+    ]
+   ],
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:fa94ac07f561@a2-c8-10-12",
+   "base": "ukazka:fa94ac07f561",
+   "price_total": 4224,
+   "price_history": [
+    [
+     "2026-10-15",
+     4224
+    ],
+    [
+     "2026-10-16",
+     4083
+    ],
+    [
+     "2026-10-17",
+     4130
+    ],
+    [
+     "2026-10-18",
+     3988
+    ],
+    [
+     "2026-10-19",
+     3926
+    ],
+    [
+     "2026-10-20",
+     4020
+    ],
+    [
+     "2026-10-21",
+     4224
+    ]
+   ],
+   "price_change": 173,
+   "price_note": "orientačne: cena za osobu pri 2 dospelých × 4",
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:db60bdda0355@a2-c8-10-12",
+   "base": "ukazka:db60bdda0355",
+   "price_total": 3232,
+   "price_original": 3941,
+   "price_history": [
+    [
+     "2026-10-21",
+     3146
+    ],
+    [
+     "2026-10-22",
+     3016
+    ],
+    [
+     "2026-10-23",
+     3059
+    ],
+    [
+     "2026-10-24",
+     3059
+    ],
+    [
+     "2026-10-25",
+     3102
+    ],
+    [
+     "2026-10-26",
+     3188
+    ],
+    [
+     "2026-10-27",
+     3132
+    ],
+    [
+     "2026-10-28",
+     3002
+    ],
+    [
+     "2026-10-29",
+     3232
+    ]
+   ],
+   "price_change": 195,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:69a8637f6b34@a2-c8-10-12",
+   "base": "ukazka:69a8637f6b34",
+   "price_total": 3191,
+   "price_history": [
+    [
+     "2026-10-17",
+     3507
+    ],
+    [
+     "2026-10-18",
+     3507
+    ],
+    [
+     "2026-10-19",
+     3551
+    ],
+    [
+     "2026-10-20",
+     3551
+    ],
+    [
+     "2026-10-21",
+     3551
+    ],
+    [
+     "2026-10-22",
+     3191
+    ]
+   ],
+   "price_change": -305,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:48d7c9cd6c18@a2-c8-10-12",
+   "base": "ukazka:48d7c9cd6c18",
+   "price_total": 5566,
+   "price_history": [
+    [
+     "2026-10-14",
+     5802
+    ],
+    [
+     "2026-10-15",
+     5566
+    ]
+   ],
+   "price_change": -200,
+   "price_note": "orientačne: cena za osobu pri 2 dospelých × 4",
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:60bde284604a@a2-c8-10-12",
+   "base": "ukazka:60bde284604a",
+   "price_total": 2904,
+   "price_original": 3541,
+   "price_history": [
+    [
+     "2026-10-12",
+     3120
+    ],
+    [
+     "2026-10-13",
+     3162
+    ],
+    [
+     "2026-10-14",
+     3162
+    ],
+    [
+     "2026-10-15",
+     3206
+    ],
+    [
+     "2026-10-16",
+     3206
+    ],
+    [
+     "2026-10-17",
+     2904
+    ]
+   ],
+   "price_change": -256,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:a3705fcb2be1@a2-c8-10-12",
+   "base": "ukazka:a3705fcb2be1",
+   "price_total": 4273,
+   "price_original": 4856,
+   "price_history": [
+    [
+     "2026-10-13",
+     4589
+    ],
+    [
+     "2026-10-14",
+     4589
+    ],
+    [
+     "2026-10-15",
+     4676
+    ],
+    [
+     "2026-10-16",
+     4676
+    ],
+    [
+     "2026-10-17",
+     4762
+    ],
+    [
+     "2026-10-18",
+     4762
+    ],
+    [
+     "2026-10-19",
+     4633
+    ],
+    [
+     "2026-10-20",
+     4273
+    ]
+   ],
+   "price_change": -305,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:e3990d2293a4@a2-c8-10-12",
+   "base": "ukazka:e3990d2293a4",
+   "price_total": 4267,
+   "price_history": [
+    [
+     "2026-10-17",
+     4393
+    ],
+    [
+     "2026-10-18",
+     4393
+    ],
+    [
+     "2026-10-19",
+     4252
+    ],
+    [
+     "2026-10-20",
+     4188
+    ],
+    [
+     "2026-10-21",
+     4188
+    ],
+    [
+     "2026-10-22",
+     4188
+    ],
+    [
+     "2026-10-23",
+     4267
+    ]
+   ],
+   "price_change": 67,
+   "price_note": "orientačne: cena za osobu pri 2 dospelých × 4",
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:319ad1af24ab@a2-c8-10-12",
+   "base": "ukazka:319ad1af24ab",
+   "price_total": 3808,
+   "price_original": 4480,
+   "price_history": [
+    [
+     "2026-10-21",
+     3808
+    ],
+    [
+     "2026-10-22",
+     3750
+    ],
+    [
+     "2026-10-23",
+     3808
+    ]
+   ],
+   "price_change": 49,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:15bceba84718@a2-c8-10-12",
+   "base": "ukazka:15bceba84718",
+   "price_total": 4918,
+   "price_history": [
+    [
+     "2026-10-18",
+     5234
+    ],
+    [
+     "2026-10-19",
+     5177
+    ],
+    [
+     "2026-10-20",
+     5263
+    ],
+    [
+     "2026-10-21",
+     5306
+    ],
+    [
+     "2026-10-22",
+     5350
+    ],
+    [
+     "2026-10-23",
+     4918
+    ]
+   ],
+   "price_change": -366,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:d37fa15d2d9a@a2-c8-10-12",
+   "base": "ukazka:d37fa15d2d9a",
+   "price_total": 3342,
+   "price_history": [
+    [
+     "2026-10-13",
+     3247
+    ],
+    [
+     "2026-10-14",
+     3106
+    ],
+    [
+     "2026-10-15",
+     3043
+    ],
+    [
+     "2026-10-16",
+     2902
+    ],
+    [
+     "2026-10-17",
+     2838
+    ],
+    [
+     "2026-10-18",
+     2838
+    ],
+    [
+     "2026-10-19",
+     3342
+    ]
+   ],
+   "price_change": 427,
+   "price_note": "orientačne: cena za osobu pri 2 dospelých × 4",
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:aa8e41dc4ae8@a2-c8-10-12",
+   "base": "ukazka:aa8e41dc4ae8",
+   "price_total": 3044,
+   "price_original": 3712,
+   "price_history": [
+    [
+     "2026-10-23",
+     3362
+    ],
+    [
+     "2026-10-24",
+     3044
+    ]
+   ],
+   "price_change": -268,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:35e579f8038a@a2-c8-10-12",
+   "base": "ukazka:35e579f8038a",
+   "price_total": 3172,
+   "price_history": [
+    [
+     "2026-10-16",
+     3172
+    ],
+    [
+     "2026-10-17",
+     3172
+    ],
+    [
+     "2026-10-18",
+     3172
+    ],
+    [
+     "2026-10-19",
+     3172
+    ],
+    [
+     "2026-10-20",
+     3042
+    ],
+    [
+     "2026-10-21",
+     2984
+    ],
+    [
+     "2026-10-22",
+     2854
+    ],
+    [
+     "2026-10-23",
+     3172
+    ]
+   ],
+   "price_change": 268,
+   "party": "a2-c8-10-12"
+  },
+  {
+   "id": "ukazka:4a437cb3146b@a2-c8-10-12",
+   "base": "ukazka:4a437cb3146b",
+   "price_total": 6078,
+   "price_original": 6907,
+   "price_history": [
+    [
+     "2026-10-21",
+     6314
+    ],
+    [
+     "2026-10-22",
+     6173
+    ],
+    [
+     "2026-10-23",
+     6220
+    ],
+    [
+     "2026-10-24",
+     6220
+    ],
+    [
+     "2026-10-25",
+     6314
+    ],
+    [
+     "2026-10-26",
+     6173
+    ],
+    [
+     "2026-10-27",
+     6267
+    ],
+    [
+     "2026-10-28",
+     6267
+    ],
+    [
+     "2026-10-29",
+     6078
+    ]
+   ],
+   "price_change": -160,
+   "price_note": "orientačne: cena za osobu pri 2 dospelých × 4",
+   "party": "a2-c8-10-12"
   }
  ],
  "watched": [
@@ -4728,6 +5165,213 @@
  "verify": {
   "sources": [
    "ukazka"
+  ]
+ },
+ "photos": {
+  "ukazkovyhotel1|HR": [
+   "https://picsum.photos/seed/dov0e1555110/800/450",
+   "/seed/dov0e1555111/800/450",
+   "/seed/dov0e1555112/800/450"
+  ],
+  "ukazkovyhotel2|TR": [
+   "https://picsum.photos/seed/dov806476790/800/450",
+   "/seed/dov806476791/800/450",
+   "/seed/dov806476792/800/450",
+   "/seed/dov806476793/800/450"
+  ],
+  "ukazkovyhotel3|CY": [
+   "https://picsum.photos/seed/dov06f5771e0/800/450"
+  ],
+  "ukazkovyhotel4|IT": [
+   "https://picsum.photos/seed/dov9ad797950/800/450",
+   "/seed/dov9ad797951/800/450",
+   "/seed/dov9ad797952/800/450",
+   "/seed/dov9ad797953/800/450",
+   "/seed/dov9ad797954/800/450"
+  ],
+  "ukazkovybresortbspamare5|GR": [
+   "https://picsum.photos/seed/dov9214ca520/800/450",
+   "/seed/dov9214ca521/800/450"
+  ],
+  "ukazkovyhotel7|MT": [
+   "https://picsum.photos/seed/dovfdeda4f90/800/450",
+   "/seed/dovfdeda4f91/800/450",
+   "/seed/dovfdeda4f92/800/450"
+  ],
+  "ukazkovyhotel8|HR": [
+   "https://picsum.photos/seed/dov0350294b0/800/450",
+   "/seed/dov0350294b1/800/450",
+   "/seed/dov0350294b2/800/450",
+   "/seed/dov0350294b3/800/450"
+  ],
+  "ukazkovyhotel9|TR": [
+   "https://picsum.photos/seed/dovab0057330/800/450"
+  ],
+  "ukazkovyhotel10|CY": [
+   "https://picsum.photos/seed/dovc9cb92d30/800/450",
+   "/seed/dovc9cb92d31/800/450",
+   "/seed/dovc9cb92d32/800/450",
+   "/seed/dovc9cb92d33/800/450",
+   "/seed/dovc9cb92d34/800/450"
+  ],
+  "ukazkovyhotel11|IT": [
+   "https://picsum.photos/seed/dovde28e6b60/800/450",
+   "/seed/dovde28e6b61/800/450"
+  ],
+  "ukazkovyhotel13|ES": [
+   "https://picsum.photos/seed/dovb892c4a20/800/450",
+   "/seed/dovb892c4a21/800/450",
+   "/seed/dovb892c4a22/800/450"
+  ],
+  "ukazkovyhotel14|MT": [
+   "https://picsum.photos/seed/dov73ed7d1b0/800/450",
+   "/seed/dov73ed7d1b1/800/450",
+   "/seed/dov73ed7d1b2/800/450",
+   "/seed/dov73ed7d1b3/800/450"
+  ],
+  "ukazkovyhotel15|HR": [
+   "https://picsum.photos/seed/dovccdc82600/800/450"
+  ],
+  "ukazkovyhotel16|TR": [
+   "https://picsum.photos/seed/dov84f2244d0/800/450",
+   "/seed/dov84f2244d1/800/450",
+   "/seed/dov84f2244d2/800/450",
+   "/seed/dov84f2244d3/800/450",
+   "/seed/dov84f2244d4/800/450"
+  ],
+  "ukazkovyhotel17|CY": [
+   "https://picsum.photos/seed/dov438f7a6d0/800/450",
+   "/seed/dov438f7a6d1/800/450"
+  ],
+  "ukazkovyhotel19|GR": [
+   "https://picsum.photos/seed/dova648f0d90/800/450",
+   "/seed/dova648f0d91/800/450",
+   "/seed/dova648f0d92/800/450"
+  ],
+  "ukazkovyhotel20|ES": [
+   "https://picsum.photos/seed/dove03512810/800/450",
+   "/seed/dove03512811/800/450",
+   "/seed/dove03512812/800/450",
+   "/seed/dove03512813/800/450"
+  ],
+  "ukazkovyhotel21|MT": [
+   "https://picsum.photos/seed/dov5350f8750/800/450"
+  ],
+  "ukazkovyhotel22|HR": [
+   "https://picsum.photos/seed/dov589b57bc0/800/450",
+   "/seed/dov589b57bc1/800/450",
+   "/seed/dov589b57bc2/800/450",
+   "/seed/dov589b57bc3/800/450",
+   "/seed/dov589b57bc4/800/450"
+  ],
+  "ukazkovyhotel23|TR": [
+   "https://picsum.photos/seed/dov04fe0f5a0/800/450",
+   "/seed/dov04fe0f5a1/800/450"
+  ],
+  "ukazkovyhotel25|IT": [
+   "https://picsum.photos/seed/dov814b86390/800/450",
+   "/seed/dov814b86391/800/450",
+   "/seed/dov814b86392/800/450"
+  ],
+  "ukazkovyhotel26|GR": [
+   "https://picsum.photos/seed/dovf34ca2580/800/450",
+   "/seed/dovf34ca2581/800/450",
+   "/seed/dovf34ca2582/800/450",
+   "/seed/dovf34ca2583/800/450"
+  ],
+  "ukazkovyresorthurghada|EG": [
+   "https://picsum.photos/seed/dov1e80be130/800/450"
+  ],
+  "ukazkovyresortmarsaalam|EG": [
+   "https://picsum.photos/seed/dova75ea5850/800/450",
+   "/seed/dova75ea5851/800/450",
+   "/seed/dova75ea5852/800/450",
+   "/seed/dova75ea5853/800/450",
+   "/seed/dova75ea5854/800/450"
+  ],
+  "ukazkovyresortdjerba|TN": [
+   "https://picsum.photos/seed/dov4e2f74760/800/450",
+   "/seed/dov4e2f74761/800/450"
+  ],
+  "ukazkovyresortdianibeach|KE": [
+   "https://picsum.photos/seed/dova82fe2cf0/800/450",
+   "/seed/dova82fe2cf1/800/450",
+   "/seed/dova82fe2cf2/800/450"
+  ],
+  "ukazkovyresortnungwi|TZ": [
+   "https://picsum.photos/seed/dov13c9579d0/800/450",
+   "/seed/dov13c9579d1/800/450",
+   "/seed/dov13c9579d2/800/450",
+   "/seed/dov13c9579d3/800/450"
+  ],
+  "ukazkovyresortdubaj|AE": [
+   "https://picsum.photos/seed/dove046d8650/800/450"
+  ],
+  "ukazkovyresortrasalkhaimah|AE": [
+   "https://picsum.photos/seed/dov86f5f4b00/800/450",
+   "/seed/dov86f5f4b01/800/450",
+   "/seed/dov86f5f4b02/800/450",
+   "/seed/dov86f5f4b03/800/450",
+   "/seed/dov86f5f4b04/800/450"
+  ],
+  "ukazkovyresortsalalah|OM": [
+   "https://picsum.photos/seed/dovb45304300/800/450",
+   "/seed/dovb45304301/800/450"
+  ],
+  "ukazkovyresortphuket|TH": [
+   "https://picsum.photos/seed/dov082479970/800/450",
+   "/seed/dov082479971/800/450",
+   "/seed/dov082479972/800/450"
+  ],
+  "ukazkovyresortbentota|LK": [
+   "https://picsum.photos/seed/dov3e7b27ef0/800/450",
+   "/seed/dov3e7b27ef1/800/450",
+   "/seed/dov3e7b27ef2/800/450",
+   "/seed/dov3e7b27ef3/800/450"
+  ],
+  "ukazkovyresortphuquoc|VN": [
+   "https://picsum.photos/seed/dov6a0549390/800/450"
+  ],
+  "ukazkovyresortnusadua|ID": [
+   "https://picsum.photos/seed/dovc2b569990/800/450",
+   "/seed/dovc2b569991/800/450",
+   "/seed/dovc2b569992/800/450",
+   "/seed/dovc2b569993/800/450",
+   "/seed/dovc2b569994/800/450"
+  ],
+  "ukazkovyresortjuznymaleatol|MV": [
+   "https://picsum.photos/seed/dov54b25d580/800/450",
+   "/seed/dov54b25d581/800/450"
+  ],
+  "ukazkovyresortbeauvallon|SC": [
+   "https://picsum.photos/seed/dov000d93630/800/450",
+   "/seed/dov000d93631/800/450",
+   "/seed/dov000d93632/800/450"
+  ],
+  "ukazkovyresortpuntacana|DO": [
+   "https://picsum.photos/seed/dov5feee69f0/800/450",
+   "/seed/dov5feee69f1/800/450",
+   "/seed/dov5feee69f2/800/450",
+   "/seed/dov5feee69f3/800/450"
+  ],
+  "ukazkovyresortcancun|MX": [
+   "https://picsum.photos/seed/dov580eee0c0/800/450"
+  ],
+  "ukazkovyresortvaradero|CU": [
+   "https://picsum.photos/seed/dov56fa28810/800/450",
+   "/seed/dov56fa28811/800/450",
+   "/seed/dov56fa28812/800/450",
+   "/seed/dov56fa28813/800/450",
+   "/seed/dov56fa28814/800/450"
+  ],
+  "ukazkovyresortagadir|MA": [
+   "https://picsum.photos/seed/dov92b7a4760/800/450",
+   "/seed/dov92b7a4761/800/450"
+  ],
+  "ukazkovysuralsaray|TR": [
+   "https://picsum.photos/seed/dov29cea22b0/800/450",
+   "/seed/dov29cea22b1/800/450",
+   "/seed/dov29cea22b2/800/450"
   ]
  }
 }

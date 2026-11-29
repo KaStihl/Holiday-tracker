@@ -268,6 +268,81 @@ def extra_parties(cfg):
     return [(p, party_cfg(cfg, p)) for p in cfg.get("parties", [])[1:]]
 
 
+# --- on-demand parties (Actions → Refresh → Run workflow: inputs dospeli + deti_vek) ----------------------------------
+# A dispatch run adds one temporary party for EXTRA_DAYS days (run.py keeps them in site/data/extra_parties.json, at
+# most 2 at a time); it is searched like the extra skupiny (same capped request budgets) and shown on the page as
+# e.g. "2+3 (8,10,12) – na požiadanie". nastavenia.yml stays unchanged; scheduled runs keep it until it expires.
+EXTRA_DAYS = 7
+
+
+def _ages_text(v):
+    """'10,12' / '8, 10 12' / '' / [10, 12] -> [10, 12] (ints 0–17); SettingsError on anything else."""
+    if v is None:
+        return []
+    if isinstance(v, list):
+        items = v
+    else:
+        t = str(v).strip()
+        if t in ("", "-", "0 detí", "bez detí", "[]"):
+            return []
+        items = [x for x in t.replace(";", ",").replace(",", " ").split() if x]
+    if len(items) > 6:
+        raise SettingsError("deti_vek: najviac 6 detí")
+    return [_int(x, "deti_vek", 0, 17) for x in items]
+
+
+def on_demand_name(adults, ages):
+    """'2+3 (8,10,12) – na požiadanie', '3+0 – na požiadanie'."""
+    s = f"{adults}+{len(ages)}" + (f" ({','.join(str(a) for a in ages)})" if ages else "")
+    return f"{s} – na požiadanie"
+
+
+def dispatch_party(adults, ages, cfg, today):
+    """The party asked for in a workflow_dispatch run (inputs dospeli, deti_vek), or None when dospeli is empty/0.
+    -> party dict + on_demand, added, expires (today + EXTRA_DAYS)."""
+    a = str(adults if adults is not None else "").strip()
+    if a in ("", "0"):
+        if str(ages or "").strip():
+            raise SettingsError("deti_vek je vyplnené, ale chýba dospeli (počet dospelých 1–6)")
+        return None
+    if a.endswith(".0"):  # workflow number inputs may arrive as '2.0'
+        a = a[:-2]
+    kids = sorted(_ages_text(ages))
+    p = _party(a, kids, None, "workflow_dispatch (dospeli/deti_vek)", cfg["date_from"])
+    p["nazov"] = on_demand_name(p["adults"], kids)
+    day = date.fromisoformat(str(today)[:10])
+    return dict(p, on_demand=True, added=day.isoformat(), expires=(day + timedelta(days=EXTRA_DAYS)).isoformat())
+
+
+def load_extra_parties(raw, cfg, today):
+    """Valid, unexpired on-demand parties from extra_parties.json content (list); entries that are broken, expired or
+    now one of the skupiny of nastavenia.yml are dropped."""
+    out = []
+    t = str(today)[:10]
+    for x in raw if isinstance(raw, list) else []:
+        try:
+            if not isinstance(x, dict) or not (t <= str(x.get("expires"))[:10]):
+                continue
+            date.fromisoformat(str(x.get("added"))[:10])
+            kids = sorted(_ages_text(x.get("children_ages") or []))
+            p = _party(x.get("adults"), kids, None, "extra_parties.json", cfg["date_from"])
+        except (SettingsError, ValueError, TypeError):
+            continue
+        if any(q["id"] == p["id"] for q in cfg["parties"]) or any(q["id"] == p["id"] for q in out):
+            continue
+        p["nazov"] = on_demand_name(p["adults"], kids)
+        out.append(dict(p, on_demand=True, added=str(x["added"])[:10], expires=str(x["expires"])[:10]))
+    return out
+
+
+def with_extra_parties(cfg, extras):
+    """cfg with the on-demand parties appended after the skupiny (the primary party stays first)."""
+    if not extras:
+        return cfg
+    return dict(cfg, parties=list(cfg["parties"]) + [p for p in extras
+                                                    if not any(q["id"] == p["id"] for q in cfg["parties"])])
+
+
 SIDE_CRITERIA = ("rodinna_izba", "aquapark", "detsky_klub", "all_inclusive")
 SIDE_DEFAULT = {"enabled": True, "max_vzdialenost_od_plaze_m": 300,
                 "oblasti": ["Side", "Kumköy", "Çolaklı", "Evrenseki", "Titreyengöl", "Sorgun", "Kızılağaç", "Manavgat"],
@@ -411,6 +486,8 @@ def criteria_for_display(cfg=CONFIG):
     c["party_label"] = party_label(cfg)
     c.pop("party_id", None)
     c["parties"] = [{"id": p["id"], "nazov": p["nazov"], "adults": p["adults"], "children_ages": p["children_ages"],
-                     "party_size": party_size(p), "label": party_label(p)} for p in cfg.get("parties") or []]
+                     "party_size": party_size(p), "label": party_label(p),
+                     **({"on_demand": True, "expires": p["expires"]} if p.get("on_demand") else {})}
+                    for p in cfg.get("parties") or []]
     c["default_party"] = cfg.get("party_id") or (c["parties"][0]["id"] if c["parties"] else None)
     return c

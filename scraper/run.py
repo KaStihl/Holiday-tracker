@@ -17,9 +17,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from adapters import ADAPTERS  # noqa: E402
-from common import compact_offers, expand_offers, https_or_none, norm_board, norm_country, offer_id  # noqa: E402
-from config import (CONFIG, COUNTRY_NAMES, approx_note, continent, criteria_for_display, extra_parties,  # noqa: E402
-                    party_id, party_short, party_size)
+from common import (compact_offers, expand_offers, https_or_none, norm_board, norm_country, offer_id,  # noqa: E402
+                    pack_photos, photo_key, photo_list, unpack_photos)
+from config import (CONFIG, COUNTRY_NAMES, SettingsError, approx_note, continent, criteria_for_display,  # noqa: E402
+                    dispatch_party, extra_parties, load_extra_parties, party_id, party_short, party_size,
+                    with_extra_parties)
 from watch import keep_limit, match  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +29,7 @@ DATA = ROOT / "site" / "data"
 OFFERS = DATA / "offers.json"
 HISTORY = DATA / "history.json"
 VERIFY = DATA / "verify.json"
+EXTRA_PARTIES = DATA / "extra_parties.json"  # parties asked for via Actions → Refresh → Run workflow (7 days)
 
 HISTORY_POINTS = 90
 # offers.json is embedded in dovolenka.html: above this size the extra parties keep only their best offers
@@ -84,7 +87,10 @@ def normalise(raw, source, source_name, cfg):
     if o["price_original"] and not o.get("discount_pct"):
         o["discount_pct"] = round(100 * (1 - price / o["price_original"]))
     o["url"] = https_or_none(o.get("url"))
-    o["image"] = https_or_none(o.get("image"))
+    o["photos"] = photo_list(o.get("image"), o.get("photos") or [])
+    o["image"] = https_or_none(o.get("image")) or (o["photos"][0] if o["photos"] else None)
+    if not o["photos"]:
+        o.pop("photos")
     if not o["url"]:
         return None
     for k in ("stars", "rating", "region", "place", "departure", "discount_label", "discount_pct", "pets_allowed"):
@@ -513,13 +519,18 @@ def extra_party_offers(mods, sources, offers, cfg):
     return by_party
 
 
-def fit_size(offers, cfg, limit=SIZE_LIMIT):
-    """Compacted offers list; when its JSON is above limit, every extra party keeps only its best offers by score
-    (watched hotels always stay). Returns (offers, cap or None)."""
+def json_size(v):
+    return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode())
+
+
+def fit_size(offers, cfg, limit=SIZE_LIMIT, reserve=0):
+    """Compacted offers list; when its JSON (+ reserve bytes, e.g. the photos map) is above limit, every extra party
+    keeps only its best offers by score (watched hotels always stay). Returns (offers, cap or None)."""
     primary = party_of(cfg)
     rest = [o for o in offers if (o.get("party") or primary) != primary]
     out = compact_offers(offers)
-    size = len(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode())
+    limit -= reserve
+    size = json_size(out)
     cap = None
     if size > limit and rest:
         per = {}
@@ -533,8 +544,9 @@ def fit_size(offers, cfg, limit=SIZE_LIMIT):
                 v = sorted(v, key=lambda o: (not o.get("watched"), -o.get("score", 0), o["price_total"]))
                 keep |= {o["id"] for o in v[:cap]} | {o["id"] for o in v if o.get("watched")}
             out = compact_offers([o for o in offers if (o.get("party") or primary) == primary or o["id"] in keep])
-            size = len(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode())
-        print(f"offers.json above {limit / 1e6:.0f} MB: extra parties capped to their best {cap} offers")
+            size = json_size(out)
+        print(f"offers.json above {(limit + reserve) / 1e6:.0f} MB (photos {reserve / 1e3:.0f} kB): extra parties capped "
+              f"to their best {cap} offers")
     return out, cap
 
 
@@ -548,6 +560,48 @@ def dump(out):
 CARRY_DAYS = 2
 
 
+def previous_offers():
+    """Offers of the previous offers.json, expanded (extra parties) and with their photos back on them."""
+    prev = load(OFFERS, {})
+    return unpack_photos(expand_offers(prev.get("offers", [])), prev.get("photos"))
+
+
+def apply_extra_parties(cfg, today, env, path=EXTRA_PARTIES, write=True):
+    """cfg with the on-demand parties (site/data/extra_parties.json, still valid) + the one asked for in this run
+    (workflow_dispatch inputs dospeli / deti_vek -> env DOVOLENKA_DOSPELI / DOVOLENKA_DETI_VEK) appended to
+    cfg["parties"]. Writes the file back without expired entries. Invalid inputs raise SettingsError."""
+    extras = load_extra_parties(load(path, []), cfg, today)
+    asked = dispatch_party(env.get("DOVOLENKA_DOSPELI"), env.get("DOVOLENKA_DETI_VEK"), cfg, today)
+    if asked:
+        if any(p["id"] == asked["id"] for p in cfg["parties"]):
+            print(f"on-demand party {asked['id']}: already one of the skupiny in nastavenia.yml – nothing to add")
+        else:
+            extras = [asked] + [p for p in extras if p["id"] != asked["id"]]
+            print(f"on-demand party {asked['id']} ({asked['nazov']}) added until {asked['expires']}")
+    extras = sorted(extras, key=lambda p: p["added"], reverse=True)[:EXTRA_PARTIES_MAX]
+    if write:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps([{k: p[k] for k in ("id", "adults", "children_ages", "nazov", "added", "expires")}
+                                    for p in extras], ensure_ascii=False, indent=1), encoding="utf-8")
+    return with_extra_parties(cfg, extras)
+
+
+EXTRA_PARTIES_MAX = 2  # on-demand parties at a time (each costs the capped extra-party requests of every agency)
+
+
+def photo_coverage(offers):
+    """Job log: hotels with photos / with ≥ 2 photos per source."""
+    by = {}
+    for o in offers:
+        n = len(o.get("photos") or ([o["image"]] if o.get("image") else []))
+        by.setdefault(o["source"], {})
+        k = photo_key(o["hotel"], o.get("country_code"))
+        by[o["source"]][k] = max(by[o["source"]].get(k, 0), n)
+    for src, hs in sorted(by.items()):
+        print(f"[{src}] photos: {len(hs)} hotels, {sum(v >= 1 for v in hs.values())} with a photo, "
+              f"{sum(v >= 2 for v in hs.values())} with ≥ 2 (max {max(hs.values(), default=0)})")
+
+
 def carry_over_failed(sources, have_ids, today):
     """Offers of a source that failed this run (403/429/timeout) are kept from the previous offers.json for up to
     CARRY_DAYS since they were last seen, flagged stale – one blocked run shouldn't wipe an agency off the page.
@@ -557,7 +611,7 @@ def carry_over_failed(sources, have_ids, today):
         return []
     limit = date.fromisoformat(today).toordinal() - CARRY_DAYS
     kept = []
-    for o in expand_offers(load(OFFERS, {}).get("offers", [])):
+    for o in previous_offers():
         if o.get("source") not in failed or o.get("id") in have_ids:
             continue
         try:
@@ -575,7 +629,14 @@ def carry_over_failed(sources, have_ids, today):
 
 
 def main(only=None):
+    import os
     cfg = CONFIG
+    if not only:
+        try:
+            cfg = apply_extra_parties(CONFIG, datetime.now(timezone.utc).date().isoformat(), os.environ)
+        except SettingsError as e:
+            print(f"::error title=Skupina na požiadanie::{e}")
+            raise SystemExit(f"Chybné zadanie skupiny na požiadanie (Run workflow): {e}")
     sources, deeplinks, offers, mods, all_mods = [], [], {}, {}, {}
     todo = []
     for name in ADAPTERS:
@@ -636,6 +697,7 @@ def main(only=None):
             info["counts"][pid] = sum(o["source"] == info["id"] and o["party"] == pid for o in result)
     hist = merge_history(result, today, cfg)
     result += carry_over_failed(sources, {o["id"] for o in result}, today)
+    photo_coverage(result)
 
     DATA.mkdir(parents=True, exist_ok=True)
     out = {
@@ -652,17 +714,19 @@ def main(only=None):
         return
     if not result and any(s["status"] == "ok" for s in load(OFFERS, {}).get("sources", [])):
         # Every scraper failed this run: keep yesterday's offers on the page instead of blanking it.
-        prev = load(OFFERS, {})
-        out["offers"] = expand_offers(prev.get("offers", []))
+        out["offers"] = previous_offers()
         for o in out["offers"]:  # older files predate these fields
             o.setdefault("continent", continent(o.get("country_code")))
             o.setdefault("price_note", None if o.get("price_exact") else approx_note(cfg))
             o.setdefault("party", party_of(cfg))
         out["stale"] = True
         out["watched"] = watched_summary(out["offers"], watch_links, cfg)
-    out["offers"], cap = fit_size(out["offers"], cfg)
+    packed, photos = pack_photos(out["offers"])
+    out["offers"], cap = fit_size(packed, cfg, reserve=json_size(photos))
     if cap:
         out["party_cap"] = cap
+    keys = {photo_key(o.get("hotel"), o.get("country_code")) for o in expand_offers(out["offers"])}
+    out["photos"] = {k: v for k, v in photos.items() if k in keys}
     text = dump(out)
     OFFERS.write_text(text, encoding="utf-8")
     HISTORY.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

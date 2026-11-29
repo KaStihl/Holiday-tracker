@@ -16,6 +16,9 @@
 #   - {nazov: "Ja + 1 dieťa", adults: 1, children_ages: [12]}
 #   - {nazov: "Celá rodina", adults: 2, children_ages: [4, 10, 12]}
 # (Staršie nastavenie adults: 1 a children_ages: [10, 12] namiesto skupín stále funguje – je to jedna skupina.)
+# Iný počet osôb len na pár dní (bez úpravy tohto súboru): na stránke si zvoľte osoby (ceny sa odhadnú prepočtom)
+# alebo spustite Actions → Refresh → Run workflow a vyplňte "dospeli" (napr. 2) a "deti_vek" (napr. 8,10,12).
+# Taká skupina "na požiadanie" sa sťahuje 7 dní (najviac 2 naraz, súbor site/data/extra_parties.json), potom zmizne.
 skupiny:
   - {nazov: "Ja + 2 deti", adults: 1, children_ages: [10, 12]}
   - {nazov: "2 dospelí + 2 deti", adults: 2, children_ages: [10, 12]}

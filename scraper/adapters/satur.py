@@ -110,7 +110,8 @@ def parse_cards(html):
             "place": loc[-1] if len(loc) > 1 else None, "dates": dates.group(0) if dates else None,
             "transport_text": transport, "board": board, "nights": nights,
             "price_person": pp, "price_person_original": pp_orig, "price_group": pg, "price_group_original": pg_orig,
-            "image": img["src"] if img else None, "pets": "so psom" in perks,
+            "image": img["src"] if img else None,
+            "photos": [i["src"] for i in art.select("img[src]") if "/media/" in i["src"]], "pets": "so psom" in perks,
             "fac": facilities(" · ".join(b.get("title", "") for b in art.select("[title]")) + " · " + " · ".join(tags),
                               ("aq", "kc", "pl")),
         })
@@ -147,7 +148,7 @@ def to_offer(c, transport, pets, party):
         dep = m[1] if m else None
     orig = c["price_person_original"]
     return {
-        "hotel": c["hotel"], "url": c["url"], "image": c["image"], "stars": c["stars"], "rating": c["rating"],
+        "hotel": c["hotel"], "url": c["url"], "image": c["image"], "photos": c.get("photos"), "stars": c["stars"], "rating": c["rating"],
         "country": c["country"], "country_code": _country(c), "region": c["region"],
         "place": c["place"], "board": norm_board(c["board"]), "transport": "car" if car else "flight",
         "departure": None if car else dep, "date_from": d1.isoformat(), "date_to": d2.isoformat(),

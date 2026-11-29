@@ -55,6 +55,29 @@ filtroch; výber sa pamätá a je v odkaze `#osoby=<id>`). Každá ponuka má `p
 - V `offers.json` majú ponuky ďalších skupín len polia, ktoré sa líšia od ponuky hlavnej skupiny (`base`); ak by súbor
   presiahol ~8 MB, ďalšie skupiny si nechajú len najlepšie ponuky (`party_cap`).
 - Týždenný e-mail je len pre hlavnú skupinu.
+- **Ľubovoľný počet osôb na stránke:** v paneli „Počet osôb“ sa dá nastaviť 1–6 dospelých a deti s vekom 0–17
+  (spolu najviac 8). Ak zloženie zodpovedá stiahnutej skupine, použijú sa jej ceny; inak sa ceny **odhadnú** z najbližšej
+  stiahnutej skupiny (cena za osobu × počet osôb; ak majú dve skupiny s rovnakými deťmi presnú cenu toho istého termínu,
+  cena ďalšieho dospelého sa vezme z ich rozdielu). Takéto ceny sú označené „≈ odhad pre X os. (prepočet z …)“ a
+  počítajú sa z nich KPI, triedenie aj filtre. Výber sa pamätá a je v odkaze (`#osoby=a3-c8-10-12`).
+- **Skupina na požiadanie (presné ceny bez úpravy nastavení):** Actions → Refresh → Run workflow, vyplniť `dospeli`
+  (1–6) a `deti_vek` (napr. `10,12` alebo `8,10,12`; prázdne = bez detí). Beh ju overí, uloží do
+  `site/data/extra_parties.json` a 7 dní ju sťahuje každý beh ako ďalšiu skupinu (rovnaké obmedzené počty požiadaviek),
+  na stránke ako napr. „2+3 (8,10,12) – na požiadanie“. Naraz najviac 2 (novšia vytlačí staršiu); plánované behy
+  nič nepridávajú, len ich nechajú dobehnúť. Chybné zadanie = červený beh s popisom.
+
+## Fotky, karty ponúk a 📌 Pripnuté
+- Karta ponuky: veľká fotka hore (16:9, načítava sa až pri zobrazení), pri viacerých fotkách galéria (potiahnutie
+  prstom, šípky ‹ ›, na klávesnici šípky vľavo/vpravo), pod ňou hotel, termín, strava a cenový blok.
+- Fotky: adaptéry berú to, čo už majú v stiahnutých dátach (Kartago/Fischer `hotel.images` z API, Čedok/Itaka galéria
+  v JSON stránky, BILLA/Satur obrázky na kartách, Hydrotour `obrazokUrl` + prípadné zoznamy fotiek) – žiadne ďalšie
+  požiadavky. V `offers.json` sú raz na hotel v `photos` (`{kľúč hotela: [url, …]}`, najviac 5, len https; ďalšie URL
+  relatívne k prvej) a ponuka má `image` len vtedy, keď sa líši od prvej fotky hotela (`scraper/common.py` `pack_photos`).
+  Veľkosť mapy sa započíta do limitu ~8 MB (`fit_size`).
+- **📌 Pripnúť** na každej karte (aj v ⭐ Sledovaných): pripnuté ponuky sú hore v sekcii 📌 Pripnuté s aktuálnou cenou,
+  overením a zmenou ceny od pripnutia. Ukladajú sa v prehliadači (localStorage `dovolenka.pins.v1`) ako záznam s cenou
+  v čase pripnutia, takže ponuka, ktorá z dát zmizne, sa ukáže ako „už nie je v ponuke – naposledy X €“. Prenos medzi
+  telefónom a PC: „Preniesť (export / import)“ – skopírovať text a vložiť ho na druhom zariadení.
 
 ## Sledované hotely
 `sledovane_hotely` v `nastavenia.yml` = zoznam názvov (stačí časť, bez ohľadu na diakritiku/veľkosť písmen; slová
@@ -109,4 +132,5 @@ pip install -r scraper/requirements.txt
 python -m pytest -q scraper/tests
 python scraper/run.py            # všetky zdroje
 python scraper/build_html.py     # -> dovolenka.html, otvorte v prehliadači
+node tests/ui_test.js /tmp/shots # test stránky (Playwright + Chromium): dovolenka.html aj ?sample=1, 390/1280 px, svetlý/tmavý
 ```

@@ -38,7 +38,7 @@ import math
 import re
 from urllib.parse import urlencode
 
-from common import facilities, get, norm_board, norm_country
+from common import PHOTOS_MAX, facilities, get, norm_board, norm_country
 from config import approx_label, party_label, party_size, period_label
 
 API = "/api/searchapi/getsearchresult"
@@ -146,6 +146,8 @@ def to_offer(t, home, cfg):
     return {
         "hotel": h["name"].strip(), "url": home + t["detailUrl"],
         "image": imgs[0].get("previewImagePath") if imgs else None,
+        "photos": [i.get("previewImagePath") or i.get("maxSizeImagePath") for i in imgs[:PHOTOS_MAX]
+                   if isinstance(i, dict)],
         "stars": h.get("starsCount") or None, "rating": round(score * 2, 1) if score else None,
         "country": bc.get("country"), "country_code": norm_country(bc.get("country")) or h.get("countryId"),
         "region": bc.get("destination"), "place": bc.get("area"),

@@ -121,6 +121,8 @@ def parse_page(html, cfg):
         orig_pp = parse_price(strike.get_text()) if strike else None
         callout = card.select_one(".ITS_OBJ_txt-callout--percent .ITS_OBJ_txt-callout__text")
         img = card.select_one(".ITS_OBJ_product-photo img[src]")
+        photos = [_abs(i.get("src") or i.get("data-src")) for i in card.select(".ITS_OBJ_product-photo img")
+                  if i.get("src") or i.get("data-src")]
         rating = None
         if hc:
             try:
@@ -133,6 +135,7 @@ def parse_page(html, cfg):
         fac = sorted(set(facilities(tips, ("aq", "kc")) + facilities(parts[2] if len(parts) > 2 else "", ("fr",))))
         offers.append({
             "hotel": " ".join(a.get_text(" ").split()), "url": _abs(a["href"]), "image": _abs(img["src"]) if img else None,
+            "photos": photos,
             "stars": float(stars["content"]) if stars and stars.get("content") else None, "rating": rating,
             "country": geo[0] if geo else None, "country_code": country_of(crumb) if crumb else None,
             "region": geo[1] if len(geo) > 1 else None, "place": geo[2] if len(geo) > 2 else None,

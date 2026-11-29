@@ -39,7 +39,7 @@ from urllib.parse import urlencode
 
 from bs4 import BeautifulSoup
 
-from common import get, norm_board, norm_country
+from common import PHOTOS_MAX, get, norm_board, norm_country
 from config import approx_label, party_label, party_size, period_label
 from watch import match
 
@@ -86,6 +86,25 @@ def windows(cfg):
     return out
 
 
+PHOTO_KEYS = ("obraz", "foto", "galer", "image", "photo")
+
+
+def hotel_photos(h):
+    """Photo URLs of a hotel object of the searchTerminyRaw answer: obrazokUrl plus any list of pictures the API
+    adds (keys like obrazky/fotky/galeria, strings or {url…} objects) – nothing beyond the data already fetched."""
+    out = [h.get("obrazokUrl")]
+    for k, v in h.items():
+        if k == "obrazokUrl" or not any(w in k.lower() for w in PHOTO_KEYS) or not isinstance(v, list):
+            continue
+        for x in v[:PHOTOS_MAX * 2]:
+            if isinstance(x, dict):
+                x = next((x[f] for f in x if isinstance(x[f], str) and x[f].startswith("https://")
+                          and re.search(r"\.(jpe?g|png|webp)(\?|$)", x[f], re.I)), None)
+            if isinstance(x, str):
+                out.append(x)
+    return [u for u in out if isinstance(u, str) and u.startswith("https://")][:PHOTOS_MAX]
+
+
 def _board(strava):
     codes = [c for c in (norm_board(s.get("text")) for s in strava or []) if c]
     return min(codes, key=BOARD_ORDER.index) if codes else None
@@ -121,7 +140,7 @@ def to_offers(data, cfg):
                 continue
             out.append({
                 "hotel": h.get("nazov"), "url": f"{HOME}{h['pageUrl']}#{od.get('terminId') or t['id']}",
-                "image": h.get("obrazokUrl"), "stars": h.get("hviezdy") or None, "rating": None,
+                "image": h.get("obrazokUrl"), "photos": hotel_photos(h), "stars": h.get("hviezdy") or None, "rating": None,
                 "country": country, "country_code": cc, "region": region, "place": region,
                 "board": _board(h.get("strava")), "transport": "flight", "departure": dep,
                 "date_from": str(t.get("datumOd"))[:10], "date_to": str(t.get("datumDo"))[:10],

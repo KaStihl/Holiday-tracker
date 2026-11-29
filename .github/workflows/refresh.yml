@@ -21,6 +21,16 @@ on:
         description: "Poslať týždenný prehľad hneď (nie až v pondelok)"
         type: boolean
         default: false
+      # Skupina na požiadanie: presné ceny pre iný počet osôb na 7 dní (site/data/extra_parties.json, najviac 2),
+      # nastavenia.yml sa nemení. 0 = bez dočasnej skupiny.
+      dospeli:
+        description: "Skupina na požiadanie – počet dospelých 1–6 (0 = žiadna)"
+        type: number
+        default: 0
+      deti_vek:
+        description: "Skupina na požiadanie – vek detí oddelený čiarkou, napr. 10,12 alebo 8,10,12 (prázdne = bez detí)"
+        type: string
+        default: ""
   push:
     branches: [main]
     paths: ["nastavenia.yml", "scraper/**", "site/**", ".github/workflows/refresh.yml"]
@@ -57,6 +67,9 @@ jobs:
         env:
           # Travelpayouts Data API (flights VIE/BTS/BRQ -> AYT for the Side tab); without it the run still passes
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          # on-demand party (Run workflow inputs; empty on scheduled/push runs) – validated by run.py
+          DOVOLENKA_DOSPELI: ${{ github.event_name == 'workflow_dispatch' && inputs.dospeli || '' }}
+          DOVOLENKA_DETI_VEK: ${{ github.event_name == 'workflow_dispatch' && inputs.deti_vek || '' }}
         run: |
           python scraper/run.py
           python scraper/side.py
