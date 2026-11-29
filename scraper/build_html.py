@@ -32,6 +32,9 @@ def build(site=SITE, out=OUT):
     if (icons / "palm.svg").exists():
         svg = base64.b64encode((icons / "palm.svg").read_bytes()).decode()
         html = html.replace('href="icons/palm.svg"', f'href="data:image/svg+xml;base64,{svg}"')
+    if (icons / "palm-32.png").exists():
+        png32 = base64.b64encode((icons / "palm-32.png").read_bytes()).decode()
+        html = html.replace('href="icons/palm-32.png"', f'href="data:image/png;base64,{png32}"')
     if (icons / "apple-touch-icon.png").exists():
         png = base64.b64encode((icons / "apple-touch-icon.png").read_bytes()).decode()
         html = html.replace('href="icons/apple-touch-icon.png"', f'href="data:image/png;base64,{png}"')
