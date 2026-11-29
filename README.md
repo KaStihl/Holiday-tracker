@@ -134,3 +134,8 @@ python scraper/run.py            # všetky zdroje
 python scraper/build_html.py     # -> dovolenka.html, otvorte v prehliadači
 node tests/ui_test.js /tmp/shots # test stránky (Playwright + Chromium): dovolenka.html aj ?sample=1, 390/1280 px, svetlý/tmavý
 ```
+
+## Cloudflare Pages
+Stránka beží aj na Cloudflare Pages (build command `bash scripts/cf_build.sh`, output `public`): každý push do `main`
+(aj dátové commity bota 2× denne) ju nasadí nanovo. Commity so `[skip ci]` Cloudflare nenasadzuje. Ikona (palma) je
+v `site/icons/` a do `dovolenka.html` sa vkladá priamo, takže funguje aj na ploche mobilu.
