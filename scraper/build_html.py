@@ -3,6 +3,7 @@
     python scraper/build_html.py
 """
 
+import base64
 import json
 from pathlib import Path
 
@@ -26,6 +27,14 @@ def build(site=SITE, out=OUT):
     side_blob = json.dumps(side, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>")
     html = html.replace('<link rel="icon" href="/favicon-32x32.png" sizes="32x32">\n', "")
+    # icons inline, so the single offline file (and Cloudflare's copy of it) shows the palm in tabs/home screen
+    icons = site / "icons"
+    if (icons / "palm.svg").exists():
+        svg = base64.b64encode((icons / "palm.svg").read_bytes()).decode()
+        html = html.replace('href="icons/palm.svg"', f'href="data:image/svg+xml;base64,{svg}"')
+    if (icons / "apple-touch-icon.png").exists():
+        png = base64.b64encode((icons / "apple-touch-icon.png").read_bytes()).decode()
+        html = html.replace('href="icons/apple-touch-icon.png"', f'href="data:image/png;base64,{png}"')
     html = html.replace(
         '<script src="app.js" defer></script>',
         f'<script id="offers-data" type="application/json">{blob}</script>\n<script>\n{js}\n</script>',
