@@ -136,6 +136,6 @@ node tests/ui_test.js /tmp/shots # test stránky (Playwright + Chromium): dovole
 ```
 
 ## Cloudflare Pages
-Stránka beží aj na Cloudflare Pages (build command `bash scripts/cf_build.sh`, output `public`): každý push do `main`
+Stránka beží na Cloudflare (Worker holiday-tracker so statickými súbormi, `wrangler.jsonc`; build command `bash scripts/cf_build.sh`, deploy command `npx wrangler deploy`): každý push do `main`
 (aj dátové commity bota 2× denne) ju nasadí nanovo. Commity so `[skip ci]` Cloudflare nenasadzuje. Ikona (palma) je
 v `site/icons/` a do `dovolenka.html` sa vkladá priamo, takže funguje aj na ploche mobilu.

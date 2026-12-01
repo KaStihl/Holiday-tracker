@@ -1,0 +1,10 @@
+// Cloudflare Workers Builds config: the Worker only serves static files built by scripts/cf_build.sh.
+// Dashboard → holiday-tracker → Settings → Build: build command "bash scripts/cf_build.sh",
+// deploy command "npx wrangler deploy", branch main.
+{
+  "name": "holiday-tracker",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
