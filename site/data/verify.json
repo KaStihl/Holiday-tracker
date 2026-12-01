@@ -11,7 +11,7 @@
  },
  "ruefa:1d2217a5c1bb": {
   "checked": 1,
-  "checked_at": "2026-11-30T15:34:31Z",
+  "checked_at": "2026-12-01T07:01:51Z",
   "listed": 2979,
   "listing": 2979,
   "options": 78,
@@ -21,7 +21,7 @@
  },
  "ruefa:2eb058ca24e0": {
   "checked": 1,
-  "checked_at": "2026-11-30T15:35:11Z",
+  "checked_at": "2026-12-01T07:02:38Z",
   "listed": 4348,
   "listing": 4348,
   "options": 24,
@@ -69,26 +69,6 @@
   "room": "Doppelzimmer BK, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
- "ruefa:5edb3887502f": {
-  "checked": 1,
-  "checked_at": "2026-11-29T19:43:02Z",
-  "listed": 2020,
-  "listing": 2020,
-  "options": 18,
-  "price": 2358,
-  "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
- "ruefa:65bc3757b688": {
-  "checked": 1,
-  "checked_at": "2026-11-29T19:42:36Z",
-  "listed": 1698,
-  "listing": 1698,
-  "options": 12,
-  "price": 1971,
-  "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:6614f59e4245": {
   "checked": 1,
   "checked_at": "2026-11-29T13:31:27Z",
@@ -110,43 +90,23 @@
   "room": null,
   "status": "unavailable"
  },
- "ruefa:74b5ccf2e74f": {
-  "checked": 1,
-  "checked_at": "2026-11-29T13:32:20Z",
-  "listed": 1393,
-  "listing": 1393,
-  "options": 18,
-  "price": 1617,
-  "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:7d437269777c": {
   "checked": 1,
-  "checked_at": "2026-11-30T15:34:26Z",
+  "checked_at": "2026-12-01T07:01:45Z",
   "listed": 2354,
   "listing": 2353,
-  "options": 40,
+  "options": 46,
   "price": 2354,
   "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
- "ruefa:7f4bdc868400": {
-  "checked": 1,
-  "checked_at": "2026-11-29T13:32:14Z",
-  "listed": 2110,
-  "listing": 2110,
-  "options": 30,
-  "price": 2109,
-  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:80464af75d32": {
-  "checked": 2,
-  "checked_at": "2026-11-30T15:34:36Z",
+  "checked": 4,
+  "checked_at": "2026-12-01T07:01:57Z",
   "listed": 3533,
   "listing": 3533,
-  "options": 92,
-  "price": 3644,
+  "options": 83,
+  "price": 3790,
   "room": "Themed Deluxe (Doppelzimmer), Vollpension ohne Transfer, Schauinsland-Reisen dynamisch",
   "status": "available"
  },
@@ -161,14 +121,15 @@
   "status": "available"
  },
  "ruefa:8d8ade0bf667": {
-  "checked": 1,
-  "checked_at": "2026-11-30T15:34:47Z",
+  "checked": 4,
+  "checked_at": "2026-12-01T07:02:13Z",
   "listed": 3567,
   "listing": 3567,
   "options": 176,
-  "price": 3570,
-  "room": "Alhambra Suite (Suite mit Meerblick), All Inclusive ohne Transfer, ITS Deutschland",
-  "status": "available"
+  "partial": true,
+  "price": null,
+  "room": null,
+  "status": "unavailable"
  },
  "ruefa:918a94f3961f": {
   "checked": 1,
@@ -181,19 +142,9 @@
   "room": null,
   "status": "unavailable"
  },
- "ruefa:95f815e78f59": {
-  "checked": 1,
-  "checked_at": "2026-11-29T19:42:16Z",
-  "listed": 2050,
-  "listing": 2050,
-  "options": 52,
-  "price": 2049,
-  "room": "SUITE MIT BALKON, All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:971cc5a09b20": {
   "checked": 4,
-  "checked_at": "2026-11-30T15:35:00Z",
+  "checked_at": "2026-12-01T07:02:27Z",
   "listed": 3819,
   "listing": 3818,
   "options": 146,
@@ -240,16 +191,6 @@
   "options": 20,
   "price": 1848,
   "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
- "ruefa:9f35794a6054": {
-  "checked": 2,
-  "checked_at": "2026-11-29T22:50:05Z",
-  "listed": 1478,
-  "listing": 1477,
-  "options": 8,
-  "price": 1764,
-  "room": "STANDARD DOPPEL ZIMMER MIT BALKON (Doppelzimmer), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:a515bc01e745": {
@@ -334,7 +275,7 @@
  },
  "ruefa:d84ac26f9a76": {
   "checked": 1,
-  "checked_at": "2026-11-30T15:34:21Z",
+  "checked_at": "2026-12-01T07:01:41Z",
   "listed": 2328,
   "listing": 2327,
   "options": 57,
@@ -364,7 +305,7 @@
  },
  "ruefa:eafdbda95b4b": {
   "checked": 1,
-  "checked_at": "2026-11-30T15:34:16Z",
+  "checked_at": "2026-12-01T07:01:35Z",
   "listed": 1947,
   "listing": 1947,
   "options": 28,
