@@ -19,7 +19,8 @@ from watch import match  # noqa: E402
 DROP_EUR = 50
 MAX_ROWS = 10
 TOP = 10
-SITE = "https://github.com/KaStihl/Holiday-tracker/blob/main/dovolenka.html"
+SITE = "https://holiday-tracker.ferdinand-fojtlin.workers.dev/"
+DOWNLOAD = "https://github.com/KaStihl/Holiday-tracker/blob/main/dovolenka.html"
 
 
 def load(path):
@@ -184,7 +185,7 @@ def digest(prev, cur, budget, cfg=CONFIG):
         note = (f"Ceny sú za {who}, orientačne cena za osobu pri 2 dospelých × {n} – "
                 "pred rezerváciou overte u cestovky.")
     parts += ["", "---", note,
-              "", f"📄 Všetky ponuky: [dovolenka.html]({SITE}) – stiahnite (Download raw file) a otvorte v prehliadači."]
+              "", f"📄 Všetky ponuky: [holiday-tracker na Cloudflare]({SITE}) · offline súbor: [dovolenka.html]({DOWNLOAD})"]
 
     bits = [f"od {eur(min(o['price_total'] for o in ai))}"] if ai else ["bez ponúk do budgetu"]
     bits += ([f"{len(new)}× nová"] if new else []) + ([f"{len(drops)}× zlacnenie"] if drops else [])

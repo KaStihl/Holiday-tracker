@@ -1928,7 +1928,7 @@
   // A downloaded dovolenka.html is a snapshot: ask GitHub for the date of the latest data (tiny file written by
   // build_html.py, refreshed twice a day) and offer the current version when this copy is older.
   var VERSION_URL = "https://raw.githubusercontent.com/KaStihl/Holiday-tracker/main/site/data/version.json";
-  var LIVE_URL = "https://raw.githack.com/KaStihl/Holiday-tracker/main/dovolenka.html";
+  var LIVE_URL = "https://holiday-tracker.ferdinand-fojtlin.workers.dev/";
   var DOWNLOAD_URL = "https://github.com/KaStihl/Holiday-tracker/raw/main/dovolenka.html";
   function checkNewer(mine) {
     if (!window.fetch || isSample) return;
