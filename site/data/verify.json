@@ -9,29 +9,19 @@
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
- "ruefa:031b7b3191fe": {
-  "checked": 1,
-  "checked_at": "2026-12-01T10:48:31Z",
-  "listed": 1511,
-  "listing": 1511,
-  "options": 15,
-  "price": 1512,
-  "room": "ECONOMY DOPPEL ZIMMER (Economy Doppelzimmer), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:1d2217a5c1bb": {
   "checked": 1,
-  "checked_at": "2026-12-03T18:17:37Z",
+  "checked_at": "2026-12-04T14:01:52Z",
   "listed": 3256,
   "listing": 3256,
   "options": 78,
-  "price": 3256,
+  "price": 3181,
   "room": "Doppelzimmer Landbl., All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
  "ruefa:2eb058ca24e0": {
   "checked": 1,
-  "checked_at": "2026-12-03T18:18:04Z",
+  "checked_at": "2026-12-04T14:02:32Z",
   "listed": 4202,
   "listing": 4202,
   "options": 24,
@@ -49,6 +39,16 @@
   "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
+ "ruefa:5e6c345a5dfc": {
+  "checked": 1,
+  "checked_at": "2026-12-04T14:02:26Z",
+  "listed": 3958,
+  "listing": 3958,
+  "options": 92,
+  "price": 4518,
+  "room": "Themed Deluxe Room (Doppelzimmer), Vollpension Plus inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:6614f59e4245": {
   "checked": 1,
   "checked_at": "2026-12-01T10:48:17Z",
@@ -61,17 +61,17 @@
  },
  "ruefa:69827361681e": {
   "checked": 3,
-  "checked_at": "2026-12-03T18:18:12Z",
+  "checked_at": "2026-12-04T14:02:41Z",
   "listed": 8564,
   "listing": 8564,
-  "options": 116,
+  "options": 128,
   "price": 8942,
   "room": "Suite, All Inclusive ohne Transfer, Schauinsland-Reisen dynamisch",
   "status": "available"
  },
  "ruefa:7d437269777c": {
   "checked": 1,
-  "checked_at": "2026-12-03T18:17:31Z",
+  "checked_at": "2026-12-04T14:01:47Z",
   "listed": 2387,
   "listing": 2386,
   "options": 46,
@@ -80,21 +80,21 @@
   "status": "available"
  },
  "ruefa:8d8ade0bf667": {
-  "checked": 1,
-  "checked_at": "2026-12-03T18:17:43Z",
-  "listed": 3592,
-  "listing": 3591,
-  "options": 173,
+  "checked": 2,
+  "checked_at": "2026-12-04T14:02:00Z",
+  "listed": 3601,
+  "listing": 3600,
+  "options": 197,
   "price": 3601,
   "room": "Alhambra Suite (Suite mit Meerblick), All Inclusive ohne Transfer, ITS Deutschland",
   "status": "available"
  },
  "ruefa:971cc5a09b20": {
   "checked": 4,
-  "checked_at": "2026-12-03T18:17:52Z",
+  "checked_at": "2026-12-04T14:02:13Z",
   "listed": 3852,
   "listing": 3851,
-  "options": 142,
+  "options": 175,
   "partial": true,
   "price": null,
   "room": null,
@@ -112,10 +112,10 @@
  },
  "ruefa:d84ac26f9a76": {
   "checked": 1,
-  "checked_at": "2026-12-03T18:17:27Z",
-  "listed": 2361,
-  "listing": 2360,
-  "options": 57,
+  "checked_at": "2026-12-04T14:01:42Z",
+  "listed": 2368,
+  "listing": 2367,
+  "options": 63,
   "price": 2368,
   "room": "Doppelzimmer Economy, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
@@ -142,11 +142,11 @@
  },
  "ruefa:eafdbda95b4b": {
   "checked": 1,
-  "checked_at": "2026-12-03T18:17:22Z",
-  "listed": 1980,
-  "listing": 1980,
-  "options": 28,
-  "price": 1997,
+  "checked_at": "2026-12-04T14:01:37Z",
+  "listed": 1997,
+  "listing": 1997,
+  "options": 25,
+  "price": 1922,
   "room": "Doppelzimmer BK, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
