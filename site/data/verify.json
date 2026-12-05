@@ -1,12 +1,22 @@
 {
  "ruefa:00171943aeb9": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:24Z",
+  "checked_at": "2026-12-05T22:50:26Z",
   "listed": 1736,
   "listing": 1736,
   "options": 2,
   "price": 1737,
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:031b7b3191fe": {
+  "checked": 3,
+  "checked_at": "2026-12-05T22:51:03Z",
+  "listed": 1552,
+  "listing": 1552,
+  "options": 15,
+  "price": 2052,
+  "room": "DOPPEL STANDARD 2ER+1KIND (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:1d2217a5c1bb": {
@@ -41,7 +51,7 @@
  },
  "ruefa:43832a05ccb8": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:40Z",
+  "checked_at": "2026-12-05T22:50:51Z",
   "listed": 1796,
   "listing": 1796,
   "options": 24,
@@ -61,7 +71,7 @@
  },
  "ruefa:6614f59e4245": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:33Z",
+  "checked_at": "2026-12-05T22:50:32Z",
   "listed": 1405,
   "listing": 1405,
   "options": 6,
@@ -99,6 +109,16 @@
   "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
+ "ruefa:7ee228ff28b4": {
+  "checked": 3,
+  "checked_at": "2026-12-05T22:51:40Z",
+  "listed": 1824,
+  "listing": 1824,
+  "options": 10,
+  "price": 2538,
+  "room": "DOPPEL STANDARD 2ER+1KIND (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:80464af75d32": {
   "checked": 4,
   "checked_at": "2026-12-05T13:27:54Z",
@@ -130,6 +150,16 @@
   "room": null,
   "status": "unavailable"
  },
+ "ruefa:97512d9c19b7": {
+  "checked": 1,
+  "checked_at": "2026-12-05T22:50:44Z",
+  "listed": 1524,
+  "listing": 1524,
+  "options": 30,
+  "price": 1524,
+  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:a81431f52040": {
   "checked": 1,
   "checked_at": "2026-12-04T23:24:23Z",
@@ -142,7 +172,7 @@
  },
  "ruefa:ca65bfd2e2d4": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:59Z",
+  "checked_at": "2026-12-05T22:51:31Z",
   "listed": 1645,
   "listing": 1645,
   "options": 4,
@@ -162,7 +192,7 @@
  },
  "ruefa:e572cbb09dde": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:18Z",
+  "checked_at": "2026-12-05T22:50:21Z",
   "listed": 1472,
   "listing": 1472,
   "options": 3,
@@ -172,7 +202,7 @@
  },
  "ruefa:e763e5ffc123": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:23:46Z",
+  "checked_at": "2026-12-05T22:50:57Z",
   "listed": 2076,
   "listing": 2076,
   "options": 3,
@@ -192,7 +222,7 @@
  },
  "ruefa:fe59ffd95b49": {
   "checked": 1,
-  "checked_at": "2026-12-04T23:24:04Z",
+  "checked_at": "2026-12-05T22:51:55Z",
   "listed": 1552,
   "listing": 1552,
   "options": 21,
