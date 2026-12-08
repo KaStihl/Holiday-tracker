@@ -1,0 +1,579 @@
+{
+ "v": 1,
+ "fetched_at": "2026-12-08T18:14:39Z",
+ "day": "2026-12-08",
+ "agencies": [
+  {
+   "id": "satur",
+   "name": "Satur.sk",
+   "home": "https://www.satur.sk",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 3,
+   "promos": [
+    {
+     "name": "1 000 detí za 1€. Záloha len 100€. Garancia fixnej ceny.",
+     "kinds": [
+      "fm",
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": "2026-12-15",
+     "deadline_text": "do 15.12.",
+     "text": "Leto praje pripraveným · len do 15.12.",
+     "conditions": [
+      "zálohu len 100,- EUR",
+      "1.000 detí za konečnú cenu 1,- EUR",
+      "garanciu fixnej ceny v hodnote 29,- EUR teraz zadarmo",
+      "garanciu najnižšej ceny v UFM v hodnote 49,- EUR teraz zadarmo",
+      "najflexibilnejší balík výhod na trhu „SATUR Flexi leto 2027“ v hodnote 99,- EUR teraz pri úhrade 100% zadarmo."
+     ],
+     "url": "https://www.satur.sk/first-minute",
+     "from": "page",
+     "page_max_pct": 40,
+     "kids_offers": 11
+    },
+    {
+     "name": "Last minute dovolenky",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": null,
+     "conditions": [],
+     "url": "https://www.satur.sk/last-minute",
+     "from": "page",
+     "page_max_pct": 40,
+     "kids_offers": 8
+    },
+    {
+     "name": "Turecká SEAzóna",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": 100,
+     "deadline": "2026-12-14",
+     "deadline_text": "do 14.12.",
+     "text": "Zľava 100€ na vybrané hotely, len do 14.12.! · AKCIA",
+     "conditions": [],
+     "url": "https://www.satur.sk/dovolenka/turecko",
+     "from": "page"
+    },
+    {
+     "name": "24 dní, 24 poznávačiek a 24 skvelých zliav!",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Objavte dnešné okienko a ulovte si svoju zľavu! · ADVENTNÝ KALENDÁR",
+     "conditions": [],
+     "url": "https://www.satur.sk/advent",
+     "from": "page"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "cedok",
+   "name": "Čedok",
+   "home": "https://www.cedok.sk",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 4,
+   "promos": [
+    {
+     "name": "First Minute – Leto 2027",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": null,
+     "conditions": [],
+     "url": "https://www.cedok.sk/first-minute/",
+     "from": "page",
+     "count": 1225,
+     "page_max_pct": 32
+    },
+    {
+     "name": "Zlava v appke",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": 8,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "S APLIKÁCIOU ČEDOK SA DOVOLENKA VYPLATÍ Vyberte si letnú dovolenku z ponuky leteckých First Minute zájazdov s termínom od mája do októbra a získajte zľavu až 8 %, ktorú si jednoducho uplatníte v aplikácii Čedok. Stiahni…",
+     "conditions": [],
+     "url": "https://www.cedok.sk/zlava-v-appke/",
+     "from": "page"
+    },
+    {
+     "name": "Last Minute",
+     "kinds": [
+      "lm",
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Pobyt až pre 2 deti zdarma",
+     "conditions": [
+      "Pobyt až pre 2 deti zdarma"
+     ],
+     "url": "https://www.cedok.sk/last-minute/",
+     "from": "page",
+     "count": 2204,
+     "page_max_pct": 67
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "kartago",
+   "name": "Kartago Tours",
+   "home": "https://www.kartago.sk",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 1,
+   "promos": [
+    {
+     "name": "First minute Leto 2027",
+     "kinds": [
+      "fm",
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": "2026-12-31",
+     "deadline_text": "do 31.12.2026",
+     "text": "Najvyššie zľavy first minute · Pobyt pre dieťa zadarmo · Storno či zmena zájazdu zadarmo* · Najnižšia záloha len 50 EUR · Garancia ceny zájazdu",
+     "conditions": [
+      "Pobyt pre dieťa zadarmo",
+      "Storno či zmena zájazdu zadarmo*",
+      "Najnižšia záloha len 50 EUR",
+      "Garancia ceny zájazdu",
+      "pri vybraných pobytoch možnosť zrušiť zájazd bez storno poplatkov, ak ho zrušíte v období 45 až 30 dní pred odletom",
+      "zaplatíte len najnižšiu zálohu vo výške 50 EUR za osobu"
+     ],
+     "url": "https://www.kartago.sk/first-minute",
+     "from": "page"
+    },
+    {
+     "name": "Last minute – najbližšie odlety",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Ponuka sa načítava až v prehliadači – pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://www.kartago.sk/last-minute",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "fischer",
+   "name": "Fischer",
+   "home": "https://www.fischer.sk",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 1,
+   "promos": [
+    {
+     "name": "First minute Leto 2027",
+     "kinds": [
+      "fm",
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": "2026-12-31",
+     "deadline_text": "do 31.12.2026",
+     "text": "Najvyššie zľavy first minute · Pobyt pre dieťa zadarmo · Storno či zmena zájazdu zadarmo* · Najnižšia záloha len 50 EUR · Garancia ceny zájazdu",
+     "conditions": [
+      "Pobyt pre dieťa zadarmo",
+      "Storno či zmena zájazdu zadarmo*",
+      "Najnižšia záloha len 50 EUR",
+      "Garancia ceny zájazdu",
+      "pri vybraných pobytoch možnosť zrušiť zájazd bez storno poplatkov, ak ho zrušíte v období 45 až 30 dní pred odletom",
+      "zaplatíte len najnižšiu zálohu vo výške 50 EUR za osobu"
+     ],
+     "url": "https://www.fischer.sk/first-minute",
+     "from": "page"
+    },
+    {
+     "name": "Last minute – najbližšie odlety",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Ponuka sa načítava až v prehliadači – pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://www.fischer.sk/last-minute",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "billa_reisen",
+   "name": "BILLA Reisen",
+   "home": "https://www.billareisen.at",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 2,
+   "promos": [
+    {
+     "name": "Frühbucherrabatt 2027",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": 50,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Jetzt bis zu 50% Rabatt sichern",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Specials/Fruehbucher.html",
+     "from": "page"
+    },
+    {
+     "name": "Last Minute Urlaub zum Tiefpreis",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Statt lange zu warten, jetzt spontan durchstarten! Sichern Sie sich unsere letzten exklusiven Last-Minute-Rabatte auf unsere Tiefpreisgarantie und tauschen Sie den Alltag gegen pure Erholung.",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Specials/Last-Minute-Urlaub.html",
+     "from": "page"
+    },
+    {
+     "name": "Hotels mit bis zu 100% Kinderermäßigung",
+     "kinds": [
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Günstigen Familienurlaub sichern Sparen Sie bei Ihrem Familienurlaub mit bis zu 100% Kinderermäßigung! Profitieren Sie von attraktiven Rabatten auf die Hotelkosten und genießen Sie schöne Stunden mit der ganzen Familie.…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Mehr-Urlaub/Familienurlaub/Kinder-gratis.html",
+     "from": "page"
+    },
+    {
+     "name": "Winter geht auch barfuß",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": 45,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Statt Eiskratzen lieber warmen Sand zwischen den Zehen spüren? Entfliehen Sie dem winterlichen Grau und entdecken Sie unsere schönsten Sonnenziele. Buchen Sie jetzt Ihren nächsten Winterurlaub und sichern Sie sich bis z…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Mehr-Urlaub/Fernreisen.html",
+     "from": "page"
+    },
+    {
+     "name": "Gewinnen Sie Ihren Urlaub zurück!",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": "2027-01-31",
+     "deadline_text": "bis 31.01.2027",
+     "text": "Ihre Buchung könnte Ihr Goldenes Ticket sein. Wir ziehen zehn Buchungen und erstatten jeweils den vollen Reisepreis. Buchen Sie Ihren Urlaub bis 31.01.2027 für den Reisezeitraum 01.05. bis 31.10.2027 . Um mitzumachen, w…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Specials/Urlaub-Gewinnen.html",
+     "from": "page"
+    },
+    {
+     "name": "Die Monatssparer im Dezember",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": 400,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Neue Angebote · Monat für Monat warten neue Reiseangebote mit bis zu 400€ Rabatt auf Sie. Mit den Monatssparern profitieren Sie von zusätzlichen Rabatten auf unsere ohnehin günstigen Tiefpreise. Wiederkommen zahlt sich…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Specials/Monatssparer.html",
+     "from": "page"
+    },
+    {
+     "name": "Von Buenos Aires über den Atlantik",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": 400,
+     "deadline": "2026-12-18",
+     "deadline_text": "bis 18.12.2026",
+     "text": "Buchbar bis 18.12.2026 · Jetzt bis zu € 400,- Rabatt sichern und eine außergewöhnliche Transatlantik-Kreuzfahrt mit der Costa Serena erleben: von Buenos Aires über Rio de Janeiro, die Kap Verden und die Kanaren bis nach…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Reisen/MS+Costa+Serena-EZE00005X.html",
+     "from": "page"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "ruefa",
+   "name": "Ruefa",
+   "home": "https://www.ruefa.at",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 1,
+   "promos": [
+    {
+     "name": "Frühbucher Vorteile sichern!",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Flex-Tarif: flexibel umbuchen/stornieren · Frühbucher-Rabatte & Aktionen",
+     "conditions": [
+      "Flex-Tarif: flexibel umbuchen/stornieren"
+     ],
+     "url": "https://www.ruefa.at/urlaub/fruehbucher",
+     "from": "page"
+    },
+    {
+     "name": "Last-Minute-Urlaub",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Ruefa predáva zájazdy mnohých cestoviek – zľavy sa líšia podľa organizátora.",
+     "conditions": [],
+     "url": "https://www.ruefa.at/urlaub/lastminute",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "itaka",
+   "name": "Itaka",
+   "home": "https://www.itaka.cz",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 1,
+   "promos": [
+    {
+     "name": "Last minute",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "ceny v CZK, odlety z Prahy a Poľska",
+     "conditions": [],
+     "url": "https://www.itaka.cz/last-minute/",
+     "from": "page",
+     "count": 2324,
+     "page_max_pct": 78
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "hydrotour",
+   "name": "Hydrotour",
+   "home": "https://www.hydrotour.sk",
+   "status": "link",
+   "note": "web sa načítava JavaScriptom (stránky akcií bez obsahu pre server)",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "Akcie a zľavy Hydrotour",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Stránka akcií sa načítava až v prehliadači (JavaScript) – údaje nevieme prečítať, pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://www.hydrotour.sk/",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "tiptravel",
+   "name": "TIP travel",
+   "home": "https://tiptravel.sk",
+   "status": "link",
+   "note": "zoznam akcií sa načítava JavaScriptom",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "First Minute zľavy a akcie",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Stránka akcií sa načítava až v prehliadači (JavaScript) – údaje nevieme prečítať, pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://tiptravel.sk/info/zlavy/",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "koala",
+   "name": "Koala Tours",
+   "home": "https://koala.sk",
+   "status": "link",
+   "note": "zoznam akcií sa načítava JavaScriptom",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "First Minute zľavy a akcie",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Stránka akcií sa načítava až v prehliadači (JavaScript) – údaje nevieme prečítať, pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://koala.sk/info/zlavy/",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "invia",
+   "name": "Invia.sk",
+   "home": "https://www.invia.sk",
+   "status": "link",
+   "note": "invia.sk zakazuje vyťažovanie textov a dát (TDM výhrada)",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "Akcie a zľavy na Invia.sk",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Invia si vyhradzuje vyťažovanie textov a dát – len odkaz.",
+     "conditions": [],
+     "url": "https://www.invia.sk/",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "tui_at",
+   "name": "TUI.at",
+   "home": "https://www.tui.at",
+   "status": "link",
+   "note": "podmienky TUI zakazujú automatický zber",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "Angebote & Frühbucher bei TUI",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Podmienky TUI zakazujú automatický zber aj hlboké odkazy – len odkaz na úvodnú stránku.",
+     "conditions": [],
+     "url": "https://www.tui.at/",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  },
+  {
+   "id": "eximtours",
+   "name": "Exim Tours",
+   "home": "https://www.eximtours.sk",
+   "status": "link",
+   "note": "eximtours.sk presmerúva na kartago.sk",
+   "error": null,
+   "requests": 0,
+   "promos": [
+    {
+     "name": "Exim Tours je súčasť Kartago Tours – first minute",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "eximtours.sk presmerúva na kartago.sk – akcie Kartago Tours platia aj pre Exim.",
+     "conditions": [],
+     "url": "https://www.kartago.sk/first-minute",
+     "from": "link"
+    }
+   ],
+   "day": "2026-12-08"
+  }
+ ]
+}
