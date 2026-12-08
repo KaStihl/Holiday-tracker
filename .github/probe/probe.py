@@ -82,9 +82,9 @@ for ag, urls in AGENCIES.items():
             r = common.session().get(url, timeout=30)
             print("  status", r.status_code, "final", r.url, "ctype", r.headers.get("content-type"), "server", r.headers.get("server"))
             if r.ok:
-                if MODE == "dump":
+                if MODE in ("dump", "both"):
                     dump(r.url, r.text)
-                else:
+                if MODE in ("scan", "both"):
                     show(r.url, r.text)
             import time; time.sleep(2)
         except Exception as e:
