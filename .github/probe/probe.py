@@ -59,7 +59,7 @@ def dump(url, html):
             sc.decompose()
     for t in soup.find_all(True):
         for k in list(t.attrs):
-            if k.startswith("data-") and k not in ("data-date", "data-deadline") or k in ("style", "srcset", "sizes"):
+            if k in ("style", "srcset", "sizes"):
                 del t.attrs[k]
     b = base64.b64encode(gzip.compress(str(soup).encode())).decode()
     print(f"DUMP-BEGIN {url} {len(b)}")
