@@ -14,4 +14,5 @@ def test_bundle_is_self_contained(tmp_path):
     html = build_html.build(site, tmp_path / "out.html").read_text(encoding="utf-8")
     assert 'href="style.css"' not in html and 'src="app.js"' not in html
     assert '<script id="offers-data"' in html
+    assert '<script id="promos-data"' in html and 'src="promos.js"' not in html and 'src="tabs.js"' not in html
     assert "</script><b>" not in html and "<\\/script><b>x" in html

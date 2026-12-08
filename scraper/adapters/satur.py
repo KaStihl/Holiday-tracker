@@ -75,7 +75,9 @@ def _price_block(card, cls):
         box = foot if foot and "za osobu" in _text(foot) else None
     if not box:
         return None, None, None
-    cur = box.select_one(".fw-bold")
+    # since 2026-12 the price is "<span aria-hidden>949 €</span><span class=visually-hidden>Zľavnená cena 949 eur</span>":
+    # read the visible part only, or both numbers run together (949949)
+    cur = box.select_one(".fw-bold [aria-hidden=true]") or box.select_one(".fw-bold")
     orig = box.find("s")
     m = re.search(r"(\d+)\s*noc", _text(box))
     return parse_price(_text(cur)), parse_price(_text(orig)), int(m[1]) if m else None

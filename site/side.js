@@ -1,13 +1,11 @@
 /* Tab "🏨 Side – hotely pri pláži" – vanilla JS, no dependencies.
  * Data contract: scraper/side.py writes ./data/side.json (embedded in dovolenka.html as #side-data).
  * Everything from the data file is untrusted: DOM via textContent / setAttribute, URLs must be https://.
- * The tab switch only toggles <main id="main"> (offers, app.js) and <main id="side-main">; it never touches the
- * URL hash (app.js keeps its filters there). The tab is remembered in localStorage and ?tab=side opens it.
+ * The tab switch lives in tabs.js; it calls window.DovolenkaSide.show() when this tab is opened.
  */
 (function () {
   "use strict";
 
-  var TAB_KEY = "dovolenka.tab";
   var STORE_KEY = "dovolenka.side.v1";
   var PAGE = 30;
   var CRIT = {
@@ -57,35 +55,6 @@
     var a = el("a", cls || "", text);
     a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
     return a;
-  }
-
-  // ---------- tabs ----------
-  function setTab(tab, focus) {
-    var side = tab === "side";
-    $("main").hidden = side;
-    $("side-main").hidden = !side;
-    var oh = $("offers-head"); if (oh) oh.hidden = side;
-    ["deeplinks-block", "sources-block"].forEach(function (id) { var n = $(id); if (n && n.parentNode !== $("main")) n.hidden = side; });
-    $("tab-offers").setAttribute("aria-selected", side ? "false" : "true");
-    $("tab-side").setAttribute("aria-selected", side ? "true" : "false");
-    $("tab-offers").tabIndex = side ? -1 : 0;
-    $("tab-side").tabIndex = side ? 0 : -1;
-    try { localStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
-    if (focus) $(side ? "tab-side" : "tab-offers").focus();
-    if (side && !D) init();
-  }
-  function initTabs() {
-    $("tab-offers").addEventListener("click", function () { setTab("offers"); });
-    $("tab-side").addEventListener("click", function () { setTab("side"); });
-    $("tabs").addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        setTab($("tab-side").getAttribute("aria-selected") === "true" ? "offers" : "side", true);
-      }
-    });
-    var t = params.get("tab");
-    if (t !== "side" && t !== "offers") { try { t = localStorage.getItem(TAB_KEY); } catch (e) { t = null; } }
-    setTab(t === "side" ? "side" : "offers");
   }
 
   // ---------- data ----------
@@ -552,5 +521,6 @@
       });
   }
 
-  initTabs();
+  // tabs.js shows the tab and asks for the data on its first opening
+  window.DovolenkaSide = { show: function () { if (!D) init(); } };
 })();

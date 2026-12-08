@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "fetched_at": "2026-12-08T05:10:00Z",
+ "day": "2026-12-08",
+ "sample": true,
+ "agencies": [
+  {
+   "id": "ukazka",
+   "name": "Ukážka (fake)",
+   "home": "https://example.com",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 3,
+   "day": "2026-12-08",
+   "promos": [
+    {
+     "name": "First Minute leto 2027 – zľavy až 35 %",
+     "kinds": [
+      "fm",
+      "kids"
+     ],
+     "max_pct": 35,
+     "max_eur": null,
+     "deadline_in_days": 12,
+     "deadline_text": "do 20. 12.",
+     "text": "Vymyslená ukážková akcia.",
+     "conditions": [
+      "Záloha len 50 € za osobu",
+      "Až 2 deti do 12 r. zdarma",
+      "Garancia najnižšej ceny",
+      "Bezplatné storno do 30 dní pred odletom"
+     ],
+     "url": "https://example.com/first-minute",
+     "from": "page",
+     "count": 1240,
+     "page_max_pct": 38,
+     "kids_offers": 6
+    },
+    {
+     "name": "Last minute – najbližšie odlety",
+     "kinds": [
+      "lm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "text": null,
+     "conditions": [],
+     "url": "https://example.com/last-minute",
+     "from": "page",
+     "count": 860,
+     "page_max_pct": 54
+    },
+    {
+     "name": "Adventná zľava 100 € na vybrané hotely",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": 100,
+     "deadline_in_days": 2,
+     "text": "Len do nedele!",
+     "conditions": [],
+     "url": "https://example.com/advent",
+     "from": "page"
+    }
+   ]
+  },
+  {
+   "id": "ukazka2",
+   "name": "Ukážka 2 (fake)",
+   "home": "https://example.org",
+   "status": "ok",
+   "note": null,
+   "error": null,
+   "requests": 1,
+   "day": "2026-12-08",
+   "promos": [
+    {
+     "name": "Frühbucherrabatt 2027 – bis zu 50 % Rabatt",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": 50,
+     "max_eur": null,
+     "deadline_in_days": 54,
+     "text": "Jetzt bis zu 50% Rabatt sichern",
+     "conditions": [
+      "Flexpaket: gratis umbuchen bis 15 Tage vor Reisebeginn"
+     ],
+     "url": "https://example.org/fruehbucher",
+     "from": "page"
+    },
+    {
+     "name": "Hotels mit bis zu 100% Kinderermäßigung",
+     "kinds": [
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "text": "Sparen Sie bei Ihrem Familienurlaub mit bis zu 100% Kinderermäßigung.",
+     "conditions": [],
+     "url": "https://example.org/kinder",
+     "from": "page"
+    }
+   ]
+  },
+  {
+   "id": "ukazka3",
+   "name": "Ukážka 3 (fake)",
+   "home": "https://example.net",
+   "status": "error",
+   "note": null,
+   "error": "HTTPError: 429",
+   "requests": 1,
+   "day": "2026-12-07",
+   "stale_since": "2026-12-07",
+   "promos": [
+    {
+     "name": "Deti do 14 rokov zdarma",
+     "kinds": [
+      "kids"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline_in_days": 25,
+     "text": null,
+     "conditions": [
+      "Platí pre 2 deti na prístelkách s dvomi dospelými"
+     ],
+     "url": "https://example.net/deti-zdarma",
+     "from": "page"
+    }
+   ]
+  },
+  {
+   "id": "linkonly",
+   "name": "Len odkaz (fake)",
+   "home": "https://example.com/",
+   "status": "link",
+   "note": "zoznam akcií sa načítava JavaScriptom",
+   "error": null,
+   "requests": 0,
+   "day": "2026-12-08",
+   "promos": [
+    {
+     "name": "First Minute zľavy a akcie",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": null,
+     "max_eur": null,
+     "deadline": null,
+     "text": "Stránka akcií sa načítava až v prehliadači (JavaScript) – údaje nevieme prečítať, pozrite priamo na webe.",
+     "conditions": [],
+     "url": "https://example.com/zlavy",
+     "from": "link"
+    }
+   ]
+  }
+ ]
+}

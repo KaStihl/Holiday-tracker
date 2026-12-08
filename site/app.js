@@ -563,6 +563,7 @@
   }
   function hashToState(hash) {
     var h = new URLSearchParams(hash.replace(/^#/, ""));
+    h.delete("tab"); // the page tab (tabs.js), not a filter
     if (!Array.from(h.keys()).length) return null;
     var s = clone(DEFAULTS);
     h.forEach(function (v, k) {
@@ -591,6 +592,8 @@
   function saveState() {
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
     var h = stateToHash(state);
+    var tab = new URLSearchParams(location.hash.replace(/^#/, "")).get("tab"); // kept for tabs.js
+    if (tab) h = (h ? h + "&" : "") + "tab=" + encodeURIComponent(tab);
     var url = location.pathname + location.search + (h ? "#" + h : "");
     try { history.replaceState(null, "", url); } catch (e) { /* ignore (file://) */ }
   }
@@ -1901,6 +1904,23 @@
     renderOffers(list);
     renderDeeplinks();
     if (!fromHash) saveState();
+    try { document.dispatchEvent(new CustomEvent("dovolenka:update")); } catch (e) { /* old browser */ }
+  }
+
+  // Read-only view for the tab "🏷️ Akcie" (promos.js): offers of the selected party and the shared card renderer.
+  function exposeApi() {
+    window.DovolenkaApp = {
+      offers: function () { return allOffers; },
+      card: function (o) { return renderOffer(o, $("tpl-offer")); },
+      discPct: discPct,
+      isDiscount: isDiscount,
+      eff: eff,
+      pv: function (v, o) { return pvOf(v, partyOfOffer(o)); },
+      perPerson: perPerson,
+      party: function () { return { long: partyLong(), short: partyShort() }; },
+      sourceName: function (id) { return srcName[id] || id; },
+      today: todayIso
+    };
   }
 
   function start(json) {
@@ -1921,6 +1941,7 @@
     initControls();
     initPins();
     renderTimes();
+    exposeApi();
     update();
     setInterval(renderTimes, 60000);
   }

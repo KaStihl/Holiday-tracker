@@ -2,7 +2,7 @@
  *   node tests/ui_test.js [screenshot dir]
  * Pages: file:// dovolenka.html (real data) and site/index.html?sample=1 (served locally), at 390 and 1280 px, light
  * and dark. Checks: no console errors, no horizontal overflow, pin/unpin persists across reload, a gone pin shows its
- * snapshot, the party stepper changes prices and labels estimates, gallery arrows/keyboard. External requests are
+ * snapshot, the party stepper changes prices and labels estimates, gallery arrows/keyboard, the Akcie tab. External requests are
  * answered locally (photos -> generated SVG), so the test runs offline. */
 "use strict";
 const { chromium } = require("playwright");
@@ -186,8 +186,57 @@ async function run(browser, name, url, width, scheme, deep) {
     check(await noOverflow(page), "no horizontal overflow (Side tab)");
     await page.click("#tab-offers");
   }
+  await akcie(page, tag, name, deep);
   check(errors.length === 0, "no console errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));
   await ctx.close();
+}
+
+// tab "🏷️ Akcie": agency cards, filter chips, sort, biggest discounts as offer cards, tab kept in the URL hash
+async function akcie(page, tag, name, deep) {
+  await page.click("#tab-akcie");
+  await page.waitForSelector("#akcie-list .pa", { timeout: 15000 });
+  await page.waitForTimeout(200);
+  check(await page.$eval("#akcie-main", (e) => !e.hidden) && await page.$eval("#main", (e) => e.hidden), "Akcie tab opens");
+  check((await page.evaluate(() => location.hash)).includes("tab=akcie"), "hash has tab=akcie");
+  check(await noOverflow(page), "no horizontal overflow (Akcie tab)");
+  const n = (await page.$$("#akcie-list .pa")).length;
+  check(n >= 3, `agency cards: ${n}`);
+  const links = await page.$$eval("#akcie-main a[href]", (l) => l.map((a) => a.getAttribute("href")));
+  check(links.length > 0 && links.every((h) => h.startsWith("https://")), `all ${links.length} links https`);
+  const best = (await page.$$("#akcie-best .offer")).length;
+  check(best > 0, `biggest discounts as offer cards: ${best}`);
+  check((await page.$$("#akcie-list .pr-left")).length > 0, "deadline countdown shown");
+  await page.screenshot({ path: path.join(OUT, `${tag}-akcie.png`) });
+  await page.evaluate(() => document.getElementById("h-akcie-best").scrollIntoView());
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: path.join(OUT, `${tag}-akcie-best.png`) });
+  if (deep) {
+    // filter: First minute only -> every promo shown carries the badge
+    const fmChip = await page.$('#akcie-kinds .chip:has-text("First minute")');
+    await fmChip.click();
+    const kinds = await page.$$eval("#akcie-list .pr", (l) => l.map((li) => !!li.querySelector(".kb-fm")));
+    check(kinds.length > 0 && kinds.every(Boolean), `First minute filter (${kinds.length} promos)`);
+    await page.click('#akcie-kinds .chip:has-text("First minute")');
+    // sort by discount, biggest discounts by €
+    await page.click('#akcie-sort [data-sort="discount"]');
+    check(await page.$eval('#akcie-sort [data-sort="discount"]', (b) => b.getAttribute("aria-pressed")) === "true", "sort by discount");
+    await page.click('#akcie-by [data-by="eur"]');
+    check(await page.$eval('#akcie-by [data-by="eur"]', (b) => b.getAttribute("aria-pressed")) === "true", "biggest discounts by €");
+    await page.evaluate(() => document.getElementById("h-akcie-list").scrollIntoView());
+    await page.screenshot({ path: path.join(OUT, `${tag}-akcie-sorted.png`) });
+    await page.click('#akcie-sort [data-sort="deadline"]');
+    await page.click('#akcie-by [data-by="pct"]');
+    // the tab survives a reload (hash) and pinning from the Akcie tab works
+    await page.reload();
+    await page.waitForSelector("#akcie-list .pa");
+    check(await page.$eval("#akcie-main", (e) => !e.hidden), "Akcie tab persists across reload");
+    await page.waitForSelector("#akcie-best .offer .pin-btn");
+    await page.click("#akcie-best .offer .pin-btn");
+    check(await page.$eval("#akcie-best .offer .pin-btn", (b) => b.getAttribute("aria-pressed")) === "true", "pin from the Akcie tab");
+    await page.click("#akcie-best .offer .pin-btn");
+  }
+  await page.click("#tab-offers");
+  check(!(await page.evaluate(() => location.hash)).includes("tab="), "hash without tab on Zájazdy");
 }
 
 (async () => {

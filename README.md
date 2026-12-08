@@ -114,9 +114,36 @@ Hore na stránke prepínač **Zájazdy | Side – hotely pri pláži** (pamätá
 - **Vlastný balík** = letenky + ubytovanie + 2 × `transfer_eur` vedľa najlacnejšieho zájazdu toho hotela (rozdiel v €).
 - **Booking.com** sa nesťahuje (podmienky) – len odkaz „Overiť na Booking.com“ s menom hotela, termínom a osobami.
 
+## 🏷️ Akcie (tretia záložka)
+Hore prepínač **Zájazdy | Side – hotely pri pláži | 🏷️ Akcie** (záložka je v odkaze ako `#tab=akcie` / `#tab=side`
+a pamätá sa). Kód: `scraper/promos.py` (po `side.py`) → `site/data/promos.json`, stránka `site/promos.js`, prepínanie
+záložiek `site/tabs.js`.
+- **Akcie cestoviek** – názov, typ (First minute / Last minute / Deti zdarma / iné), najvyššia zľava (% alebo €), platnosť
+  („platí do 15. 12. 2026 · ešte 7 dní“), hlavné podmienky (záloha, deti zdarma, storno, garancia ceny) a odkaz. Číta sa
+  zo stránok akcií cestoviek **najviac raz denne** (cache `promos.json` s `fetched_at`/`day`; ďalší beh v ten istý deň
+  nič nesťahuje, `DOVOLENKA_PROMOS_FORCE=1` vynúti) a najviac 5 stránok na cestovku; robots.txt platí (`common.get`).
+  Cestovka, ktorej stránka zlyhá, si nechá včerajšie akcie (najviac 7 dní, „údaje z …“).
+
+  | Cestovka | Odkiaľ (overené 8. 12. 2026) |
+  |---|---|
+  | Satur | dlaždice akcií na úvodnej stránke + `/first-minute` (podmienky, karty) + `/last-minute` |
+  | Čedok | `/first-minute/`, `/last-minute/` (JSON stránky: počet ponúk, zľavy) + kampaň z karuselu úvodnej stránky (napr. Zľava v appke) |
+  | Kartago, Fischer | `/first-minute` (výhody, termín z „Často kladených otázok“); last minute len odkaz (obsah cez JavaScript) |
+  | BILLA Reisen | `/Specials.html` (Aktionen) + `/Specials/Fruehbucher.html` |
+  | Ruefa | `/urlaub/fruehbucher`; Last Minute len odkaz |
+  | Itaka | `/last-minute/` (JSON stránky) |
+  | TIP travel, Koala, Hydrotour | len odkaz – stránky akcií sa načítavajú JavaScriptom |
+  | Invia | len odkaz – výhrada vyťažovania textov a dát |
+  | TUI.at | len odkaz na úvodnú stránku – podmienky zakazujú automatický zber aj hlboké odkazy |
+  | Exim Tours | odkaz na first minute Kartago (eximtours.sk presmerúva na kartago.sk) |
+- **Z našich ponúk** (bez ďalších požiadaviek, pre skupinu zvolenú 👥 Osoby): pri každej cestovke počet ponúk so zľavou,
+  najvyššia zľava, počet first/last minute (podľa označenia cestovky; odlet do 21 dní = last minute) a top 5 zliav
+  (% alebo €); sekcia **🔥 Najväčšie zľavy teraz** ich ukazuje ako bežné karty (📌 pripnutie, overenie).
+- Týždenný e-mail má sekciu **🏷️ Končiace akcie** (akcie, ktoré končia do 14 dní).
+
 ## E-maily
 **Raz týždenne, v pondelok ráno** príde súhrn: top 10 ponúk All Inclusive do budgetu, nové ponuky a
-zlacnenia o ≥ 50 € od minulého súhrnu. Workflow ho vytvorí ako **GitHub issue** so štítkom `dovolenka`
+zlacnenia o ≥ 50 € od minulého súhrnu a akcie cestoviek, ktoré končia do 14 dní. Workflow ho vytvorí ako **GitHub issue** so štítkom `dovolenka`
 (starší sa zatvorí) – GitHub ho pošle e-mailom vlastníkovi repozitára
 (Watch → All activity, a e-mailové notifikácie zapnuté v GitHub Settings → Notifications).
 
@@ -131,8 +158,9 @@ Ručne hneď: Actions → Refresh → Run workflow (zaškrtnite „Poslať týž
 pip install -r scraper/requirements.txt
 python -m pytest -q scraper/tests
 python scraper/run.py            # všetky zdroje
+python scraper/promos.py         # akcie cestoviek (najviac raz denne)
 python scraper/build_html.py     # -> dovolenka.html, otvorte v prehliadači
-node tests/ui_test.js /tmp/shots # test stránky (Playwright + Chromium): dovolenka.html aj ?sample=1, 390/1280 px, svetlý/tmavý
+node tests/ui_test.js /tmp/shots # test stránky (Playwright + Chromium): dovolenka.html aj ?sample=1, 390/1280 px, svetlý/tmavý (všetky 3 záložky)
 ```
 
 ## Cloudflare Pages

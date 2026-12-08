@@ -73,6 +73,7 @@ jobs:
         run: |
           python scraper/run.py
           python scraper/side.py
+          python scraper/promos.py   # tab "🏷️ Akcie": agencies' promo pages, at most once a day (cache in promos.json)
           python scraper/build_html.py
 
       - name: Build weekly e-mail digest

@@ -39,7 +39,8 @@
       </div>
       <div class="tabs" role="tablist" aria-label="Časti stránky" id="tabs">
         <button type="button" role="tab" id="tab-offers" aria-controls="main" aria-selected="true">🏖️ Zájazdy</button>
-        <button type="button" role="tab" id="tab-side" aria-controls="side-main" aria-selected="false" tabindex="-1">🏨 Side – hotely pri pláži</button>
+        <button type="button" role="tab" id="tab-side" aria-controls="side-main" aria-selected="false" tabindex="-1">🏨 Side<span class="tab-long"> – hotely pri pláži</span></button>
+        <button type="button" role="tab" id="tab-akcie" aria-controls="akcie-main" aria-selected="false" tabindex="-1">🏷️ Akcie</button>
       </div>
       <div class="offers-head" id="offers-head">
       <div class="party-switch" id="party-switch" hidden>
@@ -56,7 +57,7 @@
     </div>
   </header>
 
-  <main class="wrap" id="main">
+  <main class="wrap" id="main" role="tabpanel" aria-labelledby="tab-offers">
     <div id="sample-note" class="note" hidden>Zobrazujú sa <strong>ukážkové dáta</strong> (?sample=1) – hotely a ceny sú vymyslené.</div>
     <div id="load-error" class="note note-err" role="alert" hidden></div>
     <div id="update-note" class="note" role="status" hidden></div>
@@ -314,6 +315,58 @@
     </section>
   </main>
 
+  <main class="wrap akcie" id="akcie-main" role="tabpanel" aria-labelledby="tab-akcie" hidden>
+    <div id="akcie-sample-note" class="note" hidden>Zobrazujú sa <strong>ukážkové dáta</strong> (?sample=1) – akcie a ponuky sú vymyslené.</div>
+    <div id="akcie-error" class="note note-err" role="alert" hidden></div>
+    <section class="block akcie-intro" aria-labelledby="h-akcie">
+      <h2 id="h-akcie">🏷️ Akcie cestoviek – first minute, last minute, deti zdarma</h2>
+      <p class="muted" id="akcie-sub"></p>
+    </section>
+
+    <section class="akcie-panel" aria-label="Filter a zoradenie akcií">
+      <div class="akcie-ctl">
+        <span class="side-label" id="al-kinds">Typ akcie</span>
+        <div class="chips" id="akcie-kinds" role="group" aria-labelledby="al-kinds"></div>
+      </div>
+      <div class="akcie-ctl">
+        <span class="side-label" id="al-sort">Zoradiť</span>
+        <div class="seg seg-sm" id="akcie-sort" role="group" aria-labelledby="al-sort">
+          <button type="button" data-sort="deadline" aria-pressed="true">⏳ Podľa termínu</button>
+          <button type="button" data-sort="discount" aria-pressed="false">% Podľa zľavy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-akcie-list">
+      <div class="block-head"><h2 id="h-akcie-list">Akcie podľa cestovky</h2><span class="muted" id="akcie-count" aria-live="polite"></span></div>
+      <div class="akcie-list" id="akcie-list"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-akcie-best">
+      <div class="block-head results-head">
+        <h2 id="h-akcie-best">🔥 Najväčšie zľavy teraz</h2>
+        <div class="results-tools">
+          <div class="seg seg-sm" id="akcie-by" role="group" aria-label="Zoradiť zľavy">
+            <button type="button" data-by="pct" aria-pressed="true">podľa %</button>
+            <button type="button" data-by="eur" aria-pressed="false">podľa €</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted akcie-best-sub" id="akcie-best-sub"></p>
+      <div class="offers" id="akcie-best"></div>
+    </section>
+
+    <section class="block akcie-how" aria-labelledby="h-akcie-how">
+      <h2 id="h-akcie-how">Odkiaľ sú údaje</h2>
+      <ul class="side-notes">
+        <li>Akcie sa čítajú zo stránok akcií cestoviek (first minute, last minute, aktuálne zľavy) najviac raz denne a najviac 5 stránok na cestovku; robots.txt a podmienky webov rešpektujeme.</li>
+        <li>Kde sa obsah dá prečítať len v prehliadači alebo to podmienky webu nedovoľujú, je len odkaz „Pozrieť akcie na webe“.</li>
+        <li>„Najväčšie zľavy“ a čísla pod cestovkou sú z ponúk stiahnutých do trackera – pre skupinu zvolenú tlačidlami 👥 Osoby hore. Last minute = označenie cestovky alebo odlet do 21 dní.</li>
+        <li>Podmienky (záloha, deti zdarma, storno) sú skrátené – pred rezerváciou ich overte u cestovky.</li>
+      </ul>
+    </section>
+  </main>
+
   <footer class="wrap foot">
     <p>Ceny sú za celú skupinu (<span id="foot-party">podľa nastavení</span>; skupinu prepnete tlačidlami 👥 Osoby) a pochádzajú z verejných stránok cestoviek – pred rezerváciou ich vždy overte priamo u predajcu. Dáta sa obnovujú automaticky 2× denne (ráno a večer).</p>
   </footer>
@@ -351,5 +404,7 @@
 
   <script src="app.js" defer></script>
   <script src="side.js" defer></script>
+  <script src="promos.js" defer></script>
+  <script src="tabs.js" defer></script>
 </body>
 </html>

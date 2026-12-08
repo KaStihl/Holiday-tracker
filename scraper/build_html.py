@@ -1,4 +1,5 @@
-"""Bundle site/ + site/data/offers.json (+ side.json, tab "Side – hotely pri pláži") into one self-contained dovolenka.html (opens offline by double-click).
+"""Bundle site/ + site/data/offers.json (+ side.json, tab "Side – hotely pri pláži"; promos.json, tab "🏷️ Akcie") into one
+self-contained dovolenka.html (opens offline by double-click).
 
     python scraper/build_html.py
 """
@@ -17,12 +18,19 @@ def build(site=SITE, out=OUT):
     css = (site / "style.css").read_text(encoding="utf-8")
     js = (site / "app.js").read_text(encoding="utf-8")
     side_js = (site / "side.js").read_text(encoding="utf-8")
+    promos_js = (site / "promos.js").read_text(encoding="utf-8")
+    tabs_js = (site / "tabs.js").read_text(encoding="utf-8")
     data = json.loads((site / "data" / "offers.json").read_text(encoding="utf-8"))
     try:  # tab "Side – hotely pri pláži" (scraper/side.py); without it the tab says there is no data yet
         side = json.loads((site / "data" / "side.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         side = None
+    try:  # tab "🏷️ Akcie" (scraper/promos.py); without it the tab says the promotions are not fetched yet
+        promos = json.loads((site / "data" / "promos.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        promos = None
     # "</" would end the <script> element early; JSON allows it escaped.
+    promos_blob = json.dumps(promos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     side_blob = json.dumps(side, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>")
@@ -46,6 +54,11 @@ def build(site=SITE, out=OUT):
         '<script src="side.js" defer></script>',
         f'<script id="side-data" type="application/json">{side_blob}</script>\n<script>\n{side_js}\n</script>',
     )
+    html = html.replace(
+        '<script src="promos.js" defer></script>',
+        f'<script id="promos-data" type="application/json">{promos_blob}</script>\n<script>\n{promos_js}\n</script>',
+    )
+    html = html.replace('<script src="tabs.js" defer></script>', f'<script>\n{tabs_js}\n</script>')
     out.write_text(html, encoding="utf-8")
     # tiny file the page fetches from GitHub to tell a downloaded (older) copy that newer data exists
     (site / "data" / "version.json").write_text(json.dumps({"generated_at": data.get("generated_at")}), encoding="utf-8")

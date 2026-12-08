@@ -9,6 +9,7 @@ into a GitHub issue (GitHub e-mails the repo owner) and, if SMTP secrets are set
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -145,9 +146,42 @@ def parties_line(cfg=CONFIG):
             f"Ceny pre {others} nájdete v dovolenka.html (prepínač 👥 Osoby).")
 
 
-def digest(prev, cur, budget, cfg=CONFIG):
+KIND_LABEL = {"fm": "First minute", "lm": "Last minute", "kids": "Deti zdarma"}
+
+
+def _days_word(n):
+    return "deň" if n == 1 else "dni" if 2 <= n <= 4 else "dní"
+
+
+def promos_section(promos, today, days=14):
+    """'🏷️ Končiace akcie': agency promotions (site/data/promos.json) ending within `days` days of today."""
+    from promos import ending_soon
+    if isinstance(today, str):
+        today = date.fromisoformat(today[:10])
+    rows = ending_soon(promos, today, days)
+    if not rows:
+        return []
+    out = ["", f"### 🏷️ Končiace akcie ({len(rows)})", ""]
+    for agency, p in rows[:MAX_ROWS]:
+        d = date.fromisoformat(p["deadline"])
+        left = (d - today).days
+        when = "posledný deň" if left == 0 else f"ešte {left}\u00a0{_days_word(left)}"
+        bits = [KIND_LABEL[k] for k in p.get("kinds", []) if k in KIND_LABEL]
+        if p.get("max_pct"):
+            bits.append(f"až −{p['max_pct']}\u00a0%")
+        elif p.get("max_eur"):
+            bits.append(f"až −{eur(p['max_eur'])}")
+        name = p["name"].replace("[", "(").replace("]", ")")
+        title = f"[{name}]({p['url']})" if p.get("url") else name
+        out.append(f"- **{agency}** – {title} · do {d.day}.\u00a0{d.month}.\u00a0{d.year} ({when})"
+                   + (" · " + ", ".join(bits) if bits else ""))
+    return out
+
+
+def digest(prev, cur, budget, cfg=CONFIG, promos=None, today=None):
     """Returns (title, markdown). prev is the snapshot of the previous digest ({} on the first one).
-    Only the primary party's offers (first of 'skupiny') count; the snapshot keeps only those too."""
+    Only the primary party's offers (first of 'skupiny') count; the snapshot keeps only those too.
+    promos (site/data/promos.json) adds '🏷️ Končiace akcie' – promotions ending within 14 days of today."""
     old = {o["id"]: o for o in prev.get("offers", [])}
     offers = primary_offers(cur, cfg)
     first_run = not old
@@ -174,6 +208,8 @@ def digest(prev, cur, budget, cfg=CONFIG):
         parts += ["", "Za týždeň nepribudlo nič nové do budgetu a nič výrazne nezlacnelo."]
     if max(len(new), len(drops)) > MAX_ROWS:
         parts += ["", "…a ďalšie – všetky sú v dovolenka.html."]
+    if promos:
+        parts += promos_section(promos, today or date.today())
 
     shown = top + drops[:MAX_ROWS] + new[:MAX_ROWS]
     exact_src = sorted({o["source_name"] for o in shown if o.get("price_exact")})
@@ -203,7 +239,8 @@ def snapshot(cur, sent=None, cfg=CONFIG):
 
 def main(snap_path, cur_path, out_path, sent=None):
     cur = load(cur_path)
-    title, body = digest(load(snap_path), cur, CONFIG["budget"])
+    promos = load(Path(cur_path).with_name("promos.json"))  # tab "🏷️ Akcie" (scraper/promos.py)
+    title, body = digest(load(snap_path), cur, CONFIG["budget"], promos=promos, today=sent)
     Path(out_path).write_text(title + "\n" + body + "\n", encoding="utf-8")
     Path(snap_path).write_text(json.dumps(snapshot(cur, sent), separators=(",", ":")), encoding="utf-8")
     print(title)
