@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-12T19:49:07Z",
- "day": "2026-12-12",
+ "fetched_at": "2026-12-13T19:14:27Z",
+ "day": "2026-12-13",
  "agencies": [
   {
    "id": "satur",
@@ -80,7 +80,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "cedok",
@@ -140,11 +140,11 @@
      ],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2203,
-     "page_max_pct": 58
+     "count": 2209,
+     "page_max_pct": 52
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "kartago",
@@ -192,7 +192,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "fischer",
@@ -240,7 +240,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "billa_reisen",
@@ -350,7 +350,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "ruefa",
@@ -392,7 +392,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "itaka",
@@ -416,11 +416,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2314,
-     "page_max_pct": 77
+     "count": 2307,
+     "page_max_pct": 74
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "hydrotour",
@@ -446,7 +446,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "tiptravel",
@@ -472,7 +472,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "koala",
@@ -498,7 +498,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "invia",
@@ -524,7 +524,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "tui_at",
@@ -550,7 +550,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   },
   {
    "id": "eximtours",
@@ -576,7 +576,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-12"
+   "day": "2026-12-13"
   }
  ]
 }
