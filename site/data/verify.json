@@ -1,7 +1,7 @@
 {
  "ruefa:1d2217a5c1bb": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:12:45Z",
+  "checked_at": "2026-12-14T21:00:33Z",
   "listed": 3329,
   "listing": 3328,
   "options": 81,
@@ -11,7 +11,7 @@
  },
  "ruefa:2eb058ca24e0": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:13:30Z",
+  "checked_at": "2026-12-14T21:01:14Z",
   "listed": 4346,
   "listing": 4346,
   "options": 24,
@@ -21,7 +21,7 @@
  },
  "ruefa:69827361681e": {
   "checked": 2,
-  "checked_at": "2026-12-13T19:13:39Z",
+  "checked_at": "2026-12-14T21:01:22Z",
   "listed": 8708,
   "listing": 8708,
   "options": 123,
@@ -32,7 +32,7 @@
  },
  "ruefa:80464af75d32": {
   "checked": 4,
-  "checked_at": "2026-12-13T19:13:19Z",
+  "checked_at": "2026-12-14T21:01:03Z",
   "listed": 4280,
   "listing": 4279,
   "options": 95,
@@ -43,20 +43,20 @@
  },
  "ruefa:8d8ade0bf667": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:12:52Z",
-  "listed": 3739,
-  "listing": 3739,
-  "options": 188,
-  "price": 3741,
+  "checked_at": "2026-12-14T21:00:40Z",
+  "listed": 3705,
+  "listing": 3705,
+  "options": 202,
+  "price": 3705,
   "room": "Alhambra Suite (Suite mit Meerblick), All Inclusive ohne Transfer, ITS Deutschland",
   "status": "available"
  },
  "ruefa:971cc5a09b20": {
   "checked": 4,
-  "checked_at": "2026-12-13T19:13:07Z",
+  "checked_at": "2026-12-14T21:00:51Z",
   "listed": 4237,
   "listing": 4237,
-  "options": 184,
+  "options": 183,
   "partial": true,
   "price": null,
   "room": null,
@@ -64,7 +64,7 @@
  },
  "ruefa:9d0b0ed8b5c5": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:12:35Z",
+  "checked_at": "2026-12-14T21:00:22Z",
   "listed": 2430,
   "listing": 2430,
   "options": 52,
@@ -74,20 +74,20 @@
  },
  "ruefa:d84ac26f9a76": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:12:40Z",
+  "checked_at": "2026-12-14T21:00:28Z",
   "listed": 2520,
   "listing": 2520,
-  "options": 66,
+  "options": 63,
   "price": 2517,
   "room": "Doppelzimmer, Landseite, Klimaanlage, Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
   "status": "available"
  },
  "ruefa:eafdbda95b4b": {
   "checked": 1,
-  "checked_at": "2026-12-13T19:12:30Z",
+  "checked_at": "2026-12-14T21:00:17Z",
   "listed": 2065,
   "listing": 2065,
-  "options": 19,
+  "options": 22,
   "price": 2062,
   "room": "Doppelzimmer, Klimaanlage, Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
   "status": "available"

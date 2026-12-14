@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-13T19:14:27Z",
- "day": "2026-12-13",
+ "fetched_at": "2026-12-14T21:02:04Z",
+ "day": "2026-12-14",
  "agencies": [
   {
    "id": "satur",
@@ -33,7 +33,7 @@
      "url": "https://www.satur.sk/first-minute",
      "from": "page",
      "page_max_pct": 40,
-     "kids_offers": 11
+     "kids_offers": 12
     },
     {
      "name": "Last minute dovolenky",
@@ -49,7 +49,7 @@
      "url": "https://www.satur.sk/last-minute",
      "from": "page",
      "page_max_pct": 40,
-     "kids_offers": 6
+     "kids_offers": 7
     },
     {
      "name": "Turecká SEAzóna",
@@ -80,7 +80,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "cedok",
@@ -107,7 +107,7 @@
      ],
      "url": "https://www.cedok.sk/first-minute/",
      "from": "page",
-     "count": 1253,
+     "count": 1260,
      "page_max_pct": 32
     },
     {
@@ -140,11 +140,11 @@
      ],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2209,
-     "page_max_pct": 52
+     "count": 2208,
+     "page_max_pct": 60
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "kartago",
@@ -192,7 +192,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "fischer",
@@ -240,7 +240,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "billa_reisen",
@@ -350,7 +350,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "ruefa",
@@ -392,7 +392,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "itaka",
@@ -416,11 +416,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2307,
-     "page_max_pct": 74
+     "count": 2321,
+     "page_max_pct": 76
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "hydrotour",
@@ -446,7 +446,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "tiptravel",
@@ -472,7 +472,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "koala",
@@ -498,7 +498,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "invia",
@@ -524,7 +524,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "tui_at",
@@ -550,7 +550,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   },
   {
    "id": "eximtours",
@@ -576,7 +576,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-13"
+   "day": "2026-12-14"
   }
  ]
 }
