@@ -1,11 +1,11 @@
 {
  "ruefa:00171943aeb9": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:33Z",
-  "listed": 1838,
-  "listing": 1838,
+  "checked_at": "2026-12-17T20:42:46Z",
+  "listed": 1708,
+  "listing": 1708,
   "options": 2,
-  "price": 1839,
+  "price": 1770,
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
@@ -50,28 +50,18 @@
   "status": "available"
  },
  "ruefa:4043497a4d1d": {
-  "checked": 2,
-  "checked_at": "2026-12-16T23:14:12Z",
+  "checked": 1,
+  "checked_at": "2026-12-17T20:42:58Z",
   "listed": 2025,
   "listing": 2025,
   "options": 6,
-  "price": 2352,
+  "price": 2307,
   "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
- "ruefa:429b2df0b2b3": {
-  "checked": 1,
-  "checked_at": "2026-12-16T23:13:45Z",
-  "listed": 1904,
-  "listing": 1904,
-  "options": 24,
-  "price": 1905,
-  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:5b0ff3a8c730": {
   "checked": 1,
-  "checked_at": "2026-12-16T23:13:54Z",
+  "checked_at": "2026-12-17T20:42:52Z",
   "listed": 1675,
   "listing": 1675,
   "options": 33,
@@ -91,17 +81,17 @@
  },
  "ruefa:6009015a8edb": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:58Z",
+  "checked_at": "2026-12-17T20:42:34Z",
   "listed": 1859,
   "listing": 1859,
-  "options": 33,
+  "options": 11,
   "price": 2325,
   "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:6614f59e4245": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:45Z",
+  "checked_at": "2026-12-17T20:42:22Z",
   "listed": 1549,
   "listing": 1549,
   "options": 6,
@@ -122,34 +112,33 @@
  },
  "ruefa:6d067f570d7f": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:27Z",
+  "checked_at": "2026-12-17T20:42:04Z",
   "listed": 1596,
   "listing": 1596,
-  "options": 33,
+  "options": 11,
   "price": 1983,
   "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:74b5ccf2e74f": {
   "checked": 1,
-  "checked_at": "2026-12-16T23:14:21Z",
+  "checked_at": "2026-12-17T20:43:04Z",
   "listed": 1616,
   "listing": 1616,
-  "options": 21,
+  "options": 24,
   "price": 1848,
   "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
- "ruefa:80464af75d32": {
-  "checked": 4,
-  "checked_at": "2026-12-17T11:06:37Z",
-  "listed": 4280,
-  "listing": 4279,
-  "options": 95,
-  "partial": true,
-  "price": null,
-  "room": null,
-  "status": "unavailable"
+ "ruefa:7efc14decc0d": {
+  "checked": 1,
+  "checked_at": "2026-12-17T20:42:40Z",
+  "listed": 1573,
+  "listing": 1573,
+  "options": 16,
+  "price": 1845,
+  "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
  },
  "ruefa:8d43a47fb0f8": {
   "checked": 1,
@@ -184,7 +173,7 @@
  },
  "ruefa:97512d9c19b7": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:51Z",
+  "checked_at": "2026-12-17T20:42:28Z",
   "listed": 1674,
   "listing": 1674,
   "options": 30,
@@ -204,10 +193,10 @@
  },
  "ruefa:a7049d5776d8": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:39Z",
+  "checked_at": "2026-12-17T20:42:10Z",
   "listed": 1858,
   "listing": 1858,
-  "options": 10,
+  "options": 8,
   "price": 1857,
   "room": "DoppelZweier Bungalow (Gartenblick), All Inclusive ohne Transfer, TUI",
   "status": "available"
@@ -254,18 +243,18 @@
  },
  "ruefa:e572cbb09dde": {
   "checked": 1,
-  "checked_at": "2026-12-16T15:32:20Z",
-  "listed": 1616,
-  "listing": 1616,
+  "checked_at": "2026-12-17T20:41:59Z",
+  "listed": 1534,
+  "listing": 1534,
   "options": 3,
-  "price": 1617,
+  "price": 1596,
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:e763e5ffc123": {
   "checked": 1,
-  "checked_at": "2026-12-16T23:13:39Z",
-  "listed": 2220,
+  "checked_at": "2026-12-17T20:42:16Z",
+  "listed": 2044,
   "listing": 2044,
   "options": 3,
   "price": 2043,
