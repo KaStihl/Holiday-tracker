@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-16T23:15:36Z",
- "day": "2026-12-17",
+ "fetched_at": "2026-12-18T10:42:59Z",
+ "day": "2026-12-18",
  "agencies": [
   {
    "id": "satur",
@@ -26,7 +26,7 @@
      "url": "https://www.satur.sk/last-minute",
      "from": "page",
      "page_max_pct": 42,
-     "kids_offers": 7
+     "kids_offers": 6
     },
     {
      "name": "24 dní, 24 poznávačiek a 24 skvelých zliav!",
@@ -43,7 +43,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "cedok",
@@ -64,14 +64,14 @@
      "max_eur": null,
      "deadline": null,
      "deadline_text": null,
-     "text": "2 deti do 13 rokov zdarma",
+     "text": "2 deti do 14 rokov zdarma",
      "conditions": [
-      "2 deti do 13 rokov zdarma"
+      "2 deti do 14 rokov zdarma"
      ],
      "url": "https://www.cedok.sk/first-minute/",
      "from": "page",
-     "count": 1268,
-     "page_max_pct": 33
+     "count": 1296,
+     "page_max_pct": 32
     },
     {
      "name": "Zlava v appke",
@@ -107,15 +107,15 @@
      "page_max_pct": 57
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "kartago",
    "name": "Kartago Tours",
    "home": "https://www.kartago.sk",
-   "status": "ok",
+   "status": "error",
    "note": null,
-   "error": null,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.kartago.sk', port=443): Max retries exceeded with url: /first-minute (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kar",
    "requests": 1,
    "promos": [
     {
@@ -155,15 +155,16 @@
      "from": "link"
     }
    ],
+   "stale_since": "2026-12-17",
    "day": "2026-12-17"
   },
   {
    "id": "fischer",
    "name": "Fischer",
    "home": "https://www.fischer.sk",
-   "status": "ok",
+   "status": "error",
    "note": null,
-   "error": null,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.fischer.sk', port=443): Max retries exceeded with url: /first-minute (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fis",
    "requests": 1,
    "promos": [
     {
@@ -203,6 +204,7 @@
      "from": "link"
     }
    ],
+   "stale_since": "2026-12-17",
    "day": "2026-12-17"
   },
   {
@@ -224,6 +226,20 @@
      "deadline": null,
      "deadline_text": null,
      "text": "Jetzt bis zu 50% Rabatt sichern",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Specials/Fruehbucher.html",
+     "from": "page"
+    },
+    {
+     "name": "Bis zu 50% Frühbucher-Rabatt sichern",
+     "kinds": [
+      "fm"
+     ],
+     "max_pct": 50,
+     "max_eur": null,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Schon Lust auf Sommer? Warmer Sand unter den Füßen, ein Sprung ins Meer und danach einfach liegen bleiben. Planen Sie jetzt Ihren Sommerurlaub 2027 und sichern Sie sich bis zu 50 % Frühbucherrabatt. Frühbucher Angebote…",
      "conditions": [],
      "url": "https://www.billareisen.at/Specials/Fruehbucher.html",
      "from": "page"
@@ -254,20 +270,6 @@
      "text": "Günstigen Familienurlaub sichern Sparen Sie bei Ihrem Familienurlaub mit bis zu 100% Kinderermäßigung! Profitieren Sie von attraktiven Rabatten auf die Hotelkosten und genießen Sie schöne Stunden mit der ganzen Familie.…",
      "conditions": [],
      "url": "https://www.billareisen.at/Mehr-Urlaub/Familienurlaub/Kinder-gratis.html",
-     "from": "page"
-    },
-    {
-     "name": "Winter geht auch barfuß",
-     "kinds": [
-      "other"
-     ],
-     "max_pct": 45,
-     "max_eur": null,
-     "deadline": null,
-     "deadline_text": null,
-     "text": "Statt Eiskratzen lieber warmen Sand zwischen den Zehen spüren? Entfliehen Sie dem winterlichen Grau und entdecken Sie unsere schönsten Sonnenziele. Buchen Sie jetzt Ihren nächsten Winterurlaub und sichern Sie sich bis z…",
-     "conditions": [],
-     "url": "https://www.billareisen.at/Mehr-Urlaub/Fernreisen.html",
      "from": "page"
     },
     {
@@ -313,7 +315,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "ruefa",
@@ -355,7 +357,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "itaka",
@@ -379,11 +381,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2349,
-     "page_max_pct": 76
+     "count": 2343,
+     "page_max_pct": 78
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "hydrotour",
@@ -409,7 +411,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "tiptravel",
@@ -435,7 +437,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "koala",
@@ -461,7 +463,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "invia",
@@ -487,7 +489,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "tui_at",
@@ -513,7 +515,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   },
   {
    "id": "eximtours",
@@ -539,7 +541,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   }
  ]
 }
