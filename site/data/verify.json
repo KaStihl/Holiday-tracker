@@ -1,7 +1,7 @@
 {
  "ruefa:00171943aeb9": {
   "checked": 1,
-  "checked_at": "2026-12-18T20:40:19Z",
+  "checked_at": "2026-12-19T19:57:45Z",
   "listed": 1708,
   "listing": 1708,
   "options": 3,
@@ -31,17 +31,37 @@
  },
  "ruefa:4289abfcf2bf": {
   "checked": 1,
-  "checked_at": "2026-12-18T20:40:33Z",
-  "listed": 1583,
-  "listing": 1583,
-  "options": 42,
-  "price": 1584,
+  "checked_at": "2026-12-19T19:57:57Z",
+  "listed": 1589,
+  "listing": 1589,
+  "options": 46,
+  "price": 1590,
   "room": "Doppel Standard Zimmer (Bergblick) (Doppelzimmer), All Inclusive ohne Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:5164b8b3a884": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:21Z",
+  "listed": 1515,
+  "listing": 1515,
+  "options": 6,
+  "price": 1668,
+  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:523cdc7796af": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:39Z",
+  "listed": 2022,
+  "listing": 2022,
+  "options": 6,
+  "price": 2304,
+  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:5b0ff3a8c730": {
   "checked": 1,
-  "checked_at": "2026-12-18T20:40:39Z",
+  "checked_at": "2026-12-19T19:58:04Z",
   "listed": 1675,
   "listing": 1675,
   "options": 33,
@@ -61,12 +81,22 @@
  },
  "ruefa:6d4916896f66": {
   "checked": 1,
-  "checked_at": "2026-12-18T20:40:26Z",
-  "listed": 1825,
-  "listing": 1825,
-  "options": 16,
-  "price": 1824,
+  "checked_at": "2026-12-19T19:57:51Z",
+  "listed": 1831,
+  "listing": 1831,
+  "options": 22,
+  "price": 1830,
   "room": "Etagenbett Standard Familienzimmer (Seitlicher Meerblick) (Familienzimmer mit seitlichem Meerblick), All Inclusive ohne Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:71942d7ec7c1": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:44Z",
+  "listed": 1722,
+  "listing": 1722,
+  "options": 6,
+  "price": 1941,
+  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:7e4d0af1eae6": {
@@ -81,12 +111,22 @@
  },
  "ruefa:7efc14decc0d": {
   "checked": 1,
-  "checked_at": "2026-12-18T20:40:11Z",
+  "checked_at": "2026-12-19T19:57:39Z",
   "listed": 1573,
   "listing": 1573,
   "options": 16,
   "price": 1845,
   "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:8bdf47f0a80b": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:10Z",
+  "listed": 2041,
+  "listing": 2041,
+  "options": 3,
+  "price": 2040,
+  "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:8d8ade0bf667": {
@@ -110,6 +150,16 @@
   "room": null,
   "status": "unavailable"
  },
+ "ruefa:adcdd62890ab": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:16Z",
+  "listed": 1874,
+  "listing": 1874,
+  "options": 16,
+  "price": 2253,
+  "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:b61b7286bca0": {
   "checked": 1,
   "checked_at": "2026-12-19T10:10:14Z",
@@ -130,6 +180,16 @@
   "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
+ "ruefa:be2ea287e388": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:27Z",
+  "listed": 1626,
+  "listing": 1626,
+  "options": 15,
+  "price": 1626,
+  "room": "ECONOMY DOPPEL ZIMMER (Economy Doppelzimmer), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:c972df38abd3": {
   "checked": 1,
   "checked_at": "2026-12-19T10:10:24Z",
@@ -138,6 +198,16 @@
   "options": 57,
   "price": 2493,
   "room": "Doppelzimmer Economy, All Inclusive ohne Transfer, Coral Travel",
+  "status": "available"
+ },
+ "ruefa:e21679a29741": {
+  "checked": 1,
+  "checked_at": "2026-12-19T19:58:33Z",
+  "listed": 1642,
+  "listing": 1642,
+  "options": 30,
+  "price": 1641,
+  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:fae95d8f53a2": {
