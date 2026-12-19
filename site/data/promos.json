@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-18T10:42:59Z",
- "day": "2026-12-18",
+ "fetched_at": "2026-12-19T10:11:56Z",
+ "day": "2026-12-19",
  "agencies": [
   {
    "id": "satur",
@@ -25,8 +25,8 @@
      "conditions": [],
      "url": "https://www.satur.sk/last-minute",
      "from": "page",
-     "page_max_pct": 42,
-     "kids_offers": 6
+     "page_max_pct": 40,
+     "kids_offers": 4
     },
     {
      "name": "24 dní, 24 poznávačiek a 24 skvelých zliav!",
@@ -43,7 +43,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "cedok",
@@ -70,7 +70,7 @@
      ],
      "url": "https://www.cedok.sk/first-minute/",
      "from": "page",
-     "count": 1296,
+     "count": 1306,
      "page_max_pct": 32
     },
     {
@@ -103,19 +103,19 @@
      ],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2176,
+     "count": 2173,
      "page_max_pct": 57
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "kartago",
    "name": "Kartago Tours",
    "home": "https://www.kartago.sk",
-   "status": "error",
+   "status": "ok",
    "note": null,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.kartago.sk', port=443): Max retries exceeded with url: /first-minute (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kar",
+   "error": null,
    "requests": 1,
    "promos": [
     {
@@ -155,16 +155,15 @@
      "from": "link"
     }
    ],
-   "stale_since": "2026-12-17",
-   "day": "2026-12-17"
+   "day": "2026-12-19"
   },
   {
    "id": "fischer",
    "name": "Fischer",
    "home": "https://www.fischer.sk",
-   "status": "error",
+   "status": "ok",
    "note": null,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.fischer.sk', port=443): Max retries exceeded with url: /first-minute (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fis",
+   "error": null,
    "requests": 1,
    "promos": [
     {
@@ -204,8 +203,7 @@
      "from": "link"
     }
    ],
-   "stale_since": "2026-12-17",
-   "day": "2026-12-17"
+   "day": "2026-12-19"
   },
   {
    "id": "billa_reisen",
@@ -299,23 +297,9 @@
      "conditions": [],
      "url": "https://www.billareisen.at/Specials/Monatssparer.html",
      "from": "page"
-    },
-    {
-     "name": "Von Buenos Aires über den Atlantik",
-     "kinds": [
-      "other"
-     ],
-     "max_pct": null,
-     "max_eur": 400,
-     "deadline": "2026-12-18",
-     "deadline_text": "bis 18.12.2026",
-     "text": "Buchbar bis 18.12.2026 · Jetzt bis zu € 400,- Rabatt sichern und eine außergewöhnliche Transatlantik-Kreuzfahrt mit der Costa Serena erleben: von Buenos Aires über Rio de Janeiro, die Kap Verden und die Kanaren bis nach…",
-     "conditions": [],
-     "url": "https://www.billareisen.at/Reisen/MS+Costa+Serena-EZE00005X.html",
-     "from": "page"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "ruefa",
@@ -357,7 +341,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "itaka",
@@ -381,11 +365,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2343,
-     "page_max_pct": 78
+     "count": 2336,
+     "page_max_pct": 64
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "hydrotour",
@@ -411,7 +395,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "tiptravel",
@@ -437,7 +421,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "koala",
@@ -463,7 +447,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "invia",
@@ -489,7 +473,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "tui_at",
@@ -515,7 +499,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   },
   {
    "id": "eximtours",
@@ -541,7 +525,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-18"
+   "day": "2026-12-19"
   }
  ]
 }
