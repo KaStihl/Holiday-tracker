@@ -1,11 +1,11 @@
 {
  "ruefa:00171943aeb9": {
   "checked": 1,
-  "checked_at": "2026-12-19T19:57:45Z",
-  "listed": 1708,
-  "listing": 1708,
+  "checked_at": "2026-12-20T20:12:32Z",
+  "listed": 1675,
+  "listing": 1675,
   "options": 3,
-  "price": 1770,
+  "price": 1737,
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
@@ -29,14 +29,34 @@
   "room": "DoppelZweier Bungalow (Gartenblick), All Inclusive ohne Transfer, TUI",
   "status": "available"
  },
+ "ruefa:4043497a4d1d": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:13:13Z",
+  "listed": 1992,
+  "listing": 1992,
+  "options": 6,
+  "price": 2274,
+  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:4289abfcf2bf": {
   "checked": 1,
-  "checked_at": "2026-12-19T19:57:57Z",
+  "checked_at": "2026-12-20T20:12:54Z",
   "listed": 1589,
   "listing": 1589,
-  "options": 46,
+  "options": 40,
   "price": 1590,
   "room": "Doppel Standard Zimmer (Bergblick) (Doppelzimmer), All Inclusive ohne Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:43832a05ccb8": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:13:07Z",
+  "listed": 1859,
+  "listing": 1859,
+  "options": 30,
+  "price": 1860,
+  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:5164b8b3a884": {
@@ -51,7 +71,7 @@
  },
  "ruefa:5b0ff3a8c730": {
   "checked": 1,
-  "checked_at": "2026-12-19T19:58:04Z",
+  "checked_at": "2026-12-20T20:13:00Z",
   "listed": 1675,
   "listing": 1675,
   "options": 33,
@@ -71,12 +91,22 @@
  },
  "ruefa:6d4916896f66": {
   "checked": 1,
-  "checked_at": "2026-12-19T19:57:51Z",
+  "checked_at": "2026-12-20T20:12:47Z",
   "listed": 1831,
   "listing": 1831,
   "options": 22,
   "price": 1830,
   "room": "Etagenbett Standard Familienzimmer (Seitlicher Meerblick) (Familienzimmer mit seitlichem Meerblick), All Inclusive ohne Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:74b5ccf2e74f": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:13:19Z",
+  "listed": 1583,
+  "listing": 1583,
+  "options": 24,
+  "price": 1815,
+  "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:7e4d0af1eae6": {
@@ -91,7 +121,7 @@
  },
  "ruefa:7efc14decc0d": {
   "checked": 1,
-  "checked_at": "2026-12-19T19:57:39Z",
+  "checked_at": "2026-12-20T20:12:38Z",
   "listed": 1573,
   "listing": 1573,
   "options": 16,
@@ -119,6 +149,26 @@
   "price": null,
   "room": null,
   "status": "unavailable"
+ },
+ "ruefa:97512d9c19b7": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:12:26Z",
+  "listed": 1641,
+  "listing": 1641,
+  "options": 30,
+  "price": 1641,
+  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:a81431f52040": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:13:31Z",
+  "listed": 2216,
+  "listing": 2216,
+  "options": 15,
+  "price": 2217,
+  "room": "ECONOMY DOPPEL ZIMMER (Economy Doppelzimmer), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
  },
  "ruefa:b61b7286bca0": {
   "checked": 1,
@@ -160,6 +210,16 @@
   "room": "Doppelzimmer Economy, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
+ "ruefa:ca65bfd2e2d4": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:13:25Z",
+  "listed": 1702,
+  "listing": 1702,
+  "options": 6,
+  "price": 1899,
+  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:e572cbb09dde": {
   "checked": 1,
   "checked_at": "2026-12-20T10:17:00Z",
@@ -167,6 +227,16 @@
   "listing": 1501,
   "options": 3,
   "price": 1563,
+  "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:e763e5ffc123": {
+  "checked": 1,
+  "checked_at": "2026-12-20T20:12:19Z",
+  "listed": 2011,
+  "listing": 2011,
+  "options": 3,
+  "price": 2010,
   "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  }
