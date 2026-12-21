@@ -1,14 +1,4 @@
 {
- "ruefa:00171943aeb9": {
-  "checked": 1,
-  "checked_at": "2026-12-20T20:12:32Z",
-  "listed": 1675,
-  "listing": 1675,
-  "options": 3,
-  "price": 1737,
-  "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:1d2217a5c1bb": {
   "checked": 1,
   "checked_at": "2026-12-21T11:57:01Z",
@@ -21,7 +11,7 @@
  },
  "ruefa:36363b10f38d": {
   "checked": 1,
-  "checked_at": "2026-12-20T10:17:08Z",
+  "checked_at": "2026-12-21T23:08:15Z",
   "listed": 1842,
   "listing": 1842,
   "options": 30,
@@ -31,27 +21,27 @@
  },
  "ruefa:4043497a4d1d": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:13Z",
+  "checked_at": "2026-12-21T23:09:14Z",
   "listed": 1992,
   "listing": 1992,
-  "options": 6,
+  "options": 9,
   "price": 2274,
   "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:4289abfcf2bf": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:12:54Z",
+  "checked_at": "2026-12-21T23:08:51Z",
   "listed": 1589,
   "listing": 1589,
-  "options": 40,
+  "options": 44,
   "price": 1590,
   "room": "Doppel Standard Zimmer (Bergblick) (Doppelzimmer), All Inclusive ohne Transfer, TUI",
   "status": "available"
  },
  "ruefa:43832a05ccb8": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:07Z",
+  "checked_at": "2026-12-21T23:09:05Z",
   "listed": 1859,
   "listing": 1859,
   "options": 30,
@@ -81,7 +71,7 @@
  },
  "ruefa:5b0ff3a8c730": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:00Z",
+  "checked_at": "2026-12-21T23:08:58Z",
   "listed": 1675,
   "listing": 1675,
   "options": 33,
@@ -101,7 +91,7 @@
  },
  "ruefa:6d4916896f66": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:12:47Z",
+  "checked_at": "2026-12-21T23:08:43Z",
   "listed": 1831,
   "listing": 1831,
   "options": 22,
@@ -111,17 +101,17 @@
  },
  "ruefa:74b5ccf2e74f": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:19Z",
+  "checked_at": "2026-12-21T23:09:20Z",
   "listed": 1583,
   "listing": 1583,
-  "options": 24,
+  "options": 21,
   "price": 1815,
   "room": "SINGLE ECONOMY (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:7efc14decc0d": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:12:38Z",
+  "checked_at": "2026-12-21T23:08:35Z",
   "listed": 1573,
   "listing": 1573,
   "options": 16,
@@ -152,7 +142,7 @@
  },
  "ruefa:97512d9c19b7": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:12:26Z",
+  "checked_at": "2026-12-21T23:08:28Z",
   "listed": 1641,
   "listing": 1641,
   "options": 30,
@@ -160,9 +150,19 @@
   "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
+ "ruefa:9b7e41dffe7b": {
+  "checked": 1,
+  "checked_at": "2026-12-21T23:09:34Z",
+  "listed": 1874,
+  "listing": 1874,
+  "options": 16,
+  "price": 2253,
+  "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
  "ruefa:a81431f52040": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:31Z",
+  "checked_at": "2026-12-21T23:09:40Z",
   "listed": 2216,
   "listing": 2216,
   "options": 15,
@@ -190,16 +190,6 @@
   "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
- "ruefa:be2ea287e388": {
-  "checked": 1,
-  "checked_at": "2026-12-19T19:58:27Z",
-  "listed": 1626,
-  "listing": 1626,
-  "options": 15,
-  "price": 1626,
-  "room": "ECONOMY DOPPEL ZIMMER (Economy Doppelzimmer), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:c972df38abd3": {
   "checked": 1,
   "checked_at": "2026-12-21T11:56:55Z",
@@ -212,32 +202,12 @@
  },
  "ruefa:ca65bfd2e2d4": {
   "checked": 1,
-  "checked_at": "2026-12-20T20:13:25Z",
+  "checked_at": "2026-12-21T23:09:26Z",
   "listed": 1702,
   "listing": 1702,
-  "options": 6,
+  "options": 9,
   "price": 1899,
   "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
- "ruefa:e572cbb09dde": {
-  "checked": 3,
-  "checked_at": "2026-12-21T11:57:46Z",
-  "listed": 1501,
-  "listing": 1501,
-  "options": 3,
-  "price": null,
-  "room": null,
-  "status": "unavailable"
- },
- "ruefa:e763e5ffc123": {
-  "checked": 1,
-  "checked_at": "2026-12-20T20:12:19Z",
-  "listed": 2011,
-  "listing": 2011,
-  "options": 3,
-  "price": 2010,
-  "room": "KLASSISCHE SUITE (2ER + 1CH) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  }
 }

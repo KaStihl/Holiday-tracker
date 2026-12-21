@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-21T11:58:27Z",
- "day": "2026-12-21",
+ "fetched_at": "2026-12-21T23:10:21Z",
+ "day": "2026-12-22",
  "agencies": [
   {
    "id": "satur",
@@ -43,7 +43,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "cedok",
@@ -57,21 +57,18 @@
     {
      "name": "First Minute – Leto 2027",
      "kinds": [
-      "fm",
-      "kids"
+      "fm"
      ],
      "max_pct": null,
      "max_eur": null,
      "deadline": null,
      "deadline_text": null,
-     "text": "2 deti do 14 rokov zdarma",
-     "conditions": [
-      "2 deti do 14 rokov zdarma"
-     ],
+     "text": null,
+     "conditions": [],
      "url": "https://www.cedok.sk/first-minute/",
      "from": "page",
-     "count": 1308,
-     "page_max_pct": 32
+     "count": 1309,
+     "page_max_pct": 33
     },
     {
      "name": "Zlava v appke",
@@ -90,24 +87,21 @@
     {
      "name": "Last Minute",
      "kinds": [
-      "lm",
-      "kids"
+      "lm"
      ],
      "max_pct": null,
      "max_eur": null,
      "deadline": null,
      "deadline_text": null,
-     "text": "Pobyt až pre 2 deti zdarma",
-     "conditions": [
-      "Pobyt až pre 2 deti zdarma"
-     ],
+     "text": null,
+     "conditions": [],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2178,
-     "page_max_pct": 65
+     "count": 2162,
+     "page_max_pct": 44
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "kartago",
@@ -155,7 +149,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "fischer",
@@ -203,7 +197,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "billa_reisen",
@@ -285,7 +279,7 @@
      "from": "page"
     },
     {
-     "name": "Die Monatssparer im Dezember",
+     "name": "Die Monatssparer im Jänner",
      "kinds": [
       "other"
      ],
@@ -297,9 +291,23 @@
      "conditions": [],
      "url": "https://www.billareisen.at/Specials/Monatssparer.html",
      "from": "page"
+    },
+    {
+     "name": "Standortrundreise zu Mallorcas Mandelblüte",
+     "kinds": [
+      "other"
+     ],
+     "max_pct": null,
+     "max_eur": 130,
+     "deadline": null,
+     "deadline_text": null,
+     "text": "Restplätze entdecken · Jetzt bis zu € 130,- Rabatt sichern und die beliebte Insel abseits der Badesaison mit ihren duftenden Mandelplantagen, charmanten Bergdörfern und mediterranen Landschaften erkunden. Inklusive Flüg…",
+     "conditions": [],
+     "url": "https://www.billareisen.at/Reisen/Standortrundreise+zu+Mallorcas+Mandelbl%C3%BCte-PMI00023X.html",
+     "from": "page"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "ruefa",
@@ -341,7 +349,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "itaka",
@@ -365,11 +373,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2347,
-     "page_max_pct": 62
+     "count": 2336,
+     "page_max_pct": 68
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "hydrotour",
@@ -395,7 +403,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "tiptravel",
@@ -421,7 +429,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "koala",
@@ -447,7 +455,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "invia",
@@ -473,7 +481,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "tui_at",
@@ -499,7 +507,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   },
   {
    "id": "eximtours",
@@ -525,7 +533,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-21"
+   "day": "2026-12-22"
   }
  ]
 }
