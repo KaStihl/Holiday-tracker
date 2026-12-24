@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-23T11:38:53Z",
- "day": "2026-12-23",
+ "fetched_at": "2026-12-24T11:38:15Z",
+ "day": "2026-12-24",
  "agencies": [
   {
    "id": "satur",
@@ -49,24 +49,10 @@
      "url": "https://www.satur.sk/last-minute",
      "from": "page",
      "page_max_pct": 40,
-     "kids_offers": 4
-    },
-    {
-     "name": "24 dní, 24 poznávačiek a 24 skvelých zliav!",
-     "kinds": [
-      "other"
-     ],
-     "max_pct": null,
-     "max_eur": null,
-     "deadline": null,
-     "deadline_text": null,
-     "text": "Objavte dnešné okienko a ulovte si svoju zľavu! · ADVENTNÝ KALENDÁR",
-     "conditions": [],
-     "url": "https://www.satur.sk/advent",
-     "from": "page"
+     "kids_offers": 7
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "cedok",
@@ -126,11 +112,11 @@
      ],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2152,
-     "page_max_pct": 71
+     "count": 2140,
+     "page_max_pct": 58
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "kartago",
@@ -178,7 +164,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "fischer",
@@ -226,7 +212,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "billa_reisen",
@@ -336,7 +322,7 @@
      "from": "page"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "ruefa",
@@ -378,7 +364,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "itaka",
@@ -402,11 +388,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2347,
+     "count": 2319,
      "page_max_pct": 58
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "hydrotour",
@@ -432,7 +418,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "tiptravel",
@@ -458,7 +444,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "koala",
@@ -484,7 +470,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "invia",
@@ -510,7 +496,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "tui_at",
@@ -536,7 +522,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   },
   {
    "id": "eximtours",
@@ -562,7 +548,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-23"
+   "day": "2026-12-24"
   }
  ]
 }
