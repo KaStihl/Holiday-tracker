@@ -1,8 +1,8 @@
 {
  "ruefa:0b3b80c68b9e": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:06Z",
-  "listed": 1947,
+  "checked_at": "2026-12-26T20:16:35Z",
+  "listed": 1962,
   "listing": 1947,
   "options": 10,
   "price": 1948,
@@ -11,7 +11,7 @@
  },
  "ruefa:13f300369959": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:18Z",
+  "checked_at": "2026-12-26T20:16:42Z",
   "listed": 1966,
   "listing": 1966,
   "options": 22,
@@ -41,7 +41,7 @@
  },
  "ruefa:1e163d0743a7": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:27:35Z",
+  "checked_at": "2026-12-26T20:16:07Z",
   "listed": 1915,
   "listing": 1915,
   "options": 20,
@@ -51,8 +51,8 @@
  },
  "ruefa:20e0115e747f": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:38Z",
-  "listed": 1954,
+  "checked_at": "2026-12-26T20:17:02Z",
+  "listed": 1939,
   "listing": 1939,
   "options": 8,
   "price": 1939,
@@ -61,7 +61,7 @@
  },
  "ruefa:2938fba82139": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:27:42Z",
+  "checked_at": "2026-12-26T20:16:14Z",
   "listed": 1957,
   "listing": 1957,
   "options": 30,
@@ -71,7 +71,7 @@
  },
  "ruefa:4043497a4d1d": {
   "checked": 2,
-  "checked_at": "2026-12-25T21:28:45Z",
+  "checked_at": "2026-12-26T20:17:08Z",
   "listed": 1992,
   "listing": 1992,
   "options": 12,
@@ -81,7 +81,7 @@
  },
  "ruefa:43832a05ccb8": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:32Z",
+  "checked_at": "2026-12-26T20:16:56Z",
   "listed": 1859,
   "listing": 1859,
   "options": 30,
@@ -90,22 +90,12 @@
   "status": "available"
  },
  "ruefa:6009015a8edb": {
-  "checked": 2,
-  "checked_at": "2026-12-25T21:27:55Z",
+  "checked": 1,
+  "checked_at": "2026-12-26T20:16:28Z",
   "listed": 1823,
   "listing": 1823,
   "options": 38,
-  "price": 2334,
-  "room": "STANDARD SINGLE SEA VIEW 13 (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
- "ruefa:6d067f570d7f": {
-  "checked": 1,
-  "checked_at": "2026-12-26T11:07:32Z",
-  "listed": 1569,
-  "listing": 1569,
-  "options": 38,
-  "price": 1947,
+  "price": 2274,
   "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
@@ -152,7 +142,7 @@
  },
  "ruefa:927c360dbbcb": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:25Z",
+  "checked_at": "2026-12-26T20:16:48Z",
   "listed": 1724,
   "listing": 1724,
   "options": 48,
@@ -173,7 +163,7 @@
  },
  "ruefa:97512d9c19b7": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:27:49Z",
+  "checked_at": "2026-12-26T20:16:21Z",
   "listed": 1641,
   "listing": 1641,
   "options": 30,
@@ -181,9 +171,19 @@
   "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
+ "ruefa:adcdd62890ab": {
+  "checked": 1,
+  "checked_at": "2026-12-26T20:17:23Z",
+  "listed": 2148,
+  "listing": 1786,
+  "options": 12,
+  "price": 2148,
+  "room": "Doppelzimmer Landbl. BK, All Inclusive ohne Transfer, Coral Travel",
+  "status": "available"
+ },
  "ruefa:ca65bfd2e2d4": {
   "checked": 1,
-  "checked_at": "2026-12-25T21:28:54Z",
+  "checked_at": "2026-12-26T20:17:17Z",
   "listed": 2130,
   "listing": 1702,
   "options": 3,
