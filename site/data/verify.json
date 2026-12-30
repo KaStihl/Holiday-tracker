@@ -11,32 +11,12 @@
  },
  "ruefa:1d2217a5c1bb": {
   "checked": 1,
-  "checked_at": "2026-12-29T00:45:50Z",
-  "listed": 3244,
-  "listing": 3244,
+  "checked_at": "2026-12-30T12:01:06Z",
+  "listed": 3306,
+  "listing": 3306,
   "options": 90,
-  "price": 3235,
+  "price": 3508,
   "room": "Doppelzimmer, Economy, Landseite, Klimaanlage, Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
-  "status": "available"
- },
- "ruefa:1e163d0743a7": {
-  "checked": 1,
-  "checked_at": "2026-12-29T12:40:28Z",
-  "listed": 1915,
-  "listing": 1915,
-  "options": 20,
-  "price": 1914,
-  "room": "Familienzimmer - Etagenbett (Weitere Zimmertypen), All Inclusive ohne Transfer, TUI",
-  "status": "available"
- },
- "ruefa:1e6596a2d4fb": {
-  "checked": 1,
-  "checked_at": "2026-12-29T22:22:31Z",
-  "listed": 1992,
-  "listing": 1992,
-  "options": 4,
-  "price": 1992,
-  "room": "Studio (Doppelzimmer), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:20e0115e747f": {
@@ -59,16 +39,6 @@
   "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
- "ruefa:429b2df0b2b3": {
-  "checked": 1,
-  "checked_at": "2026-12-29T12:41:30Z",
-  "listed": 1859,
-  "listing": 1859,
-  "options": 30,
-  "price": 1860,
-  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
-  "status": "available"
- },
  "ruefa:5ec8731aad07": {
   "checked": 1,
   "checked_at": "2026-12-29T22:22:44Z",
@@ -79,14 +49,14 @@
   "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
- "ruefa:6614f59e4245": {
+ "ruefa:6d067f570d7f": {
   "checked": 1,
-  "checked_at": "2026-12-29T22:22:05Z",
-  "listed": 1516,
-  "listing": 1671,
-  "options": 15,
-  "price": 1647,
-  "room": "STANDARD ROOM 32 PAX (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
+  "checked_at": "2026-12-30T12:01:55Z",
+  "listed": 1569,
+  "listing": 1569,
+  "options": 38,
+  "price": 1947,
+  "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:771bb11fb10c": {
@@ -100,18 +70,18 @@
   "status": "available"
  },
  "ruefa:7d437269777c": {
-  "checked": 3,
-  "checked_at": "2026-12-29T22:21:48Z",
-  "listed": 2427,
-  "listing": 2426,
-  "options": 46,
-  "price": 2619,
-  "room": "Doppelzimmer, Landseite, Klimaanlage, Bad oder Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
+  "checked": 1,
+  "checked_at": "2026-12-30T12:00:54Z",
+  "listed": 2442,
+  "listing": 2441,
+  "options": 52,
+  "price": 2664,
+  "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
  "ruefa:7e4d0af1eae6": {
   "checked": 1,
-  "checked_at": "2026-12-29T00:46:22Z",
+  "checked_at": "2026-12-30T12:01:34Z",
   "listed": 4556,
   "listing": 4556,
   "options": 27,
@@ -121,9 +91,9 @@
  },
  "ruefa:80464af75d32": {
   "checked": 4,
-  "checked_at": "2026-12-29T00:46:29Z",
-  "listed": 4557,
-  "listing": 4557,
+  "checked_at": "2026-12-30T12:01:43Z",
+  "listed": 4617,
+  "listing": 4617,
   "options": 95,
   "partial": true,
   "price": null,
@@ -132,20 +102,20 @@
  },
  "ruefa:8d8ade0bf667": {
   "checked": 1,
-  "checked_at": "2026-12-29T00:45:58Z",
-  "listed": 3705,
-  "listing": 3705,
+  "checked_at": "2026-12-30T12:01:13Z",
+  "listed": 3741,
+  "listing": 3741,
   "options": 207,
-  "price": 3708,
+  "price": 3948,
   "room": "Alhambra Suite (Suite mit Meerblick), All Inclusive ohne Transfer, ITS Deutschland",
   "status": "available"
  },
  "ruefa:971cc5a09b20": {
   "checked": 4,
-  "checked_at": "2026-12-29T00:46:11Z",
-  "listed": 4160,
-  "listing": 4160,
-  "options": 184,
+  "checked_at": "2026-12-30T12:01:23Z",
+  "listed": 4220,
+  "listing": 4220,
+  "options": 181,
   "partial": true,
   "price": null,
   "room": null,
@@ -192,23 +162,23 @@
   "status": "available"
  },
  "ruefa:d84ac26f9a76": {
-  "checked": 3,
-  "checked_at": "2026-12-29T22:21:57Z",
-  "listed": 2479,
-  "listing": 2478,
+  "checked": 1,
+  "checked_at": "2026-12-30T12:01:00Z",
+  "listed": 2494,
+  "listing": 2493,
   "options": 63,
-  "price": 2620,
+  "price": 2716,
   "room": "Doppelzimmer Economy, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  },
  "ruefa:eafdbda95b4b": {
-  "checked": 2,
-  "checked_at": "2026-12-29T22:21:41Z",
-  "listed": 2079,
-  "listing": 2079,
+  "checked": 1,
+  "checked_at": "2026-12-30T12:00:50Z",
+  "listed": 2094,
+  "listing": 2094,
   "options": 22,
-  "price": 2224,
-  "room": "Doppelzimmer, Klimaanlage, Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
+  "price": 2301,
+  "room": "Doppelzimmer BK, All Inclusive ohne Transfer, Coral Travel",
   "status": "available"
  }
 }

@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-23T11:38:35Z",
+"fetched_at": "2026-12-30T12:02:11Z",
 "bbox": [
 36.7,
 31.18,
@@ -8,7 +8,7 @@
 ],
 "source": "© OpenStreetMap contributors (ODbL), Overpass API",
 "keep_m": 1000,
-"elements": 1397,
+"elements": 1437,
 "hotels": [
 {
 "osm": "w215036087",
@@ -130,7 +130,33 @@
 "stars": null,
 "website": null,
 "aquapark_osm": null,
-"pools": null
+"pools": 2
+},
+{
+"osm": "w1548427711",
+"name": "Linda Beach Hotel Side",
+"lat": 36.78328,
+"lon": 31.384,
+"dist_m": 11,
+"dist_kind": "beach",
+"area": "side",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
+},
+{
+"osm": "n392943225",
+"name": "Defne Star",
+"lat": 36.78517,
+"lon": 31.3809,
+"dist_m": 26,
+"dist_kind": "beach",
+"area": "side",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
 },
 {
 "osm": "w1312694288",
@@ -247,7 +273,7 @@
 "stars": null,
 "website": null,
 "aquapark_osm": null,
-"pools": 2
+"pools": 3
 },
 {
 "osm": "n5257930121",
@@ -438,6 +464,19 @@
 "website": "https://www.booking.com/hotel/tr/temple-side.html?aid=808251#availability_target",
 "aquapark_osm": null,
 "pools": 2
+},
+{
+"osm": "w1548930838",
+"name": "Side Erenler Hotel",
+"lat": 36.77647,
+"lon": 31.39323,
+"dist_m": 217,
+"dist_kind": "beach",
+"area": "side",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
 },
 {
 "osm": "w440865202",
@@ -669,7 +708,7 @@
 "name": "Barut GOIA",
 "lat": 36.76761,
 "lon": 31.40703,
-"dist_m": 418,
+"dist_m": 422,
 "dist_kind": "beach",
 "area": "side",
 "stars": null,
@@ -682,14 +721,14 @@
 },
 {
 "osm": "w450258157",
-"name": "Melis Otel",
+"name": "Bellissima Hotel",
 "lat": 36.77879,
 "lon": 31.40324,
 "dist_m": 428,
 "dist_kind": "beach",
 "area": "side",
 "stars": 3.0,
-"website": "https://www.melisotel.com",
+"website": null,
 "aquapark_osm": null,
 "pools": 2
 },
@@ -774,19 +813,6 @@
 "pools": 4
 },
 {
-"osm": "n3823164808",
-"name": "Side Apart Hotel",
-"lat": 36.78827,
-"lon": 31.38508,
-"dist_m": 518,
-"dist_kind": "beach",
-"area": "side",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 4
-},
-{
 "osm": "w726052445",
 "name": "Life Elite",
 "lat": 36.78119,
@@ -826,6 +852,19 @@
 "pools": 4
 },
 {
+"osm": "n14203008601",
+"name": "Begonville Apart Hotel",
+"lat": 36.77986,
+"lon": 31.39589,
+"dist_m": 585,
+"dist_kind": "beach",
+"area": "side",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 5
+},
+{
 "osm": "n5692530421",
 "name": "Selenium",
 "lat": 36.78146,
@@ -834,9 +873,22 @@
 "dist_kind": "beach",
 "area": "side",
 "stars": null,
-"website": null,
+"website": "https://www.seleniumhotel.com",
 "aquapark_osm": null,
 "pools": 4
+},
+{
+"osm": "n14295669504",
+"name": "Prive Side Suite & Spa",
+"lat": 36.78238,
+"lon": 31.39503,
+"dist_m": 591,
+"dist_kind": "beach",
+"area": "side",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
 },
 {
 "osm": "n10285520509",
@@ -975,6 +1027,19 @@
 "pools": 2
 },
 {
+"osm": "w441528318",
+"name": "Hotel Sahara",
+"lat": 36.77201,
+"lon": 31.40245,
+"dist_m": 787,
+"dist_kind": "beach",
+"area": "side",
+"stars": 3.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 3
+},
+{
 "osm": "w441247303",
 "name": "Löwe Hotel",
 "lat": 36.77513,
@@ -988,23 +1053,10 @@
 "pools": 2
 },
 {
-"osm": "w441528318",
-"name": "Hotel Sahara",
-"lat": 36.77209,
-"lon": 31.40244,
-"dist_m": 796,
-"dist_kind": "beach",
-"area": "side",
-"stars": 3.0,
-"website": null,
-"aquapark_osm": null,
-"pools": 3
-},
-{
 "osm": "w441240505",
 "name": "Arnor De Luxe Hotel & Spa",
-"lat": 36.77297,
-"lon": 31.40192,
+"lat": 36.77296,
+"lon": 31.40193,
 "dist_m": 810,
 "dist_kind": "beach",
 "area": "side",
@@ -1055,9 +1107,9 @@
 {
 "osm": "w441501565",
 "name": "Conny's Boutiquehotel",
-"lat": 36.77223,
+"lat": 36.77222,
 "lon": 31.40266,
-"dist_m": 822,
+"dist_m": 821,
 "dist_kind": "beach",
 "area": "side",
 "stars": null,
@@ -1089,20 +1141,20 @@
 "stars": null,
 "website": null,
 "aquapark_osm": null,
-"pools": 9
+"pools": 10
 },
 {
 "osm": "w1082310440",
 "name": "Side Resort Aqua",
-"lat": 36.77433,
-"lon": 31.40143,
-"dist_m": 851,
+"lat": 36.77432,
+"lon": 31.40157,
+"dist_m": 848,
 "dist_kind": "beach",
 "area": "side",
 "stars": null,
 "website": "https://www.sunconnectresorts.com/hotel-search/sunconnect-side-resort/",
 "aquapark_osm": null,
-"pools": 2
+"pools": 3
 },
 {
 "osm": "n4453897027",
@@ -1115,21 +1167,6 @@
 "stars": 3.0,
 "website": "https://www.hotelsummerrose.com",
 "aquapark_osm": null,
-"pools": 1
-},
-{
-"osm": "w441406863",
-"name": "Midnight Sun Hotel",
-"lat": 36.77419,
-"lon": 31.40232,
-"dist_m": 895,
-"dist_kind": "beach",
-"area": "side",
-"stars": 3.0,
-"website": "https://www.sidemidnightsun.com",
-"aquapark_osm": [
-"tobogan"
-],
 "pools": 1
 },
 {
@@ -1159,18 +1196,29 @@
 "pools": 2
 },
 {
+"osm": "n4391568985",
+"name": "Side Amour Hotel",
+"lat": 36.77412,
+"lon": 31.40213,
+"dist_m": 935,
+"dist_kind": "beach",
+"area": "side",
+"stars": 4.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 11
+},
+{
 "osm": "w441413473",
 "name": "Park Side Hotel",
-"lat": 36.77387,
+"lat": 36.77386,
 "lon": 31.40351,
 "dist_m": 942,
 "dist_kind": "beach",
 "area": "side",
 "stars": 3.0,
 "website": "https://www.hotelparkside.com.tr/",
-"aquapark_osm": [
-"tobogan"
-],
+"aquapark_osm": null,
 "pools": 2
 },
 {
@@ -1213,6 +1261,21 @@
 "pools": 2
 },
 {
+"osm": "w134099597",
+"name": "Melas Resort Hotel",
+"lat": 36.78668,
+"lon": 31.37953,
+"dist_m": 0,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": "https://www.melashotels.com/",
+"aquapark_osm": [
+"vodný park"
+],
+"pools": 2
+},
+{
 "osm": "w295113229",
 "name": "Cesars Resort 5*",
 "lat": 36.8031,
@@ -1239,21 +1302,6 @@
 "pools": 5
 },
 {
-"osm": "w1312590582",
-"name": "Melas Resort Hotel",
-"lat": 36.7871,
-"lon": 31.37955,
-"dist_m": 0,
-"dist_kind": "beach",
-"area": "kumkoy",
-"stars": null,
-"website": null,
-"aquapark_osm": [
-"vodný park"
-],
-"pools": 2
-},
-{
 "osm": "w1348474929",
 "name": "Club Melas Privé",
 "lat": 36.78764,
@@ -1264,9 +1312,10 @@
 "stars": null,
 "website": null,
 "aquapark_osm": [
+"Kids Aquapark",
 "tobogan"
 ],
-"pools": 12
+"pools": 13
 },
 {
 "osm": "w125541540",
@@ -1280,6 +1329,19 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 4
+},
+{
+"osm": "n392943827",
+"name": "Seher Kumköy Star Resort & Spa",
+"lat": 36.79961,
+"lon": 31.36299,
+"dist_m": 5,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": 4.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 3
 },
 {
 "osm": "w953031477",
@@ -1311,17 +1373,19 @@
 "pools": 3
 },
 {
-"osm": "n392943225",
-"name": "Defne Star",
-"lat": 36.78517,
-"lon": 31.3809,
-"dist_m": 26,
+"osm": "w310935616",
+"name": "Kamelya World",
+"lat": 36.81124,
+"lon": 31.33376,
+"dist_m": 8,
 "dist_kind": "beach",
 "area": "kumkoy",
 "stars": null,
 "website": null,
-"aquapark_osm": null,
-"pools": 1
+"aquapark_osm": [
+"tobogan"
+],
+"pools": 14
 },
 {
 "osm": "w348778340",
@@ -1336,7 +1400,7 @@
 "aquapark_osm": [
 "tobogan"
 ],
-"pools": 2
+"pools": 5
 },
 {
 "osm": "w1167733460",
@@ -1404,6 +1468,19 @@
 "pools": 4
 },
 {
+"osm": "w279054422",
+"name": "Adalya Bliss",
+"lat": 36.80912,
+"lon": 31.33678,
+"dist_m": 80,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": "https://adalyahotels.com",
+"aquapark_osm": null,
+"pools": 2
+},
+{
 "osm": "w366928978",
 "name": "Trendy Verbena Beach",
 "lat": 36.80457,
@@ -1415,6 +1492,47 @@
 "website": "https://www.trendy.com.tr/tr-TR/Trendy-verbena-beach",
 "aquapark_osm": null,
 "pools": 4
+},
+{
+"osm": "w297230732",
+"name": "Commodore Elite",
+"lat": 36.80798,
+"lon": 31.33911,
+"dist_m": 90,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
+},
+{
+"osm": "w287698776",
+"name": "Adalya Beyond",
+"lat": 36.80887,
+"lon": 31.33809,
+"dist_m": 92,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": [
+"tobogan"
+],
+"pools": null
+},
+{
+"osm": "n1494190228",
+"name": "Hotel Selin",
+"lat": 36.80961,
+"lon": 31.33497,
+"dist_m": 94,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": 5.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 5
 },
 {
 "osm": "n392943381",
@@ -1534,17 +1652,17 @@
 "pools": 5
 },
 {
-"osm": "n392943827",
-"name": "Hane",
-"lat": 36.79961,
-"lon": 31.36299,
-"dist_m": 173,
+"osm": "n392944133",
+"name": "Seher Side Quality Hotel fr. Calimera",
+"lat": 36.80865,
+"lon": 31.33915,
+"dist_m": 177,
 "dist_kind": "beach",
 "area": "kumkoy",
 "stars": null,
 "website": null,
 "aquapark_osm": null,
-"pools": 3
+"pools": 2
 },
 {
 "osm": "n4990769321",
@@ -1560,6 +1678,34 @@
 "pools": null
 },
 {
+"osm": "w377156527",
+"name": "Monachus",
+"lat": 36.80908,
+"lon": 31.3396,
+"dist_m": 192,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": [
+"tobogan"
+],
+"pools": null
+},
+{
+"osm": "w238638283",
+"name": "Hotel Fulya",
+"lat": 36.81083,
+"lon": 31.33381,
+"dist_m": 195,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": 5.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 2
+},
+{
 "osm": "w1484595335",
 "name": "Sentido Family Garden",
 "lat": 36.80604,
@@ -1570,7 +1716,7 @@
 "stars": null,
 "website": null,
 "aquapark_osm": null,
-"pools": null
+"pools": 1
 },
 {
 "osm": "w684966882",
@@ -1612,6 +1758,19 @@
 "pools": null
 },
 {
+"osm": "w681197609",
+"name": "Side Sungate Hotel",
+"lat": 36.81057,
+"lon": 31.33722,
+"dist_m": 224,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
+},
+{
 "osm": "n392943840",
 "name": "Kumköy Beach",
 "lat": 36.80096,
@@ -1623,6 +1782,21 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 3
+},
+{
+"osm": "w377156528",
+"name": "Grand Şeker Hotel",
+"lat": 36.81052,
+"lon": 31.34032,
+"dist_m": 257,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": [
+"tobogan"
+],
+"pools": 4
 },
 {
 "osm": "w349219256",
@@ -1653,14 +1827,53 @@
 "pools": 3
 },
 {
+"osm": "w681197606",
+"name": "OZ Hotels Side Premium",
+"lat": 36.81044,
+"lon": 31.33855,
+"dist_m": 284,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
+},
+{
+"osm": "w234749851",
+"name": "Barut B Suites",
+"lat": 36.80904,
+"lon": 31.34373,
+"dist_m": 285,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
+},
+{
 "osm": "w509996919",
-"name": "Side Willa",
-"lat": 36.80128,
+"name": "Villa Side",
+"lat": 36.80124,
 "lon": 31.36441,
 "dist_m": 321,
 "dist_kind": "beach",
 "area": "kumkoy",
 "stars": 4.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 1
+},
+{
+"osm": "w66823471",
+"name": "Grand Art Side",
+"lat": 36.81204,
+"lon": 31.33659,
+"dist_m": 337,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
 "website": null,
 "aquapark_osm": null,
 "pools": 1
@@ -1718,6 +1931,19 @@
 "pools": 3
 },
 {
+"osm": "n6404778051",
+"name": "Sultan Of Side",
+"lat": 36.81123,
+"lon": 31.33866,
+"dist_m": 392,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 4
+},
+{
 "osm": "n392943463",
 "name": "Febeach",
 "lat": 36.79539,
@@ -1729,6 +1955,32 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 4
+},
+{
+"osm": "w81295749",
+"name": "Hane Family Resort Hotel",
+"lat": 36.80992,
+"lon": 31.34531,
+"dist_m": 406,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": 4.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 6
+},
+{
+"osm": "n1784635894",
+"name": "Kamelya Aishen Club",
+"lat": 36.81238,
+"lon": 31.33405,
+"dist_m": 407,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
 },
 {
 "osm": "w685386971",
@@ -1757,6 +2009,19 @@
 "pools": null
 },
 {
+"osm": "n4999917721",
+"name": "Side Royal Palace",
+"lat": 36.80823,
+"lon": 31.3479,
+"dist_m": 431,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": "https://royal-palace-spa.side-hotels.com/de/",
+"aquapark_osm": null,
+"pools": 3
+},
+{
 "osm": "w678235358",
 "name": "Side La Grande Hotel",
 "lat": 36.8064,
@@ -1766,19 +2031,6 @@
 "area": "kumkoy",
 "stars": null,
 "website": null,
-"aquapark_osm": null,
-"pools": 3
-},
-{
-"osm": "n4999917721",
-"name": "Side Royal Palace",
-"lat": 36.80823,
-"lon": 31.3479,
-"dist_m": 440,
-"dist_kind": "beach",
-"area": "kumkoy",
-"stars": null,
-"website": "https://royal-palace-spa.side-hotels.com/de/",
 "aquapark_osm": null,
 "pools": 3
 },
@@ -1806,7 +2058,7 @@
 "stars": null,
 "website": "https://www.kirmanhotels.com/",
 "aquapark_osm": null,
-"pools": 1
+"pools": 3
 },
 {
 "osm": "w1146998124",
@@ -1820,6 +2072,32 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 2
+},
+{
+"osm": "n9705005693",
+"name": "Side Royal Style Hotel",
+"lat": 36.80883,
+"lon": 31.34897,
+"dist_m": 480,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": 5.0,
+"website": null,
+"aquapark_osm": null,
+"pools": 3
+},
+{
+"osm": "w1015084465",
+"name": "Side Royal Prime",
+"lat": 36.8092,
+"lon": 31.34797,
+"dist_m": 480,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
 },
 {
 "osm": "w403093707",
@@ -1848,6 +2126,19 @@
 "pools": 2
 },
 {
+"osm": "n3823164808",
+"name": "Side Apart Hotel",
+"lat": 36.78827,
+"lon": 31.38508,
+"dist_m": 518,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 4
+},
+{
 "osm": "w509996918",
 "name": "Side Willage",
 "lat": 36.80205,
@@ -1859,6 +2150,19 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 8
+},
+{
+"osm": "w683656178",
+"name": "Side West Park",
+"lat": 36.81332,
+"lon": 31.33884,
+"dist_m": 536,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": null
 },
 {
 "osm": "n6780003496",
@@ -1887,6 +2191,19 @@
 "pools": 1
 },
 {
+"osm": "w81331938",
+"name": "AQUAMARIN SIDE RESORT & SPA",
+"lat": 36.81075,
+"lon": 31.34494,
+"dist_m": 550,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 2
+},
+{
 "osm": "n11199623737",
 "name": "Orient Apart Otel",
 "lat": 36.7907,
@@ -1900,6 +2217,19 @@
 "pools": null
 },
 {
+"osm": "n11959563383",
+"name": "Aquamarin",
+"lat": 36.81088,
+"lon": 31.3449,
+"dist_m": 590,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": null,
+"aquapark_osm": null,
+"pools": 2
+},
+{
 "osm": "n4826083922",
 "name": "Rainbow Castle",
 "lat": 36.7901,
@@ -1911,6 +2241,19 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 3
+},
+{
+"osm": "n8474889917",
+"name": "Dream World Resort & Spa",
+"lat": 36.80909,
+"lon": 31.35037,
+"dist_m": 631,
+"dist_kind": "beach",
+"area": "kumkoy",
+"stars": null,
+"website": "https://dreamworldresort.com.tr/",
+"aquapark_osm": null,
+"pools": 1
 },
 {
 "osm": "w366925077",
@@ -1981,10 +2324,10 @@
 "pools": 5
 },
 {
-"osm": "w433249189",
-"name": "Sural Resort",
-"lat": 36.81619,
-"lon": 31.31394,
+"osm": "n6796826191",
+"name": "Sural Resort Hotel",
+"lat": 36.8174,
+"lon": 31.31451,
 "dist_m": 3,
 "dist_kind": "beach",
 "area": "colakli",
@@ -1992,21 +2335,6 @@
 "website": "https://www.sural.com.tr/hotel.asp?hotelID=3",
 "aquapark_osm": null,
 "pools": 3
-},
-{
-"osm": "w310935616",
-"name": "Kamelya World",
-"lat": 36.81124,
-"lon": 31.33376,
-"dist_m": 8,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": [
-"tobogan"
-],
-"pools": 14
 },
 {
 "osm": "n1838908093",
@@ -2051,14 +2379,14 @@
 },
 {
 "osm": "w377155979",
-"name": "Bella Resort",
+"name": "Bella Resort & Spa",
 "lat": 36.81738,
 "lon": 31.30267,
-"dist_m": 63,
+"dist_m": 61,
 "dist_kind": "beach",
 "area": "colakli",
 "stars": null,
-"website": null,
+"website": "https://www.sidesunbellaresorthotels.com",
 "aquapark_osm": [
 "tobogan"
 ],
@@ -2076,73 +2404,6 @@
 "website": "https://www.sural.com.tr/",
 "aquapark_osm": null,
 "pools": null
-},
-{
-"osm": "w279054422",
-"name": "Adalya Bliss",
-"lat": 36.80912,
-"lon": 31.33678,
-"dist_m": 80,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": "https://adalyahotels.com",
-"aquapark_osm": null,
-"pools": 2
-},
-{
-"osm": "w297230732",
-"name": "Commodore Elite",
-"lat": 36.80798,
-"lon": 31.33911,
-"dist_m": 90,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 1
-},
-{
-"osm": "w287698776",
-"name": "Adalya Ocean",
-"lat": 36.80887,
-"lon": 31.33809,
-"dist_m": 92,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": [
-"tobogan"
-],
-"pools": null
-},
-{
-"osm": "n624301745",
-"name": "Royal Atlantis",
-"lat": 36.81848,
-"lon": 31.2885,
-"dist_m": 94,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 1
-},
-{
-"osm": "n1494190228",
-"name": "Hotel Selin",
-"lat": 36.80961,
-"lon": 31.33497,
-"dist_m": 94,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": 5.0,
-"website": null,
-"aquapark_osm": null,
-"pools": 5
 },
 {
 "osm": "n8889910917",
@@ -2163,19 +2424,6 @@
 "lat": 36.81314,
 "lon": 31.32163,
 "dist_m": 145,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 2
-},
-{
-"osm": "n392944133",
-"name": "Seher Side Quality Hotel fr. Calimera",
-"lat": 36.80865,
-"lon": 31.33915,
-"dist_m": 177,
 "dist_kind": "beach",
 "area": "colakli",
 "stars": null,
@@ -2223,45 +2471,17 @@
 "pools": 2
 },
 {
-"osm": "w377156527",
-"name": "Monachus",
-"lat": 36.80908,
-"lon": 31.3396,
-"dist_m": 192,
+"osm": "n624301745",
+"name": "Royal Atlantis Beach Hotel",
+"lat": 36.81938,
+"lon": 31.28899,
+"dist_m": 202,
 "dist_kind": "beach",
 "area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": [
-"tobogan"
-],
-"pools": null
-},
-{
-"osm": "w238638283",
-"name": "Hotel Fulya",
-"lat": 36.81083,
-"lon": 31.33381,
-"dist_m": 195,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": 5.0,
+"stars": 4.0,
 "website": null,
 "aquapark_osm": null,
-"pools": 2
-},
-{
-"osm": "w681197609",
-"name": "Side Sungate Hotel",
-"lat": 36.81057,
-"lon": 31.33722,
-"dist_m": 224,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": null
+"pools": 1
 },
 {
 "osm": "w378467671",
@@ -2306,19 +2526,6 @@
 "pools": 1
 },
 {
-"osm": "w681197606",
-"name": "OZ Hotels Side Premium",
-"lat": 36.81044,
-"lon": 31.33855,
-"dist_m": 284,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 1
-},
-{
 "osm": "w377155961",
 "name": "Süral Garden",
 "lat": 36.81982,
@@ -2330,19 +2537,6 @@
 "website": "https://www.sural.com.tr/",
 "aquapark_osm": null,
 "pools": null
-},
-{
-"osm": "w66823471",
-"name": "Grand Art Side",
-"lat": 36.81204,
-"lon": 31.33659,
-"dist_m": 337,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 1
 },
 {
 "osm": "w232217751",
@@ -2410,19 +2604,6 @@
 "pools": 1
 },
 {
-"osm": "n6404778051",
-"name": "Sultan Of Side",
-"lat": 36.81123,
-"lon": 31.33866,
-"dist_m": 392,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 4
-},
-{
 "osm": "w377155960",
 "name": "Crystal Sunhill Resort & Spa",
 "lat": 36.82092,
@@ -2449,19 +2630,6 @@
 "website": null,
 "aquapark_osm": null,
 "pools": 4
-},
-{
-"osm": "n1784635894",
-"name": "Kamelya Aishen Club",
-"lat": 36.81238,
-"lon": 31.33405,
-"dist_m": 407,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": null
 },
 {
 "osm": "n10002026117",
@@ -2607,28 +2775,15 @@
 "pools": null
 },
 {
-"osm": "w683656178",
-"name": "Side West Park",
-"lat": 36.81332,
-"lon": 31.33884,
-"dist_m": 536,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": null
-},
-{
 "osm": "w1497704738",
-"name": "Ramada Side",
+"name": "Ramada Resort Side",
 "lat": 36.82452,
 "lon": 31.27818,
 "dist_m": 547,
 "dist_kind": "beach",
 "area": "colakli",
 "stars": null,
-"website": null,
+"website": "https://ramadaresortside.byzhotels.com/",
 "aquapark_osm": [
 "tobogan"
 ],
@@ -2713,28 +2868,15 @@
 "pools": 2
 },
 {
-"osm": "w433249207",
-"name": "Side Crown Serenity",
-"lat": 36.82384,
-"lon": 31.28754,
+"osm": "n14142073401",
+"name": "Side Crown Serenity Hotel",
+"lat": 36.82393,
+"lon": 31.28764,
 "dist_m": 647,
 "dist_kind": "beach",
 "area": "colakli",
 "stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": null
-},
-{
-"osm": "n3688677725",
-"name": "Defne Kumul Deluxe",
-"lat": 36.82504,
-"lon": 31.27692,
-"dist_m": 650,
-"dist_kind": "beach",
-"area": "colakli",
-"stars": null,
-"website": null,
+"website": "https://crownsidesereniti.com",
 "aquapark_osm": null,
 "pools": null
 },
@@ -2749,7 +2891,7 @@
 "stars": null,
 "website": "https://www.cangardenresort.com/",
 "aquapark_osm": null,
-"pools": null
+"pools": 1
 },
 {
 "osm": "w238371319",
@@ -2802,86 +2944,6 @@
 "website": null,
 "aquapark_osm": null,
 "pools": null
-},
-{
-"osm": "w377156528",
-"name": "Grand Şeker Hotel",
-"lat": 36.81052,
-"lon": 31.34032,
-"dist_m": 257,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": null,
-"website": null,
-"aquapark_osm": [
-"tobogan"
-],
-"pools": 4
-},
-{
-"osm": "w234749851",
-"name": "Barut B Suites",
-"lat": 36.80904,
-"lon": 31.34373,
-"dist_m": 285,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 1
-},
-{
-"osm": "w81295749",
-"name": "Hane Family Resort Hotel",
-"lat": 36.80992,
-"lon": 31.34531,
-"dist_m": 406,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": 4.0,
-"website": null,
-"aquapark_osm": null,
-"pools": 6
-},
-{
-"osm": "n9705005693",
-"name": "Side Royal Style Hotel",
-"lat": 36.80883,
-"lon": 31.34897,
-"dist_m": 547,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": 5.0,
-"website": null,
-"aquapark_osm": null,
-"pools": 3
-},
-{
-"osm": "n11959563383",
-"name": "Aquamarin",
-"lat": 36.81088,
-"lon": 31.3449,
-"dist_m": 590,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": null,
-"website": null,
-"aquapark_osm": null,
-"pools": 2
-},
-{
-"osm": "n8474889917",
-"name": "Dream World Resort & Spa",
-"lat": 36.80909,
-"lon": 31.35037,
-"dist_m": 631,
-"dist_kind": "beach",
-"area": "evrenseki",
-"stars": null,
-"website": "https://dreamworldresort.com.tr/",
-"aquapark_osm": null,
-"pools": 1
 },
 {
 "osm": "w187650749",
@@ -3140,6 +3202,19 @@
 "pools": null
 },
 {
+"osm": "w971482578",
+"name": "Sorgun Akadia Luxury Hotel",
+"lat": 36.75675,
+"lon": 31.45727,
+"dist_m": 721,
+"dist_kind": "beach",
+"area": "titreyengol",
+"stars": null,
+"website": "https://www.sorgunakadiahotel.com/",
+"aquapark_osm": null,
+"pools": 1
+},
+{
 "osm": "n1979405509",
 "name": "Hotel Linda Titreyengöl Side",
 "lat": 36.75829,
@@ -3235,7 +3310,7 @@
 },
 {
 "osm": "n4231903289",
-"name": "Club Voyage Sorgur",
+"name": "Voyage Sorgun",
 "lat": 36.75857,
 "lon": 31.41918,
 "dist_m": 307,
@@ -3283,7 +3358,7 @@
 "stars": null,
 "website": "https://www.feliciavillage.com/",
 "aquapark_osm": null,
-"pools": 5
+"pools": 6
 },
 {
 "osm": "w36587290",
@@ -3614,7 +3689,7 @@
 },
 {
 "osm": "w152130822",
-"name": "Euphoria Club Palm Beach",
+"name": "Asteria Family Resort Side",
 "lat": 36.73279,
 "lon": 31.5243,
 "dist_m": 573,
