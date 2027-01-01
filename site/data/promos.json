@@ -1,7 +1,7 @@
 {
  "v": 1,
- "fetched_at": "2026-12-31T12:27:55Z",
- "day": "2026-12-31",
+ "fetched_at": "2027-01-01T12:57:26Z",
+ "day": "2027-01-01",
  "agencies": [
   {
    "id": "satur",
@@ -52,7 +52,7 @@
      "kids_offers": 4
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "cedok",
@@ -61,7 +61,7 @@
    "status": "ok",
    "note": null,
    "error": null,
-   "requests": 4,
+   "requests": 3,
    "promos": [
     {
      "name": "First Minute – Leto 2027",
@@ -79,22 +79,8 @@
      ],
      "url": "https://www.cedok.sk/first-minute/",
      "from": "page",
-     "count": 1347,
-     "page_max_pct": 32
-    },
-    {
-     "name": "Zlava v appke",
-     "kinds": [
-      "fm"
-     ],
-     "max_pct": 8,
-     "max_eur": null,
-     "deadline": null,
-     "deadline_text": null,
-     "text": "S APLIKÁCIOU ČEDOK SA DOVOLENKA VYPLATÍ Vyberte si letnú dovolenku z ponuky leteckých First Minute zájazdov s termínom od mája do októbra a získajte zľavu až 8 %, ktorú si jednoducho uplatníte v aplikácii Čedok. Stiahni…",
-     "conditions": [],
-     "url": "https://www.cedok.sk/zlava-v-appke/",
-     "from": "page"
+     "count": 1343,
+     "page_max_pct": 33
     },
     {
      "name": "Last Minute",
@@ -112,11 +98,11 @@
      ],
      "url": "https://www.cedok.sk/last-minute/",
      "from": "page",
-     "count": 2071,
-     "page_max_pct": 67
+     "count": 2064,
+     "page_max_pct": 62
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "kartago",
@@ -135,8 +121,8 @@
      ],
      "max_pct": null,
      "max_eur": null,
-     "deadline": "2026-12-31",
-     "deadline_text": "do 31.12.2026",
+     "deadline": "2027-01-15",
+     "deadline_text": "do 15.1.2027",
      "text": "Najvyššie zľavy first minute · Pobyt pre dieťa zadarmo · Storno či zmena zájazdu zadarmo* · Najnižšia záloha len 50 EUR · Garancia ceny zájazdu",
      "conditions": [
       "Pobyt pre dieťa zadarmo",
@@ -164,7 +150,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "fischer",
@@ -183,8 +169,8 @@
      ],
      "max_pct": null,
      "max_eur": null,
-     "deadline": "2026-12-31",
-     "deadline_text": "do 31.12.2026",
+     "deadline": "2027-01-15",
+     "deadline_text": "do 15.1.2027",
      "text": "Najvyššie zľavy first minute · Pobyt pre dieťa zadarmo · Storno či zmena zájazdu zadarmo* · Najnižšia záloha len 50 EUR · Garancia ceny zájazdu",
      "conditions": [
       "Pobyt pre dieťa zadarmo",
@@ -212,7 +198,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "billa_reisen",
@@ -306,23 +292,9 @@
      "conditions": [],
      "url": "https://www.billareisen.at/Specials/Monatssparer.html",
      "from": "page"
-    },
-    {
-     "name": "Standortrundreise zu Mallorcas Mandelblüte",
-     "kinds": [
-      "other"
-     ],
-     "max_pct": null,
-     "max_eur": 130,
-     "deadline": null,
-     "deadline_text": null,
-     "text": "Restplätze entdecken · Jetzt bis zu € 130,- Rabatt sichern und die beliebte Insel abseits der Badesaison mit ihren duftenden Mandelplantagen, charmanten Bergdörfern und mediterranen Landschaften erkunden. Inklusive Flüg…",
-     "conditions": [],
-     "url": "https://www.billareisen.at/Reisen/Standortrundreise+zu+Mallorcas+Mandelbl%C3%BCte-PMI00023X.html",
-     "from": "page"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "ruefa",
@@ -364,7 +336,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "itaka",
@@ -388,11 +360,11 @@
      "conditions": [],
      "url": "https://www.itaka.cz/last-minute/",
      "from": "page",
-     "count": 2276,
-     "page_max_pct": 58
+     "count": 2285,
+     "page_max_pct": 59
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "hydrotour",
@@ -418,7 +390,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "tiptravel",
@@ -444,7 +416,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "koala",
@@ -470,7 +442,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "invia",
@@ -496,7 +468,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "tui_at",
@@ -522,7 +494,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   },
   {
    "id": "eximtours",
@@ -548,7 +520,7 @@
      "from": "link"
     }
    ],
-   "day": "2026-12-31"
+   "day": "2027-01-01"
   }
  ]
 }
