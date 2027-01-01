@@ -1,10 +1,10 @@
 {
  "ruefa:0b3b80c68b9e": {
   "checked": 1,
-  "checked_at": "2026-12-31T22:00:29Z",
+  "checked_at": "2027-01-01T22:23:53Z",
   "listed": 1943,
   "listing": 1943,
-  "options": 8,
+  "options": 10,
   "price": 1944,
   "room": "Double large room land view (Doppelzimmer), All Inclusive inkl. Transfer, TUI",
   "status": "available"
@@ -31,12 +31,33 @@
  },
  "ruefa:20e0115e747f": {
   "checked": 1,
-  "checked_at": "2026-12-31T22:00:40Z",
+  "checked_at": "2027-01-01T22:24:10Z",
   "listed": 1939,
   "listing": 1939,
   "options": 8,
   "price": 1939,
   "room": "Standard Room Inland View (Doppelzimmer), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:31c1506d53c6": {
+  "checked": 1,
+  "checked_at": "2027-01-01T22:24:45Z",
+  "listed": 1634,
+  "listing": 1634,
+  "options": 15,
+  "partial": true,
+  "price": null,
+  "room": null,
+  "status": "unavailable"
+ },
+ "ruefa:4cf73e35499d": {
+  "checked": 1,
+  "checked_at": "2027-01-01T22:24:16Z",
+  "listed": 1949,
+  "listing": 1949,
+  "options": 8,
+  "price": 1950,
+  "room": "Einzel Standard Zimmer (Balkon Economy) (Economy Einzelzimmer), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:56b59669ca5a": {
@@ -50,13 +71,13 @@
   "status": "available"
  },
  "ruefa:5b0ff3a8c730": {
-  "checked": 1,
-  "checked_at": "2026-12-31T22:00:36Z",
-  "listed": 1813,
+  "checked": 2,
+  "checked_at": "2027-01-01T22:24:00Z",
+  "listed": 1675,
   "listing": 1675,
-  "options": 24,
-  "price": 1813,
-  "room": "Doppelzimmer Economy, All Inclusive ohne Transfer, Coral Travel",
+  "options": 33,
+  "price": 1896,
+  "room": "STANDARD EINZELZIMMER (13) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:5fb2674bf9a8": {
@@ -99,16 +120,6 @@
   "room": "Themed Deluxe Room (Doppelzimmer), Vollpension Plus inkl. Transfer, TUI",
   "status": "available"
  },
- "ruefa:89feef3eeb0f": {
-  "checked": 1,
-  "checked_at": "2027-01-01T12:55:57Z",
-  "listed": 2637,
-  "listing": 2637,
-  "options": 50,
-  "price": 2637,
-  "room": "Doppelzimmer, Landseite, Klimaanlage, Bad oder Dusche, Balkon, All Inclusive ohne Transfer, ByeBye",
-  "status": "available"
- },
  "ruefa:8aaf8e480c10": {
   "checked": 1,
   "checked_at": "2027-01-01T12:55:52Z",
@@ -129,24 +140,55 @@
   "room": "Alhambra Suite (Suite mit Meerblick), All Inclusive ohne Transfer, ITS Deutschland",
   "status": "available"
  },
- "ruefa:ac8e90740bdb": {
+ "ruefa:971cc5a09b20": {
+  "checked": 4,
+  "checked_at": "2027-01-01T22:23:42Z",
+  "listed": 4890,
+  "listing": 4890,
+  "options": 182,
+  "partial": true,
+  "price": null,
+  "room": null,
+  "status": "unavailable"
+ },
+ "ruefa:9ab6543d8e67": {
   "checked": 1,
-  "checked_at": "2027-01-01T12:56:29Z",
-  "listed": 4788,
-  "listing": 4788,
-  "options": 178,
-  "price": 5304,
-  "room": "SUPERIOR DOPPEL ZIMMER (Doppelzimmer Superior), All Inclusive inkl. Transfer, TUI",
+  "checked_at": "2027-01-01T22:23:36Z",
+  "listed": 2451,
+  "listing": 2450,
+  "options": 52,
+  "price": 2451,
+  "room": "DZ Landbl. BK (Doppelzimmer), All Inclusive ohne Transfer, Coral Travel",
+  "status": "available"
+ },
+ "ruefa:adcdd62890ab": {
+  "checked": 2,
+  "checked_at": "2027-01-01T22:24:29Z",
+  "listed": 1904,
+  "listing": 1904,
+  "options": 14,
+  "price": 2346,
+  "room": "STANDARD SINGLE SEA VIEW 13 (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  },
  "ruefa:eea873c28449": {
   "checked": 1,
-  "checked_at": "2026-12-31T22:01:07Z",
-  "listed": 2007,
-  "listing": 1984,
+  "checked_at": "2027-01-01T22:24:39Z",
+  "listed": 1992,
+  "listing": 1992,
   "options": 4,
-  "price": 1984,
+  "price": 1992,
   "room": "Studio (Doppelzimmer), All Inclusive inkl. Transfer, TUI",
+  "status": "available"
+ },
+ "ruefa:f03e854b8a6f": {
+  "checked": 1,
+  "checked_at": "2027-01-01T22:24:23Z",
+  "listed": 1678,
+  "listing": 1678,
+  "options": 30,
+  "price": 1677,
+  "room": "Standard Zimmer (Poolblick) (Weitere Zimmertypen), All Inclusive inkl. Transfer, TUI",
   "status": "available"
  }
 }
